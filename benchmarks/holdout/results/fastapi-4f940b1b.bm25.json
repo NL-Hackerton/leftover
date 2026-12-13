@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4f940b1b",
+  "strategy": "bm25",
+  "intent": "Document URL paths in templates",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 20138,
+    "completion_tokens": 22538,
+    "seconds": 426.68
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "And because you are using `StaticFiles`, that CSS file would be served automatically by your **FastAPI** application at the URL `/static/styles.css`.",
+      "kind": "docs",
+      "reason": "The change adds `docs_src/templates/tutorial002_py310.py`, `docs_src/templates/templates/item_path.html`, and a test that exercises `url_for(...).path` with `root_path` and mounted apps, but the templates documentation never references the new tutorial or template. A URL-paths section (including both new files) should be added here before 'More details'; this is also why the `render_macros: false` frontmatter was added to this page.",
+      "suggested_change": "Add a section documenting `url_for(...).path` and include `{* ../../docs_src/templates/tutorial002_py310.py hl[...] *}` plus the `item_path.html` template snippet.",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 126,
+      "line_end": 126
+    }
+  ]
+}

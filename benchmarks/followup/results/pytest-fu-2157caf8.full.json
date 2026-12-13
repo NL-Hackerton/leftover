@@ -1,0 +1,27 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 1035190,
+    "completion_tokens": 39957,
+    "seconds": 409.28
+  },
+  "locations": [
+    {
+      "confidence": 4,
+      "kind": "docs",
+      "path": "doc/en/explanation/pythonpath.rst",
+      "quote": "  For this reason this doesn't require test module names to be unique, but also makes test\n  modules non-importable by each other.",
+      "reason": "importlib mode now inserts test modules into sys.modules under root-derived dotted names, so sibling test modules can resolve them through the import system; the stated disadvantage is no longer accurate.",
+      "suggested_change": "Reword the disadvantage to say that test modules are not importable by their source-relative names and that cross-test imports are unsupported, since sys.modules now contains derived names.",
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "full",
+  "intent": "Locations that must also change",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 331348,
+    "completion_tokens": 31554,
+    "seconds": 431.64
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "tests",
+      "path": "tests/data/comments2.py",
+      "quote": "        parameters.children = [\n            parameters.what_if_this_was_actually_long.children[0],\n            body,\n            parameters.children[-1],\n        ]  # type: ignore",
+      "reason": "The new `Line.contains_unsplittable_type_ignore()` check in `split_line()` prevents splitting a physical source line that ends with a `# type: ignore` comment attached to its last leaf. This assignment is exactly such a line: it is one physical line in the input, is longer than the line limit, and the `# type: ignore` comment is attached to the closing `]` (the last leaf, with no trailing comma). With the change, Black now leaves it on one line, so the expected output in this test data must be updated to the unsplit line; otherwise `test_comments2` fails.",
+      "suggested_change": "Replace the split expected output with the single long line:\n        parameters.children = [parameters.what_if_this_was_actually_long.children[0], body, parameters.children[-1]]  # type: ignore",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 238,
+      "line_end": 242
+    }
+  ]
+}

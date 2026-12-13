@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leftover audit · fastapi</title><style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}.filters{margin:8px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filters button.on{border-color:var(--acc);color:var(--acc)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.f h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-right:6px;border:1px solid var(--line)}
+.verified{color:var(--ok);border-color:var(--ok)}.partial{color:var(--warn);border-color:var(--warn)}.unverified{color:var(--bad);border-color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:8px;overflow:hidden}.side .h{background:#1f2630;padding:6px 10px;font-size:13px;color:var(--muted)}
+.side pre{margin:0;padding:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+p.why{margin:6px 0}p.fix{margin:6px 0;color:var(--muted)}
+</style></head><body><main>
+<h1>Leftover audit · fastapi</h1>
+<div class="sub">Documentation that contradicts the code, found by reading the whole repository in one SubQ Savant request.</div>
+<div class="stats">
+<div class="stat"><b>1,259,981</b><span>prompt tokens, one request</span></div>
+<div class="stat"><b>996</b><span>files in context (197 docs)</span></div>
+<div class="stat"><b>2</b><span>verified drifts (both quotes found)</span></div>
+<div class="stat"><b>842s</b><span>wall time · subq-savant-1.4</span></div>
+</div>
+<div class="filters"><button class="on" data-s="all">All 2</button><button data-s="verified">Verified 2</button><button data-s="partial">Partial 0</button><button data-s="unverified">Unverified 0</button></div>
+<section class="f" data-s="verified">
+<h2>D001 · Pydantic v1 is documented as supported although Pydantic v2.9+ is required</h2>
+<span class="tag verified">verified</span><span class="tag">version</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/fastapi/fastapi/blob/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/docs/en/docs/deployment/versions.md#L85-L85">docs/en/docs/deployment/versions.md:85</a></div><pre>new versions of Pydantic (above `1.0.0`) are always compatible with FastAPI.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/fastapi/fastapi/blob/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/pyproject.toml#L44-L47">pyproject.toml:44</a></div><pre>dependencies = [
+    &quot;starlette&gt;=1.6.0&quot;,
+    &quot;anyio&gt;=4.1.0&quot;,
+    &quot;pydantic&gt;=2.9.0&quot;,</pre></div></div>
+<p class="why">The versions guide tells users that any Pydantic version above 1.0.0 is compatible with FastAPI and can be pinned, and it shows `pydantic&gt;=2.7.0,&lt;3.0.0` as an example pin. The project metadata requires Pydantic v2 with a minimum of 2.9.0, so neither a Pydantic v1 pin nor the 2.7.0 example is supported.</p><p class="fix">Fix: Document that FastAPI requires Pydantic v2 (&gt;= 2.9.0) and update the example pin to `pydantic&gt;=2.9.0,&lt;3.0.0`.</p></section><section class="f" data-s="verified">
+<h2>D002 · Docs claim `response_model=PlaneItem | CarItem` raises an error, but `|` unions are supported</h2>
+<span class="tag verified">verified</span><span class="tag">example</span><span class="tag">low</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/fastapi/fastapi/blob/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/docs/en/docs/tutorial/extra-models.md#L187-L187">docs/en/docs/tutorial/extra-models.md:187</a></div><pre>we would get an error, because Python would try to perform an **invalid operation** between `PlaneItem` and `CarItem`</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/fastapi/fastapi/blob/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/tests/test_response_model_as_return_annotation.py#L216-L217">tests/test_response_model_as_return_annotation.py:216</a></div><pre>&quot;/response_model_union-no_annotation-return_model1&quot;,
+    response_model=User | Item,</pre></div></div>
+<p class="why">The tutorial says that using a PEP 604 union as a value, `response_model=PlaneItem | CarItem`, would raise an error. FastAPI requires Python &gt;= 3.11, where `A | B` on classes produces `types.UnionType`, FastAPI handles that type (see `fastapi/types.py` and `fastapi/_compat/shared.py`), and the test suite passes `response_model=User | Item`. A similar statement appears in docs/en/docs/advanced/advanced-python-types.md.</p><p class="fix">Fix: Remove the claim that `response_model=PlaneItem | CarItem` errors, or note that the vertical bar works on Python 3.10+ and `Union` is only needed for older Python versions.</p></section>
+</main><script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+const s=b.dataset.s;document.querySelectorAll('.f').forEach(f=>f.style.display=(s==='all'||f.dataset.s===s)?'':'none');});
+</script></body></html>

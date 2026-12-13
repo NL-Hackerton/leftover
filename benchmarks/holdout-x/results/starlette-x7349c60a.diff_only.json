@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "diff_only",
+  "intent": "The change replaces the local exception-group unwrapping with the shared collapse_excgroups helper from starlette._utils, so that helper must exist in _utils.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 4716,
+    "completion_tokens": 29002,
+    "seconds": 337.35
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "def is_async_callable(obj: typing.Any) -> bool:\n    while isinstance(obj, functools.partial):\n        obj = obj.func\n\n    return asyncio.iscoroutinefunction(obj) or (\n        callable(obj) and asyncio.iscoroutinefunction(obj.__call__)\n    )",
+      "kind": "other",
+      "reason": "starlette/middleware/base.py and tests/middleware/test_wsgi.py now import collapse_excgroups from starlette._utils; the shared helper must be defined there.",
+      "suggested_change": "Add collapse_excgroups (and its contextmanager/exceptiongroup imports) to starlette/_utils.py.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "fuzzy",
+      "score": 95.3,
+      "line_start": 25,
+      "line_end": 30
+    }
+  ]
+}

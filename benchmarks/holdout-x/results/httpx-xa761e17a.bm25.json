@@ -1,0 +1,87 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "bm25",
+  "intent": "Find every location in the current repository that must also change for this change to be complete and consistent.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 3,
+    "prompt_tokens": 25130,
+    "completion_tokens": 13935,
+    "seconds": 119.9
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers",
+      "kind": "types",
+      "reason": "`_client.py` now checks `response.has_redirect_location`, but `Response` has no such property. Add it next to `is_redirect`; with `codes.is_redirect` broadened to all 3xx it also needs to preserve the previous redirect-status semantics.",
+      "suggested_change": "Add a `has_redirect_location` property on `Response` alongside `is_redirect`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1406,
+      "line_end": 1408
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_error(self) -> bool:\n        return codes.is_error(self.status_code)",
+      "kind": "types",
+      "reason": "The new `codes.is_informational`/`is_success`/`is_client_error`/`is_server_error` helpers need matching `Response` properties. The added tests call `response.is_informational`, `response.is_client_error` and `response.is_server_error`, and the change title includes `is_success`.",
+      "suggested_change": "Add `is_informational`, `is_success`, `is_client_error`, and `is_server_error` properties on `Response`.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1402,
+      "line_end": 1404
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        if codes.is_client_error(self.status_code):\n            message = message.format(self, error_type=\"Client Error\")\n            raise HTTPStatusError(message, request=request, response=self)",
+      "kind": "types",
+      "reason": "The new tests expect `raise_for_status()` to raise for 1xx and 3xx responses with `Informational response ...` / `Redirect response ...` messages, and to use the new quoted message format for 4xx/5xx. The current method only handles client/server errors with the old `403 Client Error: ... for url:` format.",
+      "suggested_change": "Handle 1xx and 3xx statuses and update the message formatting for all status classes.",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1426,
+      "line_end": 1428
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404",
+      "kind": "docs",
+      "reason": "This example shows the old `raise_for_status()` message. It must be updated to the new format (`404 Client error '404 Not Found' for url '...'`) after the exception message change.",
+      "suggested_change": "Update the traceback example to the new `raise_for_status()` message format.",
+      "confidence": 0.8,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 290,
+      "line_end": 290
+    },
+    {
+      "path": "CHANGELOG.md",
+      "quote": "* Add `103 Early Hints` and `425 Too Early` status codes. (Pull #1244)",
+      "kind": "docs",
+      "reason": "Add an entry for the new status-code helper methods and the broadened `is_redirect` semantics under the unreleased Added section.",
+      "suggested_change": "Add a changelog bullet for the status-code helper methods and changed `is_redirect` behavior.",
+      "confidence": 0.6,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 219,
+      "line_end": 219
+    }
+  ]
+}

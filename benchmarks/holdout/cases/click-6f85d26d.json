@@ -1,0 +1,19 @@
+{
+  "id": "click-6f85d26d",
+  "repo": "click",
+  "commit": "6f85d26dcd50c1745e81040ed4f2b61f8bf293cf",
+  "parent": "df2e5ed8c4e89f51ff4eddb9600d913083613e62",
+  "title": "Do not trigger a `BytesWarning` under `python -bb`",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_types.py",
+      "line_start": 127,
+      "line_end": 132,
+      "hunk": "@@ -125,6 +127,29 @@ def test_path_type(runner, cls, expect):\n     assert result.return_value == expect\n \n \n+def test_path_dash_no_byteswarning():\n+    \"\"\"Detecting the ``-`` dash sentinel must not compare ``bytes`` against\n+    ``str``, which raises a ``BytesWarning`` under ``python -bb``.\n+\n+    The warning is only emitted when the interpreter runs with ``-b``, so this\n+    has to be checked in a subprocess. ``-bb`` turns the warning into an error,\n+    so a clean exit means no mismatched comparison happened.\n+    \"\"\"\n+    program = (\n+        \"import click\\n\"\n+        \"convert = click.Path(allow_dash=True).convert\\n\"\n+        \"for value in ('-', '', b'-', b''):\\n\"\n+        \"    convert(value, None, None)\\n\"\n+    )\n+    result = subprocess.run(\n+        [sys.executable, \"-bb\", \"-c\", program],\n+        capture_output=True,\n+        text=True,\n+    )\n+    assert result.returncode == 0, result.stderr\n+    assert \"BytesWarning\" not in result.stderr\n+\n+\n def _symlinks_supported():\n     with tempfile.TemporaryDirectory(prefix=\"click-pytest-\") as tempdir:\n         target = os.path.join(tempdir, \"target\")"
+    }
+  ],
+  "diff": "diff --git a/src/click/types.py b/src/click/types.py\nindex 1e9872e..a27983b 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1102,11 +1102,12 @@ class Path(ParamType[str | bytes | os.PathLike[str]]):\n         param: Parameter | None,\n         ctx: Context | None,\n     ) -> str | bytes | os.PathLike[str]:\n         rv = value\n \n-        is_dash = self.file_okay and self.allow_dash and rv in (b\"-\", \"-\")\n+        dash = b\"-\" if isinstance(rv, bytes) else \"-\"\n+        is_dash = self.file_okay and self.allow_dash and rv == dash\n \n         if not is_dash:\n             if self.resolve_path:\n                 rv = os.path.realpath(rv)\n \ndiff --git a/tests/test_types.py b/tests/test_types.py\nindex 185824d..8688b67 100644\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -1,8 +1,10 @@\n import os.path\n import pathlib\n import platform\n+import subprocess\n+import sys\n import tempfile\n \n import pytest\n \n import click\n",
+  "exclude": []
+}

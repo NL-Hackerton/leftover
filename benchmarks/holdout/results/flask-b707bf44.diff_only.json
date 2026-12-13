@@ -1,0 +1,45 @@
+{
+  "case": "flask-b707bf44",
+  "strategy": "diff_only",
+  "intent": "Preserve the HttpOnly flag when deleting the session cookie",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 18989,
+    "completion_tokens": 3307,
+    "seconds": 69.16
+  },
+  "locations": [
+    {
+      "path": "src/flask/sessions.py",
+      "quote": "samesite = self.get_cookie_samesite(app)",
+      "kind": "config",
+      "reason": "The diff removes the only assignment of httponly, but httponly is still passed to response.set_cookie later in save_session, so the name is now undefined and saving any session raises NameError. The assignment httponly = self.get_cookie_httponly(app) must be restored here alongside the other cookie options so it is available to both the delete_cookie and set_cookie calls.",
+      "suggested_change": "httponly = self.get_cookie_httponly(app)",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 385,
+      "line_end": 385
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "quote": "                response.delete_cookie(\n                    name, domain=domain, path=path, secure=secure, samesite=samesite\n                )",
+      "kind": "call_site",
+      "reason": "This is the call the change is meant to fix: the deleted session cookie still omits the httponly flag while set_cookie sets it. Add httponly=httponly to the delete_cookie arguments (with the assignment restored above) so the deletion matches the cookie that was originally set.",
+      "suggested_change": "                response.delete_cookie(\n                    name,\n                    domain=domain,\n                    path=path,\n                    secure=secure,\n                    samesite=samesite,\n                    httponly=httponly,\n                )",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 391,
+      "line_end": 393
+    }
+  ]
+}

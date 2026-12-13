@@ -1,0 +1,45 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "diff_only",
+  "intent": "Migrate httpx's dispatch/connection layer to the httpcore transport interface and align the surrounding API, exceptions, models, and tests.",
+  "score": {
+    "held_out": 70,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 88775,
+    "completion_tokens": 29889,
+    "seconds": 244.99
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "if typing.TYPE_CHECKING:  # pragma: no cover\n    from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "kind": "types",
+      "reason": "The change deletes httpx/_dispatch/base.py along with the old dispatcher interface, but this TYPE_CHECKING import still references AsyncDispatcher from that deleted module. It must be removed or rewritten against the new transport interface, otherwise static type checking of _models.py fails.",
+      "suggested_change": "Remove the stale TYPE_CHECKING import of AsyncDispatcher from ._dispatch.base, or replace it with the appropriate httpcore transport type if one is actually needed.",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 57,
+      "line_end": 58
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "        except HTTPError as exc:\n            # Add the original request to any HTTPError unless\n            # there'a already a request attached in the case of\n            # a ProxyError.",
+      "kind": "types",
+      "reason": "After the migration, transport failures are raised as httpcore exceptions (for example httpcore.ProxyError, httpcore.ConnectTimeout, httpcore.ProtocolError), while httpx._exceptions.HTTPError remains the application-level HTTP error type. Catching HTTPError here no longer catches transport errors, so the code that attaches the original request to transport exceptions is bypassed. It should catch httpcore.HTTPError (the httpcore base exception) instead. The same issue exists in both Client.send_single_request and AsyncClient.send_single_request.",
+      "suggested_change": "Change the exception clause to catch httpcore.HTTPError (and keep the existing request-attachment logic). Apply the same change to the async send_single_request implementation.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 721,
+      "line_end": 724
+    }
+  ]
+}

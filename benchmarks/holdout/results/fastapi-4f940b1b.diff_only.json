@@ -1,0 +1,45 @@
+{
+  "case": "fastapi-4f940b1b",
+  "strategy": "diff_only",
+  "intent": "Report locations not already changed by the diff",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 2692,
+    "completion_tokens": 3261,
+    "seconds": 30.18
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "You can also use `url_for()` inside of the template, and use it, for example, with the `StaticFiles` you mounted with the `name=\"static\"`.",
+      "kind": "docs",
+      "reason": "The change adds a new example (`docs_src/templates/tutorial002_py310.py` plus `templates/item_path.html`) but the Templates page never references or renders it. The static-files section is where the new example belongs, so the docs remain incomplete without an include such as `{!../../docs_src/templates/tutorial002_py310.py!}`.",
+      "suggested_change": "Add a reference to the new tutorial002 example (and its `item_path.html` template) in this section.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 114,
+      "line_end": 114
+    },
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "```jinja\n<a href=\"{{ url_for('read_item', id=id) }}\">\n```",
+      "kind": "docs",
+      "reason": "The new template uses `url_for(...).path`, but the existing explanation only shows `url_for(...)` as a string and never explains the `.path` attribute. Since the change is specifically about documenting URL paths in templates, this section must explain that `url_for()` returns a URL object and `.path` extracts the path component (including `root_path`/mount prefixes).",
+      "suggested_change": "Explain the `.path` attribute here and show the `{{ url_for(...).path }}` form used by the new example.",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 98,
+      "line_end": 100
+    }
+  ]
+}

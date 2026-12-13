@@ -1,0 +1,19 @@
+{
+  "id": "starlette-fd662b17",
+  "repo": "starlette",
+  "commit": "fd662b17b9cc41dca32a03509305619643f2dd61",
+  "parent": "41db6a707f2636526847dbda0e5610e732e6b4fc",
+  "title": "Implement `identity` on `SimpleUser` and `UnauthenticatedUser` (#3271)",
+  "hunks_total": 4,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_authentication.py",
+      "line_start": 47,
+      "line_end": 51,
+      "hunk": "@@ -47,6 +47,7 @@ def homepage(request: Request) -> JSONResponse:\n         {\n             \"authenticated\": request.user.is_authenticated,\n             \"user\": request.user.display_name,\n+            \"identity\": request.user.identity,\n         }\n     )"
+    }
+  ],
+  "diff": "diff --git a/starlette/authentication.py b/starlette/authentication.py\nindex 63c4da0..317ef01 100644\n--- a/starlette/authentication.py\n+++ b/starlette/authentication.py\n@@ -136,14 +136,22 @@ class SimpleUser(BaseUser):\n \n     @property\n     def display_name(self) -> str:\n         return self.username\n \n+    @property\n+    def identity(self) -> str:\n+        return self.username\n+\n \n class UnauthenticatedUser(BaseUser):\n     @property\n     def is_authenticated(self) -> bool:\n         return False\n \n     @property\n     def display_name(self) -> str:\n         return \"\"\n+\n+    @property\n+    def identity(self) -> str:\n+        return \"\"\ndiff --git a/tests/test_authentication.py b/tests/test_authentication.py\nindex 18f7c80..dcb37c4 100644\n--- a/tests/test_authentication.py\n+++ b/tests/test_authentication.py\n@@ -211,15 +211,15 @@ def test_invalid_decorator_usage() -> None:\n \n def test_user_interface(test_client_factory: TestClientFactory) -> None:\n     with test_client_factory(app) as client:\n         response = client.get(\"/\")\n         assert response.status_code == 200\n-        assert response.json() == {\"authenticated\": False, \"user\": \"\"}\n+        assert response.json() == {\"authenticated\": False, \"user\": \"\", \"identity\": \"\"}\n \n         response = client.get(\"/\", auth=(\"tomchristie\", \"example\"))\n         assert response.status_code == 200\n-        assert response.json() == {\"authenticated\": True, \"user\": \"tomchristie\"}\n+        assert response.json() == {\"authenticated\": True, \"user\": \"tomchristie\", \"identity\": \"tomchristie\"}\n \n \n def test_authentication_required(test_client_factory: TestClientFactory) -> None:\n     with test_client_factory(app) as client:\n         response = client.get(\"/dashboard\")\n",
+  "exclude": []
+}

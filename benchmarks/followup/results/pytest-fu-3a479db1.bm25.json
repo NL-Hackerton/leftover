@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-3a479db1",
+  "strategy": "bm25",
+  "intent": "json",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 34166,
+    "completion_tokens": 10007,
+    "seconds": 205.91
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/hookspec.py",
+      "quote": "The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "kind": "docs",
+      "reason": "The pathlib hook parameter was renamed from ``fspath`` to ``module_path``; this versionchanged note still refers to the removed ``fspath`` name.",
+      "suggested_change": "The ``path`` parameter has been deprecated in favor of ``module_path``.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357
+    }
+  ]
+}

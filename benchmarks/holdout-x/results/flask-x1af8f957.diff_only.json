@@ -1,0 +1,27 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "diff_only",
+  "intent": "Fix super call in list comprehension",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 23657,
+    "completion_tokens": 9333,
+    "seconds": 183.83
+  },
+  "locations": [
+    {
+      "path": "src/flask/cli.py",
+      "quote": "return [super().convert(p, param, ctx) for p in value]",
+      "kind": "other",
+      "reason": "The changelog and a test were added, but the actual fix is missing. In SeparatedPathType.convert, zero-argument super() inside the list comprehension cannot resolve __class__/self, so multiple --extra-files or --exclude-patterns values still raise RuntimeError. This line must be changed (e.g. to super(SeparatedPathType, self).convert(p, param, ctx)).",
+      "suggested_change": "Use an explicit super(SeparatedPathType, self) call inside the comprehension.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

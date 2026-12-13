@@ -1,0 +1,31 @@
+{
+  "case": "starlette-075efd0c",
+  "strategy": "bm25",
+  "intent": "complete the token_hex boundary change",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23569,
+    "completion_tokens": 1463,
+    "seconds": 11.86
+  },
+  "locations": [
+    {
+      "path": "starlette/responses.py",
+      "quote": "from random import choices as random_choices",
+      "kind": "other",
+      "reason": "The boundary is now generated with token_hex, but responses.py still imports random_choices from random and never imports token_hex from secrets. This import must be replaced (e.g. with `from secrets import token_hex`), otherwise the new code raises NameError and the old import is unused.",
+      "suggested_change": "from secrets import token_hex",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    }
+  ]
+}

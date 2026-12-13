@@ -1,0 +1,31 @@
+{
+  "case": "starlette-075efd0c",
+  "strategy": "diff_only",
+  "intent": "generate multipart boundary with secrets.token_hex(13) instead of random choices",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 12712,
+    "completion_tokens": 680,
+    "seconds": 10.72
+  },
+  "locations": [
+    {
+      "path": "starlette/responses.py",
+      "quote": "from random import choices as random_choices",
+      "kind": "types",
+      "reason": "The diff switches the multipart boundary to token_hex(13), but this module still imports random_choices and never imports token_hex. Replace this import with `from secrets import token_hex` (otherwise the new call raises NameError and the old import is dead).",
+      "suggested_change": "from secrets import token_hex",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    }
+  ]
+}

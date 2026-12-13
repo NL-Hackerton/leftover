@@ -1,0 +1,45 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "diff_only",
+  "intent": "complete",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 27495,
+    "completion_tokens": 5626,
+    "seconds": 56.66
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "The `Client` constructor now accepts `event_hooks`, but the `Client` docstring parameter list does not document it. The API reference is generated from this docstring, so it will omit the new argument.",
+      "suggested_change": "Add a bullet such as `* **event_hooks** - *(optional)* A dictionary of event hooks.` after the `max_redirects` entry.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "The `AsyncClient` constructor now accepts `event_hooks`, but the `AsyncClient` docstring parameter list does not document it. The API reference is generated from this docstring, so it will omit the new argument.",
+      "suggested_change": "Add a bullet such as `* **event_hooks** - *(optional)* A dictionary of event hooks.` after the `max_redirects` entry.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    }
+  ]
+}

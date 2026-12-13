@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-cba41585",
+  "strategy": "diff_only",
+  "intent": "Document the new sponsor banner workflow",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 14733,
+    "completion_tokens": 45586,
+    "seconds": 881.88
+  },
+  "locations": [
+    {
+      "path": ".github/labeler.yml",
+      "quote": "docs/en/overrides/main.html",
+      "kind": "docs",
+      "reason": "Maintainer docs still point at the old hand-edited banner location in main.html; the banner is now generated from sponsors.yml into partials/banner-sponsors.html.",
+      "suggested_change": "Update the docs to reference docs/en/overrides/partials/banner-sponsors.html and the `python scripts/docs.py render-banner-sponsors` command.",
+      "confidence": 0.35,
+      "id": "L001",
+      "status": "verified",
+      "corrected_from": "docs/en/docs/management-tasks.md",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 11,
+      "line_end": 11
+    }
+  ]
+}

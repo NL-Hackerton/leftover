@@ -1,0 +1,16 @@
+{
+  "case": "typer-x06fce7dc",
+  "strategy": "diff_only",
+  "intent": "When a variadic (nargs=-1) argument receives no values, treat the empty tuple as None unconditionally so that environment variables, the default map, and the parameter default can all be resolved, instead of only doing so when an env var is defined.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 4693,
+    "completion_tokens": 1787,
+    "seconds": 20.0
+  },
+  "locations": []
+}

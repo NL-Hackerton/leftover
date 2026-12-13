@@ -1,0 +1,31 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "full",
+  "intent": "The diff adds a `(exit-codes)=` anchor and links to `{ref}`exception-handling-exit-codes``, but that reference target does not exist anywhere in the repository.",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 242383,
+    "completion_tokens": 2734,
+    "seconds": 48.95
+  },
+  "locations": [
+    {
+      "confidence": 0.97,
+      "kind": "docs",
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?\n-------------------------",
+      "reason": "This is the section that documents Click's exit codes (1 for ClickException/Abort, 0 on success), which is exactly what the new `{ref}`exception-handling-exit-codes`` link in docs/command-line-reference.md points to. The label `.. _exception-handling-exit-codes:` must be added above this heading (or the reference renamed to an existing target), otherwise Sphinx reports an undefined label and the docs build fails with -W.",
+      "suggested_change": "Add the label line above the section heading:\n\n.. _exception-handling-exit-codes:\n\nWhere are Errors Handled?\n-------------------------",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 11
+    }
+  ]
+}

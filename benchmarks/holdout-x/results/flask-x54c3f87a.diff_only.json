@@ -1,0 +1,27 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "diff_only",
+  "intent": "The changelog entry claims a type hint fix for FlaskCliRunner.invoke, but the diff only updates CHANGES.rst. The actual method signature in the testing client must also be updated to match Click's invoke signature.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 18707,
+    "completion_tokens": 3170,
+    "seconds": 38.91
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "        self, cli: BaseCommand, args: str | t.Sequence[str] | None = None, **kwargs: t.Any",
+      "kind": "types",
+      "reason": "FlaskCliRunner.invoke overrides click.testing.CliRunner.invoke. Its current signature collapses Click's parameters into **kwargs and uses a narrower args type, so the reported type hint fix is incomplete unless this override is updated as well.",
+      "suggested_change": "Match click.testing.CliRunner.invoke's parameters (cli, args, input, env, catch_exceptions, color, **extra) and return Result.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-d731a358",
+  "strategy": "bm25",
+  "intent": "The change removes the per-dependency sync logic from `pdm_build.py` and deletes the `sync-dependencies` key from `pyproject.toml`, so the wrapper packages now pin every dependency to the main version.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 20456,
+    "completion_tokens": 1750,
+    "seconds": 16.87
+  },
+  "locations": [
+    {
+      "path": "pdm_build.py",
+      "quote": "    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n        \"_internal-slim-build\"\n    ][\"sync-dependencies\"]",
+      "kind": "config",
+      "reason": "`sync_dependencies` is now unused after the loop change, but this lookup still reads the `sync-dependencies` key that the diff deleted from `pyproject.toml`. Building any wrapper package (`typer-slim`, `typer-cli`) would raise a `KeyError` on the missing key, so this retrieval (and its stale comment) must be removed as well.",
+      "suggested_change": "Delete the `sync_dependencies` assignment and its comment; the value is no longer used.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 16
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-f35ae0da",
+  "strategy": "bm25",
+  "intent": "Findings",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23803,
+    "completion_tokens": 2878,
+    "seconds": 29.04
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "highlighter = OptionHighlighter()\nnegative_highlighter = NegativeOptionHighlighter()",
+      "kind": "other",
+      "reason": "The new `_has_ansi_character()` helper references `ANSI_PREFIX`, but no `ANSI_PREFIX` constant (or import) exists anywhere in the repository. The diff adds the use without the definition, so any help text going through `_make_rich_text()` in rich mode will raise `NameError`. It needs to be defined as a module-level constant alongside the other rich_utils constants (e.g. `ANSI_PREFIX = \"\\x1b[\"`).",
+      "suggested_change": "Add `ANSI_PREFIX = \"\\x1b[\"` (or an equivalent constant) near the other module constants before `_has_ansi_character()` is used.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 123,
+      "line_end": 124
+    }
+  ]
+}

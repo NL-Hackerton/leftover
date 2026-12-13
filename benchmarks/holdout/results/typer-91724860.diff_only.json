@@ -1,0 +1,31 @@
+{
+  "case": "typer-91724860",
+  "strategy": "diff_only",
+  "intent": "Fix hidden commands/subcommands being displayed in help output when Rich markup is disabled, and add regression coverage for hidden options and commands.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 2116,
+    "completion_tokens": 20609,
+    "seconds": 423.28
+  },
+  "locations": [
+    {
+      "path": "typer/core.py",
+      "quote": "cmd = self.get_command(ctx, subcommand)",
+      "kind": "other",
+      "reason": "The non-Rich help-formatting path in TyperGroup must skip commands whose `hidden` attribute is true; the test monkeypatches typer.core.HAS_RICH and asserts hidden commands are absent, so the source fix belongs here.",
+      "suggested_change": "Add a `if cmd.hidden: continue` check immediately after resolving the command in the non-Rich command-listing path (or defer to click's format_commands, which already filters hidden commands).",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1053,
+      "line_end": 1053
+    }
+  ]
+}

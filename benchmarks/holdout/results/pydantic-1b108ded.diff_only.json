@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-1b108ded",
+  "strategy": "diff_only",
+  "intent": "Find where the added `Any` import is supposed to be used, since no test in the file uses it after the Rust fields-set counting change.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 9853,
+    "completion_tokens": 30239,
+    "seconds": 648.21
+  },
+  "locations": [
+    {
+      "path": "tests/types/unions/test_union.py",
+      "quote": "    a1 = A1()\n    a2 = A2()\n\n    X(x=a1)\n    X(x=a2)",
+      "kind": "tests",
+      "reason": "The diff adds `Any` to the typing imports but nothing in the file uses it. The regression test for the smart-union fields-set counting change is missing; it belongs with the rest of the union tests and should exercise the case where a model's field count is now added exactly once (for example a union between a model and a TypedDict/model with an `Any` field).",
+      "suggested_change": "Add the missing regression test using `Any` at the end of the union tests (or remove the now-unused `Any` import if no test is intended).",
+      "confidence": 0.3,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 273,
+      "line_end": 277
+    }
+  ]
+}

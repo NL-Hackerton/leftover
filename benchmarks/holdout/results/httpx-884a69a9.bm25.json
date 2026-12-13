@@ -1,0 +1,16 @@
+{
+  "case": "httpx-884a69a9",
+  "strategy": "bm25",
+  "intent": "Enable mypy strict_equality",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 22833,
+    "completion_tokens": 21426,
+    "seconds": 169.77
+  },
+  "locations": []
+}

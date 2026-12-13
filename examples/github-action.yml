@@ -1,0 +1,42 @@
+# Leftover on pull requests: when a maintainer adds the `leftover` label, read the whole
+# repository plus the PR diff in one SubQ Savant request and post the places the PR
+# still has to touch. The comment is updated in place on later pushes, and verified
+# locations are uploaded to code scanning (SARIF).
+#
+# The whole repository is sent to the SubQ API. Use it only where that is allowed.
+name: leftover
+on:
+  pull_request:
+    types: [labeled, synchronize]
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+jobs:
+  leftover:
+    # Secrets are not available to pull requests from forks.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'leftover') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - name: Find what this PR forgot
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+        run: |
+          uvx --from git+https://github.com/NL-Hackerton/leftover leftover pr . \
+            --base origin/${{ github.base_ref }} --out leftover-report
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} \
+            --body-file leftover-report/leftover.md --edit-last --create-if-none
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: leftover-report/leftover.sarif

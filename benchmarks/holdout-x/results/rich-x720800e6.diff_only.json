@@ -1,0 +1,16 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "diff_only",
+  "intent": "Release version bump to 13.5.2: CHANGELOG entry and pyproject version are updated consistently; no other location in the provided repository needs changing.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 21964,
+    "completion_tokens": 2907,
+    "seconds": 61.51
+  },
+  "locations": []
+}

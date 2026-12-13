@@ -1,0 +1,31 @@
+{
+  "case": "flask-5ce121dd",
+  "strategy": "full",
+  "intent": "Replace uses of private monkeypatch API",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 281379,
+    "completion_tokens": 2367,
+    "seconds": 27.96
+  },
+  "locations": [
+    {
+      "confidence": 1.0,
+      "kind": "tests",
+      "path": "tests/test_cli.py",
+      "quote": "        monkeypatch._setitem.append((os.environ, item, notset))",
+      "reason": "The diff removes the private `_pytest.monkeypatch.notset` import and migrates away from private monkeypatch internals, but `test_dotenv_path` still uses both `monkeypatch._setitem` and `notset`. It should use `monkeypatch.delenv(item, False)` like `test_load_dotenv`, otherwise it will raise `NameError`.",
+      "suggested_change": "for item in (\"FOO\", \"BAR\", \"EGGS\"):\n        monkeypatch.delenv(item, False)",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 560,
+      "line_end": 560
+    }
+  ]
+}

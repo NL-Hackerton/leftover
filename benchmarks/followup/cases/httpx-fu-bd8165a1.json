@@ -1,0 +1,20 @@
+{
+  "id": "httpx-fu-bd8165a1",
+  "repo": "httpx",
+  "kind": "follow_up",
+  "commit": "bd8165a1",
+  "parent": "84ca2010e1147f0b0e264cafacb00ee5bacb6517",
+  "original": "a226c608",
+  "title": "Fix #1146 Set default allow_redirects to true (#1183)",
+  "follow_up_subject": "Cleanup docstring leftover for #1183 (#1201)",
+  "held_out": [
+    {
+      "path": "httpx/_api.py",
+      "line_start": 235,
+      "line_end": 243,
+      "hunk": "@@ -235,9 +235,7 @@ def head(\n     **Parameters**: See `httpx.request`.\n \n     Note that the `data`, `files`, and `json` parameters are not available on\n-    this function, as `HEAD` requests should not include a request body. The\n-    `HEAD` method also differs from the other cases in that `allow_redirects`\n-    defaults to `False`.\n+    this function, as `HEAD` requests should not include a request body.\n     \"\"\"\n     return request(\n         \"HEAD\","
+    }
+  ],
+  "diff": "diff --git a/httpx/_api.py b/httpx/_api.py\nindex a300f63..4c608f0 100644\n--- a/httpx/_api.py\n+++ b/httpx/_api.py\n@@ -212,11 +212,11 @@ def head(\n     *,\n     params: QueryParamTypes = None,\n     headers: HeaderTypes = None,\n     cookies: CookieTypes = None,\n     auth: AuthTypes = None,\n-    allow_redirects: bool = False,  # Note: Differs to usual default.\n+    allow_redirects: bool = True,\n     cert: CertTypes = None,\n     verify: VerifyTypes = True,\n     timeout: TimeoutTypes = DEFAULT_TIMEOUT_CONFIG,\n     trust_env: bool = True,\n ) -> Response:\ndiff --git a/httpx/_client.py b/httpx/_client.py\nindex e3b2f5b..53d52e5 100644\n--- a/httpx/_client.py\n+++ b/httpx/_client.py\n@@ -847,11 +847,11 @@ class Client(BaseClient):\n         *,\n         params: QueryParamTypes = None,\n         headers: HeaderTypes = None,\n         cookies: CookieTypes = None,\n         auth: typing.Union[AuthTypes, UnsetType] = UNSET,\n-        allow_redirects: bool = False,  # NOTE: Differs to usual default.\n+        allow_redirects: bool = True,\n         timeout: typing.Union[TimeoutTypes, UnsetType] = UNSET,\n     ) -> Response:\n         \"\"\"\n         Send a `HEAD` request.\n \n@@ -1451,11 +1451,11 @@ class AsyncClient(BaseClient):\n         *,\n         params: QueryParamTypes = None,\n         headers: HeaderTypes = None,\n         cookies: CookieTypes = None,\n         auth: typing.Union[AuthTypes, UnsetType] = UNSET,\n-        allow_redirects: bool = False,  # NOTE: Differs to usual default.\n+        allow_redirects: bool = True,\n         timeout: typing.Union[TimeoutTypes, UnsetType] = UNSET,\n     ) -> Response:\n         \"\"\"\n         Send a `HEAD` request.\n \n",
+  "exclude": []
+}

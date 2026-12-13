@@ -1,0 +1,31 @@
+{
+  "case": "typer-x06fce7dc",
+  "strategy": "full",
+  "intent": "none",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 430831,
+    "completion_tokens": 15314,
+    "seconds": 180.87
+  },
+  "locations": [
+    {
+      "confidence": 0.62,
+      "kind": "tests",
+      "path": "tests/test_types.py",
+      "quote": "assert \"Hello Morty!\" in result.output",
+      "reason": "The parser change makes a variadic argument with no command-line values fall back to its default (and default_map/envvar). The existing `hello_all` command is declared with `names: list[str] = typer.Argument([\"World\"], envvar=\"NAMES\")`, but only its envvar path is tested. Without a regression test invoking `hello-all` with `NAMES` unset, nothing verifies that the `[\"World\"]` default is now used instead of an empty tuple.",
+      "suggested_change": "Add a test (e.g. right after `test_split_envvar_value`) that deletes `NAMES` from the environment, invokes `hello-all`, and asserts `Hello World!` is printed.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 53,
+      "line_end": 53
+    }
+  ]
+}

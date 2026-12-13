@@ -1,0 +1,31 @@
+{
+  "case": "click-ffd43e9d",
+  "strategy": "full",
+  "intent": "The diff restores _compat.should_strip_ansi from old__compat_should_strip_ansi, but that variable is never saved before the patching happens, so the finally block raises NameError and the original is never restored.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 206661,
+    "completion_tokens": 1184,
+    "seconds": 18.67
+  },
+  "locations": [
+    {
+      "confidence": 1,
+      "kind": "other",
+      "path": "src/click/testing.py",
+      "quote": "        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore",
+      "reason": "The old value of _compat.should_strip_ansi must be captured here (parallel to old_should_strip_ansi for utils) before it is overwritten later in isolation(). The new restore line in the diff references old__compat_should_strip_ansi, which is otherwise undefined, causing a NameError in the finally block and leaving the patched function in place.",
+      "suggested_change": "Add `old__compat_should_strip_ansi = _compat.should_strip_ansi` after this line.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 314,
+      "line_end": 314
+    }
+  ]
+}

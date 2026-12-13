@@ -1,0 +1,31 @@
+{
+  "case": "typer-5568bab2",
+  "strategy": "full",
+  "intent": "The diff adds a regression test (test_option_envvar_list) asserting that an envvar used by a list Option is split on whitespace, but the implementation that returns the envvar value for Typer options does not split it.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 426799,
+    "completion_tokens": 5890,
+    "seconds": 81.13
+  },
+  "locations": [
+    {
+      "path": "typer/core.py",
+      "quote": "    def value_from_envvar(self, ctx: _click.Context) -> Any:\n        rv = self.resolve_envvar_value(ctx)\n\n        # Absent environment variable or an empty string is interpreted as unset.\n        if rv is None:\n            return None\n        return rv",
+      "kind": "types",
+      "reason": "TyperOption overrides Parameter.value_from_envvar and returns the raw environment string. For a list Option (multiple=True) that string is later rejected/iterated by type_cast_value instead of being split into items, so the new test_option_envvar_list cannot pass. The override must split the value (e.g. with self.type.split_envvar_value(rv)) when the parameter is multiple or nargs != 1, like the base implementation does.",
+      "suggested_change": "if rv is None:\n            return None\n        if self.multiple or self.nargs != 1:\n            rv = self.type.split_envvar_value(rv)\n        return rv",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 669,
+      "line_end": 675
+    }
+  ]
+}

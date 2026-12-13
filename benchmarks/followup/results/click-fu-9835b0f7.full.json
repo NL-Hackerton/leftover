@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 322920,
+    "completion_tokens": 12238,
+    "seconds": 161.56
+  },
+  "locations": [
+    {
+      "confidence": 0.8,
+      "kind": "tests",
+      "path": "tests/test_termui.py",
+      "quote": "    # Drop the wrapper reference and force finalization: the old bug closed the\n    # borrowed buffer when the TextIOWrapper built by get_pager_file was\n    # garbage-collected.",
+      "reason": "get_pager_file no longer constructs a TextIOWrapper: it yields a _PagerWriter wrapping the pager stream. The comment describes the old implementation and should name the new wrapper so the regression test stays understandable.",
+      "suggested_change": "Update the comment to say the _PagerWriter/stream is finalized, not a TextIOWrapper built by get_pager_file.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 863,
+      "line_end": 865
+    }
+  ]
+}

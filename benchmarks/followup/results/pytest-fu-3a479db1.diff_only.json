@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-3a479db1",
+  "strategy": "diff_only",
+  "intent": "Find every remaining location that must change to complete the pathlib hook-parameter rename.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 163036,
+    "completion_tokens": 6990,
+    "seconds": 98.97
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/hookspec.py",
+      "quote": "        The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "kind": "docs",
+      "reason": "This hookspec documentation still names the old pathlib parameter ``fspath``. After the rename the pathlib parameter is ``module_path``, so the deprecation note must refer to ``module_path`` instead.",
+      "suggested_change": "        The ``path`` parameter has been deprecated in favor of ``module_path``.",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357
+    }
+  ]
+}

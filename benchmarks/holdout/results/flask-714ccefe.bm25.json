@@ -1,0 +1,31 @@
+{
+  "case": "flask-714ccefe",
+  "strategy": "bm25",
+  "intent": "Deprecate accessing or setting json_encoder/json_decoder and switch internal JSON handling to _json_encoder/_json_decoder.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 27888,
+    "completion_tokens": 18762,
+    "seconds": 166.28
+  },
+  "locations": [
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "_json_encoder: t.Union[t.Type[json.JSONEncoder], None] = None",
+      "kind": "other",
+      "reason": "Blueprint now annotates _json_encoder/_json_decoder and its property signatures with json.JSONEncoder/json.JSONDecoder, but blueprints.py does not import json. Add `import json` (the same change was made in app.py and scaffold.py), otherwise these annotations raise NameError when the module is imported.",
+      "suggested_change": "import json",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 175,
+      "line_end": 175
+    }
+  ]
+}

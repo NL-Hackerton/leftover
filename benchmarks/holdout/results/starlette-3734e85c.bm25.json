@@ -1,0 +1,31 @@
+{
+  "case": "starlette-3734e85c",
+  "strategy": "bm25",
+  "intent": "Do not use the deprecated `method` parameter in `FileResponse` inside of `StaticFiles`, and drop the warning filter that hid it.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23438,
+    "completion_tokens": 12252,
+    "seconds": 306.33
+  },
+  "locations": [
+    {
+      "path": "starlette/staticfiles.py",
+      "quote": "        method = scope[\"method\"]\n        request_headers = Headers(scope=scope)\n\n        response = FileResponse(\n            full_path,\n            status_code=status_code,\n            stat_result=stat_result,\n            method=method,\n        )",
+      "kind": "example",
+      "reason": "StaticFiles still passes the deprecated `method` argument to FileResponse (and keeps the now-unused `method` variable). Since the corresponding DeprecationWarning filter was removed from pyproject.toml, this warning now surfaces as an error whenever StaticFiles serves a file, so the argument and variable must be removed here as well.",
+      "suggested_change": "Remove the `method = scope[\"method\"]` assignment and the `method=method,` argument from the FileResponse call.",
+      "confidence": 0.73,
+      "id": "L001",
+      "status": "verified",
+      "match": "fuzzy",
+      "score": 99.4,
+      "line_start": 186,
+      "line_end": 192
+    }
+  ]
+}

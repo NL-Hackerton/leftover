@@ -1,0 +1,19 @@
+{
+  "id": "starlette-xe160a17c",
+  "repo": "starlette",
+  "commit": "e160a17c0897f359552ede70e827cc3fefaf1b22",
+  "parent": "844220819f1cfcf2726d1628dd4ea597182d6f3e",
+  "title": "Don't group duplicated headers on a single string on the `TestClient` (#2219)",
+  "hunks_total": 4,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "starlette/testclient.py",
+      "line_start": 225,
+      "line_end": 231,
+      "hunk": "@@ -225,7 +225,7 @@ class _TestClientTransport(httpx.BaseTransport):\n         # Include other request headers.\n         headers += [\n             (key.lower().encode(), value.encode())\n-            for key, value in request.headers.items()\n+            for key, value in request.headers.multi_items()\n         ]\n \n         scope: typing.Dict[str, typing.Any]"
+    }
+  ],
+  "diff": "diff --git a/tests/test_testclient.py b/tests/test_testclient.py\nindex 0f36d4d..03f27e2 100644\n--- a/tests/test_testclient.py\n+++ b/tests/test_testclient.py\n@@ -1,17 +1,19 @@\n import itertools\n import sys\n from asyncio import current_task as asyncio_current_task\n from contextlib import asynccontextmanager\n+from typing import Callable\n \n import anyio\n import pytest\n import sniffio\n import trio.lowlevel\n \n from starlette.applications import Starlette\n from starlette.middleware import Middleware\n+from starlette.requests import Request\n from starlette.responses import JSONResponse, RedirectResponse, Response\n from starlette.routing import Route\n from starlette.testclient import TestClient\n from starlette.websockets import WebSocket, WebSocketDisconnect\n \n@@ -340,5 +342,15 @@ def test_forward_nofollow_redirects(test_client_factory):\n         await response(scope, receive, send)\n \n     client = test_client_factory(app, follow_redirects=False)\n     response = client.get(\"/\")\n     assert response.status_code == 307\n+\n+\n+def test_with_duplicate_headers(test_client_factory: Callable[[Starlette], TestClient]):\n+    def homepage(request: Request) -> JSONResponse:\n+        return JSONResponse({\"x-token\": request.headers.getlist(\"x-token\")})\n+\n+    app = Starlette(routes=[Route(\"/\", endpoint=homepage)])\n+    client = test_client_factory(app)\n+    response = client.get(\"/\", headers=[(\"x-token\", \"foo\"), (\"x-token\", \"bar\")])\n+    assert response.json() == {\"x-token\": [\"foo\", \"bar\"]}\n",
+  "exclude": []
+}

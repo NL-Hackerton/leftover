@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "bm25",
+  "intent": "The change anchors importlib-mode module names on the pytest root path and threads that root path through conftest loading. The excerpts show the corresponding signatures and call sites already updated; no additional unmodified location is clearly required by this change alone.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 38261,
+    "completion_tokens": 16201,
+    "seconds": 139.49
+  },
+  "locations": []
+}

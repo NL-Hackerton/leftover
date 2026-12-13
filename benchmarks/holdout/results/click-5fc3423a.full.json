@@ -1,0 +1,31 @@
+{
+  "case": "click-5fc3423a",
+  "strategy": "full",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 240520,
+    "completion_tokens": 6196,
+    "seconds": 103.86
+  },
+  "locations": [
+    {
+      "confidence": 0.98,
+      "kind": "call_site",
+      "path": "src/click/core.py",
+      "quote": "                if param.name not in kwargs and param.expose_value:\n                    kwargs[param.name] = param.type_cast_value(  # type: ignore\n                        ctx, param.get_default(ctx)\n                    )",
+      "reason": "The diff's CHANGES entry and the new parametrized test in tests/test_commands.py assert that Context.invoke() passes None (or () for multiple/nargs=-1) to invoked callbacks when a parameter has no default. However, Context.invoke still feeds param.get_default(ctx) directly into type_cast_value; for a parameter whose default is Sentinel.UNSET, get_default returns UNSET and type_cast_value returns it unchanged for nargs=1 single parameters, so the callback receives UNSET instead of None. The implementation must normalize UNSET to None before type casting (e.g. `default = param.get_default(ctx); if default is UNSET: default = None; kwargs[param.name] = param.type_cast_value(ctx, default)`), which also preserves the expected () for multiple=True and nargs=-1.",
+      "suggested_change": "normalize the default to None when it is UNSET before calling type_cast_value",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 801,
+      "line_end": 804
+    }
+  ]
+}

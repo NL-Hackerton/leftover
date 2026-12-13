@@ -1,0 +1,19 @@
+{
+  "id": "click-ffd43e9d",
+  "repo": "click",
+  "commit": "ffd43e9dc3b90bd698088fc7ebac9dbc6a4444b2",
+  "parent": "9ce8bd84a66526e194668e8d4a05c45dd5b067a4",
+  "title": "Fixed missing reset on _compat.should_strip_ansi.",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "src/click/testing.py",
+      "line_start": 312,
+      "line_end": 317,
+      "hunk": "@@ -312,6 +312,7 @@ class CliRunner:\n         old_hidden_prompt_func = termui.hidden_prompt_func\n         old__getchar_func = termui._getchar\n         old_should_strip_ansi = utils.should_strip_ansi  # type: ignore\n+        old__compat_should_strip_ansi = _compat.should_strip_ansi\n         termui.visible_prompt_func = visible_input\n         termui.hidden_prompt_func = hidden_input\n         termui._getchar = _getchar"
+    }
+  ],
+  "diff": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 7429d33..79b9e9d 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -25,10 +25,12 @@ Unreleased\n     setting when being displayed. :issue:`2193`\n -   Error message when definig option with invalid name is more descriptive.\n     :issue:`2452`\n -   Refactor code generating default ``--help`` option to deduplicate code.\n     :pr:`2563`\n+-   Test ``CLIRunner`` resets patched ``_compat.should_strip_ansi``.\n+    :issue:`2732`\n \n \n Version 8.1.7\n -------------\n \ndiff --git a/src/click/testing.py b/src/click/testing.py\nindex b517fd0..d015c3c 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -344,10 +344,11 @@ class CliRunner:\n             sys.stdin = old_stdin\n             termui.visible_prompt_func = old_visible_prompt_func\n             termui.hidden_prompt_func = old_hidden_prompt_func\n             termui._getchar = old__getchar_func\n             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore\n+            _compat.should_strip_ansi = old__compat_should_strip_ansi\n             formatting.FORCED_WIDTH = old_forced_width\n \n     def invoke(\n         self,\n         cli: \"BaseCommand\",\n",
+  "exclude": []
+}

@@ -1,0 +1,31 @@
+{
+  "case": "starlette-5d98cd52",
+  "strategy": "full",
+  "intent": "Add Python 3.14 to the supported/tested versions (CI matrix) and enable strict docs builds.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 206194,
+    "completion_tokens": 502,
+    "seconds": 12.28
+  },
+  "locations": [
+    {
+      "path": "pyproject.toml",
+      "quote": "    \"Programming Language :: Python :: 3.13\",",
+      "kind": "config",
+      "reason": "The change declares Python 3.14 as a tested/supported interpreter in the CI matrix. The package metadata's classifier list enumerates every supported Python version up to 3.13; a 3.14 classifier must be added here (right after the 3.13 entry) for the advertised support to stay consistent with CI.",
+      "suggested_change": "Add `\"Programming Language :: Python :: 3.14\",` after the 3.13 classifier.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 25,
+      "line_end": 25
+    }
+  ]
+}

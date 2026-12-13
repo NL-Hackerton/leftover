@@ -1,0 +1,31 @@
+{
+  "case": "rich-aa092929",
+  "strategy": "bm25",
+  "intent": "Add the regression test and changelog entry for the Segment.split_cells fix.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24390,
+    "completion_tokens": 4116,
+    "seconds": 29.67
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "kind": "docs",
+      "reason": "The new [13.0.1] section is not linked at the bottom. Every other released version in this file has a reference link, so a [13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1 entry is missing just above the [13.0.0] line.",
+      "suggested_change": "Add `[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1` above the [13.0.0] reference.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

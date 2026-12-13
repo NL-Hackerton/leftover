@@ -1,0 +1,59 @@
+{
+  "case": "httpx-049afe5b",
+  "strategy": "full",
+  "intent": "enable disallow_incomplete_defs",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 196826,
+    "completion_tokens": 11734,
+    "seconds": 121.0
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "tests/client/test_auth.py",
+      "quote": "    def __init__(self, repeat: int):\n        self.repeat = repeat",
+      "reason": "With disallow_incomplete_defs enabled, this partially annotated __init__ (parameter annotated, no return annotation) is a mypy error; add `-> None`. The diff fixed similar test-file defs but not this one.",
+      "suggested_change": "    def __init__(self, repeat: int) -> None:",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 91,
+      "line_end": 92
+    },
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "tests/client/test_client.py",
+      "quote": "    class Transport(httpx.BaseTransport):\n        def __init__(self, name: str):",
+      "reason": "The `name: str` parameter is annotated but the return is not, which disallow_incomplete_defs now rejects; add `-> None`.",
+      "suggested_change": "        def __init__(self, name: str) -> None:",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 262,
+      "line_end": 263
+    },
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "tests/client/test_async_client.py",
+      "quote": "    class Transport(httpx.AsyncBaseTransport):\n        def __init__(self, name: str):",
+      "reason": "Same incomplete definition in the async variant: annotated parameter with no return annotation, now a mypy error under the new setting.",
+      "suggested_change": "        def __init__(self, name: str) -> None:",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 214,
+      "line_end": 215
+    }
+  ]
+}

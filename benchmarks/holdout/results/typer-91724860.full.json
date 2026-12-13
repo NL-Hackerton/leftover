@@ -1,0 +1,31 @@
+{
+  "case": "typer-91724860",
+  "strategy": "full",
+  "intent": "Ensure hidden commands are not listed when Rich output is disabled",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 431616,
+    "completion_tokens": 1524,
+    "seconds": 32.09
+  },
+  "locations": [
+    {
+      "confidence": 1.0,
+      "kind": "sibling_implementation",
+      "path": "typer/core.py",
+      "quote": "        for subcommand in self.list_commands(ctx):\n            cmd = self.get_command(ctx, subcommand)\n\n            commands.append((subcommand, cmd))",
+      "reason": "The new test asserts that hidden commands are absent from --help when Rich is disabled. In the non-Rich help path, TyperGroup.format_commands currently lists every subcommand without checking cmd.hidden, unlike the Rich path in rich_utils. It must skip hidden commands (and their help rows) to satisfy the new behavior.",
+      "suggested_change": "Skip commands whose cmd.hidden is true while building the commands rows.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1052,
+      "line_end": 1055
+    }
+  ]
+}

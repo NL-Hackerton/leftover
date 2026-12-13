@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "bm25",
+  "intent": "no missing locations",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 24359,
+    "completion_tokens": 25965,
+    "seconds": 240.93
+  },
+  "locations": []
+}

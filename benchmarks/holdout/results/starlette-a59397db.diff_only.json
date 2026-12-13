@@ -1,0 +1,31 @@
+{
+  "case": "starlette-a59397db",
+  "strategy": "diff_only",
+  "intent": "The diff threads a new `encoding` argument into `Config._read_file`, but the `Config.__init__` signature never defines that parameter, so `encoding` is an undefined name inside `__init__` and `Config(path, encoding=...)` (used by the new test and documented example) raises `TypeError`.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 5378,
+    "completion_tokens": 3377,
+    "seconds": 66.02
+  },
+  "locations": [
+    {
+      "path": "starlette/config.py",
+      "quote": "        env_file: str | Path | None = None,\n        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n    ) -> None:",
+      "kind": "call_site",
+      "reason": "`Config.__init__` must accept the new `encoding` argument (e.g. `encoding: str = \"utf-8\"`). Its body already calls `self._read_file(env_file, encoding)`, and both the added test and the new docs example pass `encoding` as a keyword; without the parameter this is a NameError/TypeError.",
+      "suggested_change": "Add `encoding: str = \"utf-8\"` to the `Config.__init__` signature (before `) -> None:`).",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 52,
+      "line_end": 55
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "rich-aa092929",
+  "strategy": "full",
+  "intent": "\u4fee\u590d Segment.split_cells \u5728\u6df7\u5408\u5355/\u53cc\u5bbd\u5b57\u7b26\u6587\u672c\u4e0a\u7684\u5207\u5206\u9519\u8bef\uff0c\u5e76\u8865\u5145\u56de\u5f52\u6d4b\u8bd5",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1173808,
+    "completion_tokens": 7223,
+    "seconds": 117.35
+  },
+  "locations": [
+    {
+      "confidence": 0.93,
+      "kind": "call_site",
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))",
+      "reason": "\u65b0\u589e\u7684\u56de\u5f52\u6d4b\u8bd5\uff08\"a1\u3042\uff11\uff11bcdaef\" \u5728 cut=9 \u5904\u5207\u5206\uff09\u9488\u5bf9 Segment.split_cells\uff0c\u4f46 diff \u53ea\u52a0\u4e86 CHANGELOG \u548c\u6d4b\u8bd5\uff0c\u6ca1\u6709\u4fee\u6539\u5b9e\u73b0\u3002Segment._split_cells \u4e2d\u8fd9\u4e2a\u521d\u59cb\u4f4d\u7f6e\u4f30\u8ba1\u4ecd\u6309 len(text) \u8ba1\u7b97\uff1a\u5bf9\u4e0a\u8ff0\u6587\u672c pos \u53d8\u6210 7\uff0cbefore=\"a1\u3042\uff11\uff11bc\" \u7684 cell \u957f\u5ea6\u4e3a 10>9\uff0c\u5faa\u73af\u4f1a\u8fd4\u56de (\"a1\u3042\uff11\uff11bc \", \" daef\") \u800c\u4e0d\u662f\u671f\u671b\u7684 (\"a1\u3042\uff11\uff11b\", \"cdaef\")\uff0c\u6d4b\u8bd5\u5fc5\u7136\u5931\u8d25\u3002\u9700\u8981\u628a\u521d\u59cb\u4f30\u8ba1\u6539\u4e3a\u57fa\u4e8e\u6700\u540e\u4e00\u4e2a\u5b57\u7b26\u7d22\u5f15\uff0c\u4f8b\u5982 int((cut / cell_length) * (len(text) - 1))\uff0c\u4f7f pos=6 \u65f6 before=\"a1\u3042\uff11\uff11b\" \u6070\u597d\u4e3a 9 \u4e2a cell\u3002",
+      "suggested_change": "pos = int((cut / cell_length) * (len(text) - 1))",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 122
+    }
+  ]
+}

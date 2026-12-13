@@ -1,0 +1,19 @@
+{
+  "id": "httpx-0d3fcc74",
+  "repo": "httpx",
+  "commit": "0d3fcc74a56b32663ad97888eaea1315e28f78f4",
+  "parent": "ecbece178fae4919994ac20ae8318b46972b7493",
+  "title": "Close WSGI iterable when WSGIByteStream is closed (#1830)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_wsgi.py",
+      "line_start": 1,
+      "line_end": 4,
+      "hunk": "@@ -1,4 +1,5 @@\n import sys\n+import wsgiref.validate\n from functools import partial\n \n import pytest"
+    }
+  ],
+  "diff": "diff --git a/httpx/_transports/wsgi.py b/httpx/_transports/wsgi.py\nindex 58e8309..e71f160 100644\n--- a/httpx/_transports/wsgi.py\n+++ b/httpx/_transports/wsgi.py\n@@ -14,16 +14,21 @@ def _skip_leading_empty_chunks(body: typing.Iterable) -> typing.Iterable:\n     return []\n \n \n class WSGIByteStream(SyncByteStream):\n     def __init__(self, result: typing.Iterable[bytes]) -> None:\n+        self._close = getattr(result, \"close\", None)\n         self._result = _skip_leading_empty_chunks(result)\n \n     def __iter__(self) -> typing.Iterator[bytes]:\n         for part in self._result:\n             yield part\n \n+    def close(self) -> None:\n+        if self._close is not None:\n+            self._close()\n+\n \n class WSGITransport(BaseTransport):\n     \"\"\"\n     A custom transport that handles sending requests directly to an WSGI app.\n     The simplest way to use this functionality is to use the `app` argument.\ndiff --git a/tests/test_wsgi.py b/tests/test_wsgi.py\nindex b130e53..5d538f7 100644\n--- a/tests/test_wsgi.py\n+++ b/tests/test_wsgi.py\n@@ -17,11 +17,11 @@ def application_factory(output):\n         start_response(status, response_headers)\n \n         for item in output:\n             yield item\n \n-    return application\n+    return wsgiref.validate.validator(application)\n \n \n def echo_body(environ, start_response):\n     status = \"200 OK\"\n     output = environ[\"wsgi.input\"].read()\n",
+  "exclude": []
+}

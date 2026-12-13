@@ -1,0 +1,31 @@
+{
+  "case": "starlette-764dab0d",
+  "strategy": "diff_only",
+  "intent": "The diff switches the Host-header branch in URL.__init__ to `_HOST_RE.fullmatch(host_header)` and adds `import re`, but it never defines `_HOST_RE` anywhere in the module. As it stands, every URL(scope=...) call would raise NameError, so a module-level compiled regex is a required part of this change.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 12841,
+    "completion_tokens": 6394,
+    "seconds": 98.31
+  },
+  "locations": [
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "kind": "tests",
+      "reason": "The new code references `_HOST_RE`, so the module-level `_HOST_RE = re.compile(...)` definition is missing. It belongs at module scope (after the imports, before class Address), and without it the change is broken.",
+      "suggested_change": "Add a module-level `_HOST_RE = re.compile(...)` that accepts valid Host header values (including IPv6 literals and an optional port) but rejects characters such as `/`, `?`, `#`, `@`, `\\\\` and spaces.",
+      "confidence": 0.96,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 10
+    }
+  ]
+}

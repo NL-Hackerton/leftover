@@ -1,0 +1,19 @@
+{
+  "id": "typer-d731a358",
+  "repo": "typer",
+  "commit": "d731a358d3528462f8d8c5cfa4ed763e386411e3",
+  "parent": "a73fe4de813c4d1f3dc53809d13efd12fd4c16ab",
+  "title": "\u267b\ufe0f Simplify build setup scripts and configs for deprecated wrapper packages (#1535)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "pdm_build.py",
+      "line_start": 10,
+      "line_end": 19,
+      "hunk": "@@ -10,10 +10,6 @@ def pdm_build_initialize(context: Context) -> None:\n     metadata = context.config.metadata\n     # Get main version\n     version = metadata[\"version\"]\n-    # Get package names to keep in sync with the same main version\n-    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n-        \"_internal-slim-build\"\n-    ][\"sync-dependencies\"]\n     # Get custom config for the current package, from the env var\n     all_configs_config: dict[str, Any] = context.config.data[\"tool\"][\"tiangolo\"][\n         \"_internal-slim-build\""
+    }
+  ],
+  "diff": "diff --git a/pdm_build.py b/pdm_build.py\nindex 7dc477b..6a2b9a0 100644\n--- a/pdm_build.py\n+++ b/pdm_build.py\n@@ -37,12 +37,8 @@ def pdm_build_initialize(context: Context) -> None:\n     # Get main dependencies\n     dependencies: list[str] = metadata.get(\"dependencies\", [])\n     # Sync versions in dependencies\n     new_dependencies = []\n     for dep in dependencies:\n-        if dep in sync_dependencies:\n-            new_dep = f\"{dep}>={version}\"\n-            new_dependencies.append(new_dep)\n-        else:\n-            new_dependencies.append(dep)\n-    if new_dependencies != dependencies:\n-        metadata[\"dependencies\"] = new_dependencies\n+        new_dep = f\"{dep}>={version}\"\n+        new_dependencies.append(new_dep)\n+    metadata[\"dependencies\"] = new_dependencies\ndiff --git a/pyproject.toml b/pyproject.toml\nindex 21a1350..d0d1529 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -99,15 +99,10 @@ source-includes = [\n     \"tests/\",\n     \"docs_src/\",\n     \"scripts/\",\n ]\n \n-[tool.tiangolo._internal-slim-build]\n-sync-dependencies = [\n-    \"typer\"\n-]\n-\n [tool.tiangolo._internal-slim-build.packages.typer-slim.project]\n name = \"typer-slim\"\n readme = \"typer-slim/README.md\"\n dependencies = [\n     \"typer\",\n",
+  "exclude": []
+}

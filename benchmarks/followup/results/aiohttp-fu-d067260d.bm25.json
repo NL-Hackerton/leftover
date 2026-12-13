@@ -1,0 +1,31 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "bm25",
+  "intent": "The change closes the socket returned by aiohappyeyeballs.start_connection when connection setup fails, and updates socket mocks accordingly. The proxy failure test was given a socket mock but was not updated to verify the new close-on-failure behaviour.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23388,
+    "completion_tokens": 53395,
+    "seconds": 443.73
+  },
+  "locations": [
+    {
+      "path": "tests/test_proxy.py",
+      "quote": "                with self.assertRaises(aiohttp.ClientProxyConnectionError):\n                    self.loop.run_until_complete(\n                        connector.connect(req, [], aiohttp.ClientTimeout())\n                    )",
+      "kind": "tests",
+      "reason": "This test was touched by the diff so that start_connection returns a socket mock, but it still only asserts the raised exception. Since the whole point of the change is to close that socket when create_connection fails, the test should also assert that start_connection.return_value.close was called; otherwise the proxy path's new cleanup behaviour is untested.",
+      "suggested_change": "After the assertRaises block, add: assert start_connection.return_value.close.called",
+      "confidence": 0.25,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 249,
+      "line_end": 252
+    }
+  ]
+}

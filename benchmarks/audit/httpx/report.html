@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leftover audit · httpx</title><style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}.filters{margin:8px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filters button.on{border-color:var(--acc);color:var(--acc)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.f h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-right:6px;border:1px solid var(--line)}
+.verified{color:var(--ok);border-color:var(--ok)}.partial{color:var(--warn);border-color:var(--warn)}.unverified{color:var(--bad);border-color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:8px;overflow:hidden}.side .h{background:#1f2630;padding:6px 10px;font-size:13px;color:var(--muted)}
+.side pre{margin:0;padding:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+p.why{margin:6px 0}p.fix{margin:6px 0;color:var(--muted)}
+</style></head><body><main>
+<h1>Leftover audit · httpx</h1>
+<div class="sub">Documentation that contradicts the code, found by reading the whole repository in one SubQ Savant request.</div>
+<div class="stats">
+<div class="stat"><b>270,131</b><span>prompt tokens, one request</span></div>
+<div class="stat"><b>98</b><span>files in context (30 docs)</span></div>
+<div class="stat"><b>9</b><span>verified drifts (both quotes found)</span></div>
+<div class="stat"><b>413s</b><span>wall time · subq-savant-1.4</span></div>
+</div>
+<div class="filters"><button class="on" data-s="all">All 9</button><button data-s="verified">Verified 9</button><button data-s="partial">Partial 0</button><button data-s="unverified">Unverified 0</button></div>
+<section class="f" data-s="verified">
+<h2>D001 · README advertises Python 3.9+ while packaging requires 3.10+</h2>
+<span class="tag verified">verified</span><span class="tag">version</span><span class="tag">high</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/README.md#L104-L104">README.md:104</a></div><pre>HTTPX requires Python 3.9+.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/pyproject.toml#L9-L9">pyproject.toml:9</a></div><pre>requires-python = &quot;&gt;=3.10&quot;</pre></div></div>
+<p class="why">README claims Python 3.9+ support, but the packaging metadata requires Python &gt;=3.10 (and docs/index.md repeats the 3.9+ claim).</p><p class="fix">Fix: Update the documented minimum Python version to 3.10+ (in README.md and docs/index.md).</p></section><section class="f" data-s="verified">
+<h2>D002 · Response.next()/anext() documented but no longer exist</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/api.md#L81-L81">docs/api.md:81</a></div><pre>* `def .next()` - **Response**</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_models.py#L538-L538">httpx/_models.py:538</a></div><pre>self.next_request: Request | None = None</pre></div></div>
+<p class="why">The API reference lists Response.next()/anext() methods, but responses only expose the next_request attribute; the methods were removed.</p><p class="fix">Fix: Replace `.next()`/`.anext()` with the `next_request` attribute in docs/api.md.</p></section><section class="f" data-s="verified">
+<h2>D003 · Docs use nonexistent httpx.Mounts class</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/advanced/transports.md#L190-L190">docs/advanced/transports.md:190</a></div><pre>transport = httpx.Mounts({</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/__init__.py#L7-L15">httpx/_transports/__init__.py:7</a></div><pre>__all__ = [
+    &quot;ASGITransport&quot;,
+    &quot;AsyncBaseTransport&quot;,
+    &quot;BaseTransport&quot;,
+    &quot;AsyncHTTPTransport&quot;,
+    &quot;HTTPTransport&quot;,
+    &quot;MockTransport&quot;,
+    &quot;WSGITransport&quot;,
+]</pre></div></div>
+<p class="why">The docs show constructing httpx.Mounts, but no Mounts class exists in the package; mounts are passed as a plain mapping of URL patterns to transports.</p><p class="fix">Fix: Replace the `httpx.Mounts(...)` example with a plain dict passed as `mounts=...` to the client.</p></section><section class="f" data-s="verified">
+<h2>D004 · Mounting example uses the old low-level handle_request signature</h2>
+<span class="tag verified">verified</span><span class="tag">signature</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/advanced/transports.md#L285-L285">docs/advanced/transports.md:285</a></div><pre>def handle_request(self, method, url, headers, stream, extensions):</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/base.py#L26-L26">httpx/_transports/base.py:26</a></div><pre>def handle_request(self, request: Request) -&gt; Response:</pre></div></div>
+<p class="why">The mounting-transports example implements the obsolete transport signature taking method/url/headers/stream/extensions and returning a tuple; the current Transport API takes a single Request and returns a Response.</p><p class="fix">Fix: Rewrite the example to subclass BaseTransport and implement handle_request(self, request) returning httpx.Response.</p></section><section class="f" data-s="verified">
+<h2>D005 · Troubleshooting guide says HTTPS proxies are unsupported</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/troubleshooting.md#L63-L63">docs/troubleshooting.md:63</a></div><pre>HTTPX does not properly support HTTPS proxies at this time.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/default.py#L168-L169">httpx/_transports/default.py:168</a></div><pre>elif proxy.url.scheme in (&quot;http&quot;, &quot;https&quot;):
+            self._pool = httpcore.HTTPProxy(</pre></div></div>
+<p class="why">The troubleshooting page says HTTPS proxies are unsupported, but the transports handle the https proxy scheme (with proxy_ssl_context) and Proxy accepts https URLs.</p><p class="fix">Fix: Update the troubleshooting page to reflect current HTTPS proxy support (via `proxy=` and `Proxy(ssl_context=...)`).</p></section><section class="f" data-s="verified">
+<h2>D006 · Compatibility guide describes charset_normalizer auto-detection that isn&#x27;t implemented</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/compatibility.md#L101-L101">docs/compatibility.md:101</a></div><pre>HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_models.py#L529-L529">httpx/_models.py:529</a></div><pre>default_encoding: str | typing.Callable[[bytes], str] = &quot;utf-8&quot;,</pre></div></div>
+<p class="why">The compatibility guide claims charset_normalizer-based detection, but the implementation defaults to utf-8 and only auto-detects when a callable is supplied as default_encoding; charset_normalizer is not a dependency or import.</p><p class="fix">Fix: Describe the actual default (utf-8) and note that auto-detection requires passing a callable (e.g. chardet) as default_encoding.</p></section><section class="f" data-s="verified">
+<h2>D007 · URL class docstring expects a leading &#x27;?&#x27; in .query</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">low</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_urls.py#L28-L28">httpx/_urls.py:28</a></div><pre>assert url.query == b&quot;?search=ab&quot;</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_urls.py#L271-L272">httpx/_urls.py:271</a></div><pre>query = self._uri_reference.query or &quot;&quot;
+        return query.encode(&quot;ascii&quot;)</pre></div></div>
+<p class="why">The URL class docstring example expects the query to include the leading &#x27;?&#x27;, but URL.query returns the raw query without the leading &#x27;?&#x27; (as its own docstring states).</p><p class="fix">Fix: Fix the class docstring example to `assert url.query == b&quot;search=ab&quot;`.</p></section><section class="f" data-s="verified">
+<h2>D008 · Transport docstring example passes a tuple as the request URL</h2>
+<span class="tag verified">verified</span><span class="tag">example</span><span class="tag">low</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/base.py#L45-L45">httpx/_transports/base.py:45</a></div><pre>url=(b&quot;https&quot;, b&quot;www.example.com&quot;, 443, b&quot;/&quot;),</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_urls.py#L122-L122">httpx/_urls.py:122</a></div><pre>&quot;Invalid type for url.  Expected str or httpx.URL,&quot;</pre></div></div>
+<p class="why">The BaseTransport.handle_request docstring example constructs a Request with a tuple URL, but URL() only accepts a string or httpx.URL and raises TypeError otherwise; the example cannot run.</p><p class="fix">Fix: Update the docstring example to build the request with a URL string (e.g. &quot;https://www.example.com/&quot;).</p></section><section class="f" data-s="verified">
+<h2>D009 · Multipart docs cap file tuples at 3 elements while code supports 4</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">low</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/advanced/clients.md#L286-L286">docs/advanced/clients.md:286</a></div><pre>More specifically, if a tuple is used as a value, it must have between 2 and 3 elements:</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_multipart.py#L143-L143">httpx/_multipart.py:143</a></div><pre>filename, fileobj, content_type, headers = value  # type: ignore</pre></div></div>
+<p class="why">The multipart docs say a file tuple must have 2-3 elements, but FileField also accepts a 4-element tuple (filename, file, content type, headers), as exercised by the test suite.</p><p class="fix">Fix: Document the optional 4th element (per-file headers) for multipart file tuples.</p></section>
+</main><script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+const s=b.dataset.s;document.querySelectorAll('.f').forEach(f=>f.style.display=(s==='all'||f.dataset.s===s)?'':'none');});
+</script></body></html>

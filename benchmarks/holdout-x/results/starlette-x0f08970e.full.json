@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "full",
+  "intent": "The diff adds a schema test expecting `functools.partial`-wrapped endpoints (both a function and an `HTTPEndpoint` class) to be included in the generated OpenAPI paths, but the schema generator still inspects the raw `route.endpoint`.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 270813,
+    "completion_tokens": 1053,
+    "seconds": 20.45
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "tests",
+      "reason": "`get_endpoints` classifies the endpoint with `inspect.isfunction`/`inspect.ismethod` on the raw `route.endpoint`. A `functools.partial` is neither, so it falls into the class branch and no `get`/`post` handlers are found, leaving `paths` empty for the partial routes added by the new test. The endpoint must be unwrapped (as `Route.__init__` already does) before this classification, and the partial's underlying HTTPEndpoint class must have its methods discovered.",
+      "suggested_change": "Unwrap `functools.partial` before the checks (e.g. `endpoint = route.endpoint` then `while isinstance(endpoint, functools.partial): endpoint = endpoint.func`), use the unwrapped callable for `inspect.isfunction`/`inspect.ismethod` and for `getattr(route.endpoint, method)`, and import `functools`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    }
+  ]
+}

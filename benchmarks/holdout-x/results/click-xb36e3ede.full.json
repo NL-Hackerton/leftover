@@ -1,0 +1,31 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "full",
+  "intent": "Find locations that must also change for the diff to be complete",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 201652,
+    "completion_tokens": 3527,
+    "seconds": 50.65
+  },
+  "locations": [
+    {
+      "confidence": 2,
+      "kind": "tests",
+      "path": "tests/test_options.py",
+      "quote": "            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\",",
+      "reason": "This parametrized case still asserts that multiple=True with is_flag=True raises TypeError, but the diff removes that restriction. The case must be removed or updated.",
+      "suggested_change": "Remove this parametrized case, or change it to assert the new supported behavior instead of a TypeError.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 915,
+      "line_end": 916
+    }
+  ]
+}

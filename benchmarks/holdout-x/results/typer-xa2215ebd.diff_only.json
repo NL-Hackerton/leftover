@@ -1,0 +1,31 @@
+{
+  "case": "typer-xa2215ebd",
+  "strategy": "diff_only",
+  "intent": "Fix highlighting of optional variadic argument metavars such as [FOO]...",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 8202,
+    "completion_tokens": 30508,
+    "seconds": 305.93
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "Padding(highlighter(obj.get_usage(ctx)), 1)",
+      "kind": "sibling_implementation",
+      "reason": "MetavarHighlighter was moved to module scope and fixed to handle the trailing '...' of variadic metavars, but the usage line still applies only OptionHighlighter. Optional variadic metavars shown in usage (e.g. [ARGS]...) therefore remain unhighlighted, so the same fix must be applied here (the '^' anchor in MetavarHighlighter may need relaxing for the usage context).",
+      "suggested_change": "metavar_highlighter(highlighter(obj.get_usage(ctx)))",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 560,
+      "line_end": 560
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "click-ffd43e9d",
+  "strategy": "diff_only",
+  "intent": "one finding",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 17245,
+    "completion_tokens": 2505,
+    "seconds": 46.92
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore",
+      "kind": "tests",
+      "reason": "The change restores `_compat.should_strip_ansi` in the `finally` block from `old__compat_should_strip_ansi`, but that variable is never captured before `_compat.should_strip_ansi = should_strip_ansi` overwrites it. Add `old__compat_should_strip_ansi = _compat.should_strip_ansi` alongside the other saved values here; otherwise teardown raises a NameError/UnboundLocalError after every CliRunner invocation.",
+      "suggested_change": "        old__compat_should_strip_ansi = _compat.should_strip_ansi",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 314,
+      "line_end": 314
+    }
+  ]
+}

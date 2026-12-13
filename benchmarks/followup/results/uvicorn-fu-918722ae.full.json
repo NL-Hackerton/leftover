@@ -1,0 +1,73 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "full",
+  "intent": "Corrected --proxy-headers client ip/host when using a unix socket (#636)",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 4,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 73135,
+    "completion_tokens": 25812,
+    "seconds": 222.82
+  },
+  "locations": [
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))\n\n        return None",
+      "kind": "config",
+      "reason": "AF_UNIX was just added to SUPPORTED_SOCKET_FAMILIES, but a unix-domain getpeername() returns a path string (or an empty string), not a 2-tuple; indexing info[0]/info[1] and calling int() on it raises (IndexError/ValueError) on every unix-socket connection, so this branch must guard for a non-tuple address.",
+      "suggested_change": "Only build the (host, port) tuple when info is a 2-tuple, otherwise return None (same guard as the 'peername' fallback below).",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 23,
+      "line_end": 26
+    },
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "info = socket_info.getsockname()\n        family = socket_info.family\n        if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))",
+      "kind": "config",
+      "reason": "Same problem as get_remote_addr: getsockname() for AF_UNIX returns the socket path string, so adding AF_UNIX to the supported families makes this line crash instead of returning an address; the parallel function was changed but its tuple assumption was not.",
+      "suggested_change": "Guard with an isinstance(info, tuple) and len(info) == 2 check before returning (str(info[0]), int(info[1])), returning None otherwise.",
+      "confidence": 0.92,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, sockname=[\"123.45.6.7\", 123])}\n    )\n    assert get_local_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "The new AF_UNIX branch of SUPPORTED_SOCKET_FAMILIES is untested; the existing tests only cover AF_IPX, AF_INET6 and AF_INET. A test with family=socket.AF_UNIX and a path sockname/peername would expose the tuple assumption above.",
+      "suggested_change": "Add AF_UNIX cases (when hasattr(socket, 'AF_UNIX')) asserting get_local_addr/get_remote_addr return None (or the intended value) for a path-style address.",
+      "confidence": 0.75,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "path": "uvicorn/middleware/proxy_headers.py",
+      "quote": "if self.always_trust or client_host in self.trusted_hosts:",
+      "kind": "config",
+      "reason": "For connections over a unix socket scope['client'] is None (or a path), so client_host never matches trusted_hosts and the X-Forwarded-Proto/For headers are ignored; the stated intent of the change (fix --proxy-headers client ip/host for unix sockets) is not achieved unless a locally-connected unix socket is treated as trusted here.",
+      "suggested_change": "Also trust the connection when client_addr is None (unix domain socket), e.g. `if self.always_trust or client_host in self.trusted_hosts or client_addr is None:`.",
+      "confidence": 0.55,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 27,
+      "line_end": 27
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "diff_only",
+  "intent": "The diff switches every sponsor image from an absolute fastapi.tiangolo.com URL to a site-relative /img/sponsors/... path so previews are simpler. The commented-out bronze example is a template for adding new sponsors and still shows the old absolute form, so it should be updated to match the new convention.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2572,
+    "completion_tokens": 2847,
+    "seconds": 31.49
+  },
+  "locations": [
+    {
+      "path": "docs/en/data/sponsors.yml",
+      "quote": "#   img: https://fastapi.tiangolo.com/img/sponsors/testdriven.svg",
+      "kind": "docs",
+      "reason": "This commented example is the template maintainers copy when adding a sponsor; it still uses the absolute URL form that the diff is replacing, so it contradicts the new relative-path convention.",
+      "suggested_change": "#   img: /img/sponsors/testdriven.svg",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 52,
+      "line_end": 52
+    }
+  ]
+}

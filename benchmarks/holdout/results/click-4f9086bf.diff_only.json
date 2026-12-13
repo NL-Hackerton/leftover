@@ -1,0 +1,45 @@
+{
+  "case": "click-4f9086bf",
+  "strategy": "diff_only",
+  "intent": "patch pdb in CliRunner isolation",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 25801,
+    "completion_tokens": 6877,
+    "seconds": 186.38
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "old__compat_should_strip_ansi = _compat.should_strip_ansi",
+      "kind": "call_site",
+      "reason": "The finally block restores pdb.Pdb.__init__ from old_pdb_init, but old_pdb_init is never assigned and pdb.Pdb.__init__ is never patched before isolation yields. Save the original here and install the debugger-friendly __init__ alongside the other temporary assignments.",
+      "suggested_change": "old_pdb_init = pdb.Pdb.__init__",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393
+    },
+    {
+      "path": "tests/test_testing.py",
+      "quote": "import os\nimport sys",
+      "kind": "tests",
+      "reason": "The new pdb tests reference pdb.Pdb, but pdb is not imported in this module. Add import pdb to the import block.",
+      "suggested_change": "import pdb",
+      "confidence": 1.0,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

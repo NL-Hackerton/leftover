@@ -1,0 +1,31 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "full",
+  "intent": "Fix super call in list comprehension",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 277703,
+    "completion_tokens": 2115,
+    "seconds": 48.59
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "call_site",
+      "path": "src/flask/cli.py",
+      "quote": "        return [super().convert(item, param, ctx) for item in items]",
+      "reason": "SeparatedPathType.convert still calls zero-argument super() inside a list comprehension, which raises RuntimeError/TypeError on Python versions before 3.12 because the comprehension scope has no __class__ cell. This is exactly the bug the new CHANGES entry and test_run_exclude_patterns exercise (both --extra-files and --exclude-patterns use this type), but the diff only adds the test and changelog entry, not the fix. Bind super().convert to a local outside the comprehension, e.g. converter = super().convert, then use [converter(item, param, ctx) for item in items].",
+      "suggested_change": "        convert = super().convert\n        return [convert(item, param, ctx) for item in items]",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 861,
+      "line_end": 861
+    }
+  ]
+}

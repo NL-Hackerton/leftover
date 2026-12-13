@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "full",
+  "intent": "fix Code.getargs argument counting",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 1172478,
+    "completion_tokens": 13962,
+    "seconds": 169.05
+  },
+  "locations": []
+}

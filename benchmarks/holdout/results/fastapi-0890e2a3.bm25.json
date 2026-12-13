@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-0890e2a3",
+  "strategy": "bm25",
+  "intent": "complete the file-input fix for alias-path fields",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24011,
+    "completion_tokens": 37062,
+    "seconds": 679.11
+  },
+  "locations": [
+    {
+      "path": "fastapi/dependencies/utils.py",
+      "quote": "    for key in received_body.keys():\n        if key not in field_aliases:\n            param_values = received_body.getlist(key)\n            if len(param_values) == 1:\n                values[key] = param_values[0]\n            else:\n                values[key] = param_values",
+      "kind": "sibling_implementation",
+      "reason": "The new empty-file filtering only happens in _get_multidict_value. Here, keys not present in field_aliases are copied straight from the FormData. For a form-model field declared with AliasPath (or AliasChoices containing an AliasPath), the path key is not in field_aliases, so an unselected browser file input (filename='', size=0) is re-added as an UploadFile. Pydantic then sees it at the alias path and treats it as supplied, bypassing the new missing/default handling. Filter _is_empty_file_input values from param_values (and skip the key when nothing remains) before populating values.",
+      "suggested_change": "param_values = [v for v in received_body.getlist(key) if not _is_empty_file_input(v)]\nif not param_values:\n    continue",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 990,
+      "line_end": 996
+    }
+  ]
+}

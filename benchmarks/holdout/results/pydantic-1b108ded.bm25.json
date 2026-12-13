@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-1b108ded",
+  "strategy": "bm25",
+  "intent": "The code change is complete, but the accompanying test change is not: `Any` was added to the imports in `tests/types/unions/test_union.py` without any test using it. Either the missing smart-union test must be added or the unused import removed.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 20628,
+    "completion_tokens": 13044,
+    "seconds": 116.93
+  },
+  "locations": [
+    {
+      "path": "tests/types/unions/test_union.py",
+      "quote": "from typing import Annotated, Any, ClassVar, Literal",
+      "kind": "tests",
+      "reason": "The diff adds `Any` to the typing imports, but no test in the file uses it. The test exercising the new single fields-set counting behavior for smart unions of model fields is missing; add it here (or drop the unused import).",
+      "suggested_change": "Add a test using `Any` that validates a smart union of models whose fields overlap, asserting the correct branch is selected now that model fields are counted once.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 3
+    }
+  ]
+}

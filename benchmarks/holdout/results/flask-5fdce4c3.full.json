@@ -1,0 +1,31 @@
+{
+  "case": "flask-5fdce4c3",
+  "strategy": "full",
+  "intent": "Report locations that must change for the cli initialization move to be complete.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 278948,
+    "completion_tokens": 16357,
+    "seconds": 251.28
+  },
+  "locations": [
+    {
+      "confidence": 95,
+      "kind": "other",
+      "path": "src/flask/sansio/blueprints.py",
+      "quote": "        self.cli_group = cli_group",
+      "reason": "Blueprint still relies on self.cli: Blueprint.register() reads self.cli.commands, mutates self.cli.name, and passes self.cli to app.cli.add_command(). Since Scaffold.__init__ no longer creates cli, Blueprint.__init__ must create its own AppGroup (and give it the blueprint name) here, otherwise registering any blueprint raises AttributeError.",
+      "suggested_change": "Add `self.cli = AppGroup()` (importing AppGroup from ..cli) and set `self.cli.name = name` in Blueprint.__init__.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 210,
+      "line_end": 210
+    }
+  ]
+}

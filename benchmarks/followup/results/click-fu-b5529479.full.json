@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "full",
+  "intent": "find leftover locations",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 259115,
+    "completion_tokens": 11452,
+    "seconds": 158.42
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "sibling_implementation",
+      "path": "src/click/_termui_impl.py",
+      "quote": "subprocess.call([str(cmd_path), filename])",
+      "reason": "`_pipepager` and the new `PAGER` documentation treat the split result as an argv list, but `_tempfilepager` still drops every element after `cmd_parts[0]`. On Windows this is the primary pager path, so pager arguments such as `PAGER=\"more /E\"` are silently discarded. Pass the remaining parts through, e.g. `subprocess.call([str(cmd_path), *cmd_parts[1:], filename])`.",
+      "suggested_change": "subprocess.call([str(cmd_path), *cmd_parts[1:], filename])",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 574,
+      "line_end": 574
+    }
+  ]
+}

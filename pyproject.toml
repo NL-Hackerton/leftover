@@ -1,0 +1,24 @@
+[project]
+name = "leftover"
+version = "0.1.0"
+description = "Find what a pull request forgot: every other place in the repository that still needs the same change, found by reading the whole repository in one SubQ Savant request."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.68.0",
+    "rapidfuzz>=3.14.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[project.scripts]
+leftover = "leftover.cli:main"

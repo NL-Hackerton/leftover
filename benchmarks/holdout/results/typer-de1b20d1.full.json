@@ -1,0 +1,31 @@
+{
+  "case": "typer-de1b20d1",
+  "strategy": "full",
+  "intent": "The diff stops passing `metavar` to `get_default_option_flag_name`, so the option name is no longer derived from a metavar. The function itself still accepts and handles `metavar`, which is now dead logic and must be simplified to match the new single-argument call.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 433709,
+    "completion_tokens": 1436,
+    "seconds": 26.91
+  },
+  "locations": [
+    {
+      "confidence": 0.93,
+      "kind": "other",
+      "path": "typer/main.py",
+      "quote": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n    flag_name = name.replace(\"_\", \"-\")\n    if metavar is not None:\n        meta_flag = metavar.replace(\"_\", \"-\")\n        if meta_flag.lower() == flag_name.lower():\n            return meta_flag",
+      "reason": "Its only caller was updated in this diff to call it with just `param.name`. The `metavar` parameter and its branch are now unreachable; the signature should become `def get_default_option_flag_name(name: str) -> str:` returning `name.replace(\"_\", \"-\")`.",
+      "suggested_change": "def get_default_option_flag_name(name: str) -> str:\n    return name.replace(\"_\", \"-\")",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1364,
+      "line_end": 1369
+    }
+  ]
+}

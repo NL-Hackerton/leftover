@@ -1,0 +1,16 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "diff_only",
+  "intent": "The diff only changes the no_wrap branch of Text.wrap in rich/text.py so that lines are appended without rstrip_end/justify/truncate. I inspected the rest of the shown file for other code paths that strip whitespace during rendering (rstrip, rstrip_end, truncate, align, split/divide, render, join, __rich_console__). The only whitespace-stripping path for rendered text was the rstrip_end/justify/truncate sequence in wrap, which the diff now bypasses for no_wrap. No other location in the provided repository must change for this behavior to be complete and consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 11803,
+    "completion_tokens": 15468,
+    "seconds": 133.5
+  },
+  "locations": []
+}

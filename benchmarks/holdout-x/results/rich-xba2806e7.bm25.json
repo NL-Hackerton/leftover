@@ -1,0 +1,31 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "bm25",
+  "intent": "Preserve whitespace when no_wrap/soft_wrap is enabled",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 22747,
+    "completion_tokens": 17965,
+    "seconds": 368.56
+  },
+  "locations": [
+    {
+      "path": "tests/test_text.py",
+      "quote": "        == \"Hello World!Hello Wo\\nHello World!Hello World!Hello World!\\n\"\n    )",
+      "kind": "tests",
+      "reason": "The existing no_wrap test only asserts cropped output and does not cover the newly preserved trailing whitespace, so a regression test should be added here.",
+      "suggested_change": "Add a no_wrap/soft_wrap case that asserts trailing whitespace is preserved (for example, print text with trailing spaces using no_wrap=True and crop=False).",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 662,
+      "line_end": 663
+    }
+  ]
+}

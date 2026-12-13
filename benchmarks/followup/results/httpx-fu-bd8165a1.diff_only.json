@@ -1,0 +1,31 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "diff_only",
+  "intent": "The change makes `allow_redirects` default to `True` for HEAD requests, so any documentation stating that HEAD is special because it defaults to `False` is now wrong.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 15588,
+    "completion_tokens": 477,
+    "seconds": 5.35
+  },
+  "locations": [
+    {
+      "path": "httpx/_api.py",
+      "quote": "`HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "kind": "docs",
+      "reason": "The `head()` docstring still documents the old HEAD-specific default of `allow_redirects=False`, which this change removes.",
+      "suggested_change": "Remove the sentence about HEAD differing, or state that `allow_redirects` defaults to `True` like the other methods.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 239,
+      "line_end": 240
+    }
+  ]
+}

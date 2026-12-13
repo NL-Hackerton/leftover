@@ -1,0 +1,19 @@
+{
+  "id": "httpx-ea5ffce1",
+  "repo": "httpx",
+  "commit": "ea5ffce14f6a1430a3cb89eae573b388047f3f2c",
+  "parent": "e05a5372eb6172287458b37447c30f650047e1b8",
+  "title": "Fix redirect description about HEAD (#1520)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "docs/compatibility.md",
+      "line_start": 124,
+      "line_end": 129,
+      "hunk": "@@ -124,6 +124,11 @@ On the other hand, HTTPX uses [HTTPCore](https://github.com/encode/httpcore) as\n \n `requests` omits `params` whose values are `None` (e.g. `requests.get(..., params={\"foo\": None})`). This is not supported by HTTPX.\n \n+## HEAD redirection\n+\n+In `requests`, all top-level API follow redirects by default except `HEAD`.\n+In consideration of consistency, we make `HEAD` follow redirects by default in HTTPX.\n+\n ## Determining the next redirect request\n \n When using `allow_redirects=False`, the `requests` library exposes an attribute `response.next`, which can be used to obtain the next redirect request."
+    }
+  ],
+  "diff": "diff --git a/docs/quickstart.md b/docs/quickstart.md\nindex 4f15549..4afaff2 100644\n--- a/docs/quickstart.md\n+++ b/docs/quickstart.md\n@@ -406,11 +406,12 @@ with additional API for accessing cookies by their domain or path.\n {'cookies': {'cookie_on_domain': 'hello, there!'}}\n ```\n \n ## Redirection and History\n \n-By default, HTTPX will follow redirects for anything except `HEAD` requests.\n+By default, HTTPX will follow redirects for all HTTP methods.\n+\n \n The `history` property of the response can be used to inspect any followed redirects.\n It contains a list of any redirect responses that were followed, in the order\n in which they were made.\n \n@@ -434,20 +435,10 @@ You can modify the default redirection handling with the allow_redirects paramet\n 301\n >>> r.history\n []\n ```\n \n-If you\u2019re making a `HEAD` request, you can use this to enable redirection:\n-\n-```pycon\n->>> r = httpx.head('http://github.com/', allow_redirects=True)\n->>> r.url\n-'https://github.com/'\n->>> r.history\n-[<Response [301 Moved Permanently]>]\n-```\n-\n ## Timeouts\n \n HTTPX defaults to including reasonable timeouts for all network operations,\n meaning that if a connection is not properly established then it should always\n raise an error rather than hanging indefinitely.\n",
+  "exclude": []
+}

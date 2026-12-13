@@ -1,0 +1,45 @@
+{
+  "case": "click-4f9086bf",
+  "strategy": "full",
+  "intent": "Patch `pdb.Pdb` in `CliRunner` isolation so debugger interactions use the real terminal instead of captured I/O streams.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 257674,
+    "completion_tokens": 8124,
+    "seconds": 117.87
+  },
+  "locations": [
+    {
+      "confidence": 98,
+      "kind": "tests",
+      "path": "tests/test_testing.py",
+      "quote": "import os\nimport sys\nfrom io import BytesIO",
+      "reason": "The newly added tests call `pdb.Pdb(...)`, but this module never imports `pdb`. Add `import pdb` to the standard-library import block; otherwise the new tests fail with `NameError`.",
+      "suggested_change": "import os\nimport pdb\nimport sys\nfrom io import BytesIO",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 3
+    },
+    {
+      "confidence": 97,
+      "kind": "other",
+      "path": "src/click/testing.py",
+      "quote": "        old__compat_should_strip_ansi = _compat.should_strip_ansi",
+      "reason": "The isolation setup saves and replaces the other patched callables, but it never saves `pdb.Pdb.__init__` nor installs the debugger wrapper. The new `finally` line `pdb.Pdb.__init__ = old_pdb_init` therefore references an undefined name, and no `pdb` patch happens at all. Add `old_pdb_init = pdb.Pdb.__init__` and the `pdb.Pdb.__init__` wrapper in this setup block.",
+      "suggested_change": "        old__compat_should_strip_ansi = _compat.should_strip_ansi\n        old_pdb_init = pdb.Pdb.__init__\n\n        def _pdb_init(self, *args, **kwargs):\n            if not args:\n                kwargs.setdefault(\"stdin\", sys.__stdin__)\n                kwargs.setdefault(\"stdout\", sys.__stdout__)\n            old_pdb_init(self, *args, **kwargs)\n\n        pdb.Pdb.__init__ = _pdb_init  # type: ignore[method-assign]",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393
+    }
+  ]
+}

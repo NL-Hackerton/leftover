@@ -1,0 +1,956 @@
+{
+  "cases": 68,
+  "held_out": 94,
+  "strategies": {
+    "full": {
+      "found": 50,
+      "held_out": 94,
+      "recall": 0.532,
+      "macro_recall": 0.578,
+      "cases_with_a_hit": 46,
+      "verified_predictions": 129,
+      "matching_predictions": 57,
+      "precision_lower_bound": 0.442,
+      "mean_prompt_tokens": 569480,
+      "max_prompt_tokens": 3025162,
+      "by_kind": {
+        "code": "25/43",
+        "docs": "7/14",
+        "tests": "18/37"
+      },
+      "by_reach": {
+        "file the diff does not touch": "29/54",
+        "file the diff touches": "21/40"
+      }
+    },
+    "diff_only": {
+      "found": 30,
+      "held_out": 94,
+      "recall": 0.319,
+      "macro_recall": 0.353,
+      "cases_with_a_hit": 27,
+      "verified_predictions": 59,
+      "matching_predictions": 38,
+      "precision_lower_bound": 0.644,
+      "mean_prompt_tokens": 16903,
+      "max_prompt_tokens": 63946,
+      "by_kind": {
+        "code": "16/43",
+        "docs": "1/14",
+        "tests": "13/37"
+      },
+      "by_reach": {
+        "file the diff does not touch": "6/54",
+        "file the diff touches": "24/40"
+      }
+    },
+    "bm25": {
+      "found": 40,
+      "held_out": 94,
+      "recall": 0.426,
+      "macro_recall": 0.453,
+      "cases_with_a_hit": 38,
+      "verified_predictions": 84,
+      "matching_predictions": 46,
+      "precision_lower_bound": 0.548,
+      "mean_prompt_tokens": 23524,
+      "max_prompt_tokens": 31369,
+      "by_kind": {
+        "code": "20/43",
+        "docs": "6/14",
+        "tests": "14/37"
+      },
+      "by_reach": {
+        "file the diff does not touch": "20/54",
+        "file the diff touches": "20/40"
+      }
+    }
+  },
+  "per_case": [
+    {
+      "id": "click-2d1ceffe",
+      "title": "Rework method documentation",
+      "commit": "2d1ceffe936a38ff2bfe8102f3a2188ba72e1e6f",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 235069
+    },
+    {
+      "id": "click-4f9086bf",
+      "title": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+      "commit": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 1,
+      "full_prompt_tokens": 257674
+    },
+    {
+      "id": "click-5fc3423a",
+      "title": "Hide UNSET values in Context.invoke",
+      "commit": "5fc3423ae54990cec5a8b41d2c7b489da41475b0",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 240520
+    },
+    {
+      "id": "click-6f85d26d",
+      "title": "Do not trigger a `BytesWarning` under `python -bb`",
+      "commit": "6f85d26dcd50c1745e81040ed4f2b61f8bf293cf",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 299153
+    },
+    {
+      "id": "click-a3321c9c",
+      "title": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+      "commit": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 289798
+    },
+    {
+      "id": "click-becbde5c",
+      "title": "pager doesn't close std streams",
+      "commit": "becbde5cf416441627f779e8dd34e57738ee1c1f",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 292424
+    },
+    {
+      "id": "click-ffd43e9d",
+      "title": "Fixed missing reset on _compat.should_strip_ansi.",
+      "commit": "ffd43e9dc3b90bd698088fc7ebac9dbc6a4444b2",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 206661
+    },
+    {
+      "id": "fastapi-0890e2a3",
+      "title": "\ud83d\udc1b Treat unselected browser file inputs as missing (#16534)",
+      "commit": "0890e2a32960bb5cc1cfb807dca3a5e10384ec9d",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1140494
+    },
+    {
+      "id": "fastapi-4cafad58",
+      "title": "\ud83d\udd27 Update sponsors: add TutorCruncher (#15947)",
+      "commit": "4cafad584d5eb4cff0ace66f25b6b9a461d6fa6f",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1065087
+    },
+    {
+      "id": "fastapi-4f940b1b",
+      "title": "\ud83d\udcdd Document URL paths in templates (#16517)",
+      "commit": "4f940b1b724626e74b944377051a801e0cd7686c",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 1116898
+    },
+    {
+      "id": "fastapi-cba41585",
+      "title": "\u267b\ufe0f Refactor how sponsors data is handled for banners (#15852)",
+      "commit": "cba41585675ecb0e119d3ca258821659f07ec3f7",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1062539
+    },
+    {
+      "id": "fastapi-eb75fd07",
+      "title": "\ud83d\udc1b Fix frontend fallback support for doted paths like `/users/john.doe` (#16011)",
+      "commit": "eb75fd078e83aed935016bcdf0705cd58bbf0d0e",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1066534
+    },
+    {
+      "id": "flask-28d5a4d7",
+      "title": "add encoding parameter to open_resource",
+      "commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 279986
+    },
+    {
+      "id": "flask-5544d094",
+      "title": "re-add flag to skip unguarded app.run from CLI",
+      "commit": "5544d09477af3221d988ec18b086930c2d9e67cd",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 279728
+    },
+    {
+      "id": "flask-5ce121dd",
+      "title": "Replace the use of private `monkeypatch` fixture API",
+      "commit": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 281379
+    },
+    {
+      "id": "flask-5fdce4c3",
+      "title": "Don't set the cli attribute in the sansio scaffold",
+      "commit": "5fdce4c331ac530280cc941179d364a07f4a1088",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 278948
+    },
+    {
+      "id": "flask-714ccefe",
+      "title": "show deprecation warning on json_encoder/decoder access",
+      "commit": "714ccefeca33db9e87e8ef4abd0008af05c32a4d",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 284698
+    },
+    {
+      "id": "flask-b707bf44",
+      "title": "Preserve HttpOnly flag when deleting session cookie",
+      "commit": "b707bf443afe856b77e09b7a41592f10d46e02df",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 273756
+    },
+    {
+      "id": "flask-eb36135c",
+      "title": "always warn on blueprint setupmethod after registration",
+      "commit": "eb36135cfe6a17350617e47b70b9ad383206eded",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 277042
+    },
+    {
+      "id": "httpx-049afe5b",
+      "title": "Typing: enable disallow_incomplete_defs (#2476)",
+      "commit": "049afe5b25399204a712e434c5c0bc937459b7fe",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 196826
+    },
+    {
+      "id": "httpx-0d3fcc74",
+      "title": "Close WSGI iterable when WSGIByteStream is closed (#1830)",
+      "commit": "0d3fcc74a56b32663ad97888eaea1315e28f78f4",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 175807
+    },
+    {
+      "id": "httpx-3b9060ee",
+      "title": "Fix environment proxies (#2741)",
+      "commit": "3b9060ee1121b48669e0b30045c9344065f4f2ae",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 196440
+    },
+    {
+      "id": "httpx-4fbf2751",
+      "title": "Stream tweak (#1607)",
+      "commit": "4fbf2751ec353b09fafe9e3b22cbe07e49a26442",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 0,
+      "full_prompt_tokens": 173026
+    },
+    {
+      "id": "httpx-884a69a9",
+      "title": "Typing: enable strict_equality (#2480)",
+      "commit": "884a69a902cdff9a42e50fa8da5e9373c7aadf5d",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 195778
+    },
+    {
+      "id": "httpx-b7dc0c3d",
+      "title": "Fix for stream uploads that subclass SyncByteStream/AsyncByteStream (#2016)",
+      "commit": "b7dc0c3df68279ce89f016a69a41b27a2346d54d",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 185814
+    },
+    {
+      "id": "httpx-ea5ffce1",
+      "title": "Fix redirect description about HEAD (#1520)",
+      "commit": "ea5ffce14f6a1430a3cb89eae573b388047f3f2c",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 159899
+    },
+    {
+      "id": "pydantic-1b108ded",
+      "title": "Count validated model fields once in smart unions (#13731)",
+      "commit": "1b108dedcefa1e4bae1c487d03f33f142f83fc44",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 2310609
+    },
+    {
+      "id": "pydantic-49b415e1",
+      "title": "Fix typos in comments and internal function names (#14488)",
+      "commit": "49b415e1dc10f225bcf8f6500c55d2fa3ec71637",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 3025162
+    },
+    {
+      "id": "pydantic-88e964a1",
+      "title": "Fix various issues about GC tracking in `pydantic-core` (#13819)",
+      "commit": "88e964a1f01967ec2d46d9da7f9ffc4016df4cb8",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 2385313
+    },
+    {
+      "id": "rich-245649b3",
+      "title": "punctuation",
+      "commit": "245649b3e2d6e16aef315d95904df26bee7b8550",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1187450
+    },
+    {
+      "id": "rich-68bcd049",
+      "title": "Skip tests failing with Python 3.13",
+      "commit": "68bcd049ee07133269845ba9fdaa773329571dae",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 1187155
+    },
+    {
+      "id": "rich-7a168a27",
+      "title": "[docs] Fix typos and other small stuff (#3094)",
+      "commit": "7a168a27c5097805b3bafa495f35e3955004ff4a",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1185415
+    },
+    {
+      "id": "rich-aa092929",
+      "title": "fix issue splitting segments",
+      "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1173808
+    },
+    {
+      "id": "rich-b44fd1b3",
+      "title": "Various docstring fixes, removing unused variables",
+      "commit": "b44fd1b337cf3336c68e1127d3f92f0cfefb3b0f",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 1185597
+    },
+    {
+      "id": "starlette-075efd0c",
+      "title": "generate boundary with token_hex (#2702)",
+      "commit": "075efd0c5c9f5e49a4416f3b4a24e24efab135f8",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 195974
+    },
+    {
+      "id": "starlette-3734e85c",
+      "title": "\u267b\ufe0f Do not use the deprecated `method` parameter in `FileResponse` inside of `StaticFiles` (#2406)",
+      "commit": "3734e85c187a22e30c5ba3530a4f4506912f8eec",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 181684
+    },
+    {
+      "id": "starlette-5d98cd52",
+      "title": "Include Python 3.14 to the pipeline (#2919)",
+      "commit": "5d98cd52ef1e2b8e486baac1f7c48e69581fc4ff",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 206194
+    },
+    {
+      "id": "starlette-6ad24bb7",
+      "title": "Support IPv6 hosts in `TrustedHostMiddleware` (#3471)",
+      "commit": "6ad24bb7809c2d833445d5b1cfb9e95c26260e56",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 251489
+    },
+    {
+      "id": "starlette-764dab0d",
+      "title": "Ignore malformed `Host` header when constructing `request.url` (#3279)",
+      "commit": "764dab0dcfb9033d75442d7a359645c9f94648c6",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 210761
+    },
+    {
+      "id": "starlette-a59397db",
+      "title": "Set encodings when reading config files (#2996)",
+      "commit": "a59397db889e3a96c4f34b1406957a3b92e1e8b5",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 213201
+    },
+    {
+      "id": "starlette-fd662b17",
+      "title": "Implement `identity` on `SimpleUser` and `UnauthenticatedUser` (#3271)",
+      "commit": "fd662b17b9cc41dca32a03509305619643f2dd61",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 254799
+    },
+    {
+      "id": "typer-5568bab2",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 426799
+    },
+    {
+      "id": "typer-91724860",
+      "title": "\ud83d\udc1b Ensure that hidden commands are not shown when Rich markup is disabled (#1812)",
+      "commit": "917248604affe32caf899cc8faddfa23f81cb1ef",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 431616
+    },
+    {
+      "id": "typer-a74010f8",
+      "title": "\ud83d\udc1b Escape terminal control characters in error messages (#1972)",
+      "commit": "a74010f845e8771e574cc9a033cd53f449383c61",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 434990
+    },
+    {
+      "id": "typer-d731a358",
+      "title": "\u267b\ufe0f Simplify build setup scripts and configs for deprecated wrapper packages (#1535)",
+      "commit": "d731a358d3528462f8d8c5cfa4ed763e386411e3",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 350616
+    },
+    {
+      "id": "typer-de1b20d1",
+      "title": "\ud83d\udc1b Ensure that the default option name is not changed by setting a metavar (#1957)",
+      "commit": "de1b20d10d9689cadcc931825c74464a7f36cd8f",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 433709
+    },
+    {
+      "id": "typer-f35ae0da",
+      "title": "\ud83d\udc1b Fix `--help` text alignment when using `typer.style()` in option descriptions (#1356)",
+      "commit": "f35ae0da5878059491acdcd85f89d366a670233f",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 334350
+    },
+    {
+      "id": "click-xab86af37",
+      "title": "Add section for help page and exit codes and cross link",
+      "commit": "ab86af37cb820f1df17087e08eae595f31d3d623",
+      "held_out": 3,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 242383
+    },
+    {
+      "id": "click-xb1d172a5",
+      "title": "new logo",
+      "commit": "b1d172a5dfc017bbd51b9a7b12d00e984109601f",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 226931
+    },
+    {
+      "id": "click-xb36e3ede",
+      "title": "allow multiple=True with flags",
+      "commit": "b36e3ede781b388ae8135af61e83269e211acdf1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 201652
+    },
+    {
+      "id": "fastapi-x32d711f6",
+      "title": "\ud83d\udd28 Update sponsors script to simplify previews (#15786)",
+      "commit": "32d711f6d24224f2aed3395cac428222cbe9b1fb",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1043298
+    },
+    {
+      "id": "fastapi-x4713a344",
+      "title": "\ud83d\udd27 Update sponsors: remove Render (#16457)",
+      "commit": "4713a34407de223dc37b171c5fd058168602fb5e",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1110283
+    },
+    {
+      "id": "fastapi-xc7fb7851",
+      "title": "\u267b\ufe0f Validate Server Sent Event fields to avoid applications from sending broken data (#15588)",
+      "commit": "c7fb7851b3389f24c51701d705458989be53ccbb",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 1021643
+    },
+    {
+      "id": "flask-x1af8f957",
+      "title": "fix super call in list comprehension",
+      "commit": "1af8f95785b85d0937153ee63d504c0b51934d80",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 277703
+    },
+    {
+      "id": "flask-x54c3f87a",
+      "title": "fix type hint for `cli_runner.invoke`",
+      "commit": "54c3f87af9f6c0d6622cec2c3d9695b0229fb8fa",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 283845
+    },
+    {
+      "id": "flask-x81c7ff7f",
+      "title": "update tests for relative redirects",
+      "commit": "81c7ff7f8db09b5d609a09722785f70ec6f7af68",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 2,
+      "full_prompt_tokens": 275113
+    },
+    {
+      "id": "httpx-x54f7708e",
+      "title": "Event hooks (#1246)",
+      "commit": "54f7708e2b8bc9bbd5f4ea9f1e4386b8acbf3811",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 148760
+    },
+    {
+      "id": "httpx-xa761e17a",
+      "title": "is_informational / is_success / is_redirect / is_client_error / is_server_error (#1854)",
+      "commit": "a761e17abc9649d62dd1ff4c9df975c5ed1c6f99",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 2,
+      "full_prompt_tokens": 177288
+    },
+    {
+      "id": "httpx-xe1f7791e",
+      "title": "Requests from transport API (#1293)",
+      "commit": "e1f7791e97cf7908b24eafdee70b4aa240609efe",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 146973
+    },
+    {
+      "id": "rich-x720800e6",
+      "title": "fix tab size issue",
+      "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1182984
+    },
+    {
+      "id": "rich-xaa092929",
+      "title": "fix issue splitting segments",
+      "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1173808
+    },
+    {
+      "id": "rich-xba2806e7",
+      "title": "don't strip whitespace when soft_wrap is True",
+      "commit": "ba2806e7f472d6c8e0118ce143562594be7f747b",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1303287
+    },
+    {
+      "id": "starlette-x0f08970e",
+      "title": "Include `functools.partial` endpoints in the generated schema (#3736)",
+      "commit": "0f08970e5cce0aec4fc1cea7447c262d741795eb",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 270813
+    },
+    {
+      "id": "starlette-x7349c60a",
+      "title": "Fixed import error when exceptiongroup isn't available (#2231)",
+      "commit": "7349c60a813972b902a7be6daa7b9916668201ab",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 185048
+    },
+    {
+      "id": "starlette-xe160a17c",
+      "title": "Don't group duplicated headers on a single string on the `TestClient` (#2219)",
+      "commit": "e160a17c0897f359552ede70e827cc3fefaf1b22",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 182895
+    },
+    {
+      "id": "typer-x06fce7dc",
+      "title": "\ud83d\udc1b Ensure that the default of a list argument is used correctly (#1821)",
+      "commit": "06fce7dc851de662792c840320abe990ddd3566e",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 430831
+    },
+    {
+      "id": "typer-x5568bab2",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 426560
+    },
+    {
+      "id": "typer-xa2215ebd",
+      "title": "\ud83d\udc1b Fix highlighting of optional variadic argument metavars (#1508)",
+      "commit": "a2215ebdcd50d2010576d492ee0ef89321e8eab3",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 333871
+    }
+  ],
+  "full_only": [
+    {
+      "id": "click-a3321c9c",
+      "repo": "click",
+      "commit": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+      "title": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "tests/test_shell_completion.py",
+          "line_start": 371,
+          "kind": "tests",
+          "reason": "The complete-output assertion also uses Result.output, which hides CRLF translation. Since shell_complete now writes bytes to avoid Windows newline translation, this test should compare raw captured bytes or explicitly assert that no b\"\\r\\n\" is present.",
+          "quote": "    result = runner.invoke(cli, env=env)\n    assert result.output == expect"
+        }
+      ]
+    },
+    {
+      "id": "rich-aa092929",
+      "repo": "rich",
+      "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+      "title": "fix issue splitting segments",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "rich/segment.py",
+          "line_start": 122,
+          "kind": "call_site",
+          "reason": "\u65b0\u589e\u7684\u56de\u5f52\u6d4b\u8bd5\uff08\"a1\u3042\uff11\uff11bcdaef\" \u5728 cut=9 \u5904\u5207\u5206\uff09\u9488\u5bf9 Segment.split_cells\uff0c\u4f46 diff \u53ea\u52a0\u4e86 CHANGELOG \u548c\u6d4b\u8bd5\uff0c\u6ca1\u6709\u4fee\u6539\u5b9e\u73b0\u3002Segment._split_cells \u4e2d\u8fd9\u4e2a\u521d\u59cb\u4f4d\u7f6e\u4f30\u8ba1\u4ecd\u6309 len(text) \u8ba1\u7b97\uff1a\u5bf9\u4e0a\u8ff0\u6587\u672c pos \u53d8\u6210 7\uff0cbefore=\"a1\u3042\uff11\uff11bc\" \u7684 cell \u957f\u5ea6\u4e3a 10>9\uff0c\u5faa\u73af\u4f1a\u8fd4\u56de (\"a1\u3042\uff11\uff11bc \", \" daef\") \u800c\u4e0d\u662f\u671f\u671b\u7684 (\"a1\u3042\uff11\uff11b\", \"cdaef\")\uff0c\u6d4b\u8bd5\u5fc5\u7136\u5931\u8d25\u3002\u9700\u8981\u628a\u521d\u59cb\u4f30\u8ba1\u6539\u4e3a\u57fa\u4e8e\u6700\u540e\u4e00\u4e2a\u5b57\u7b26\u7d22\u5f15\uff0c\u4f8b\u5982 int((cut / cell_length) * (len(text) - 1))\uff0c\u4f7f pos=6 \u65f6 before=\"a1\u3042\uff11\uff11b\" \u6070\u597d\u4e3a 9 \u4e2a cell\u3002",
+          "quote": "        pos = int((cut / cell_length) * len(text))"
+        }
+      ]
+    },
+    {
+      "id": "typer-5568bab2",
+      "repo": "typer",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "typer/core.py",
+          "line_start": 669,
+          "kind": "types",
+          "reason": "TyperOption overrides Parameter.value_from_envvar and returns the raw environment string. For a list Option (multiple=True) that string is later rejected/iterated by type_cast_value instead of being split into items, so the new test_option_envvar_list cannot pass. The override must split the value (e.g. with self.type.split_envvar_value(rv)) when the parameter is multiple or nargs != 1, like the base implementation does.",
+          "quote": "    def value_from_envvar(self, ctx: _click.Context) -> Any:\n        rv = self.resolve_envvar_value(ctx)\n\n        # Absent environment variable or an empty string is interpreted as unset.\n        if rv is None:\n            return None\n        return rv"
+        }
+      ]
+    },
+    {
+      "id": "click-xb36e3ede",
+      "repo": "click",
+      "commit": "b36e3ede781b388ae8135af61e83269e211acdf1",
+      "title": "allow multiple=True with flags",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "tests/test_options.py",
+          "line_start": 915,
+          "kind": "tests",
+          "reason": "This parametrized case still asserts that multiple=True with is_flag=True raises TypeError, but the diff removes that restriction. The case must be removed or updated.",
+          "quote": "            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\","
+        }
+      ]
+    },
+    {
+      "id": "fastapi-xc7fb7851",
+      "repo": "fastapi",
+      "commit": "c7fb7851b3389f24c51701d705458989be53ccbb",
+      "title": "\u267b\ufe0f Validate Server Sent Event fields to avoid applications from sending broken data (#15588)",
+      "found": {
+        "full": 2,
+        "diff_only": 0,
+        "bm25": 1
+      },
+      "held_out": 2,
+      "hits": [
+        {
+          "path": "fastapi/sse.py",
+          "line_start": 36,
+          "kind": "other",
+          "reason": "The test expects newline rejection for both `event` and `id` with the message \"SSE '<field>' must be a single line\". This validator only rejects nulls in `id`; it must be generalized into a single-line validator (rejecting \\n, \\r) applied to both fields with the expected message.",
+          "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v"
+        },
+        {
+          "path": "fastapi/sse.py",
+          "line_start": 87,
+          "kind": "other",
+          "reason": "The `event` field has no validator, so `ServerSentEvent(data=\"test\", event=\"first\\nsecond\")` won't raise, failing the new parametrized test for `event`.",
+          "quote": "    event: Annotated[\n        str | None,\n        Doc("
+        },
+        {
+          "path": "fastapi/sse.py",
+          "line_start": 98,
+          "kind": "other",
+          "reason": "`id` currently only rejects null characters; a value like \"first\\nsecond\" is accepted, failing the new test for `id`.",
+          "quote": "    id: Annotated[\n        str | None,\n        AfterValidator(_check_id_no_null),"
+        }
+      ]
+    },
+    {
+      "id": "httpx-x54f7708e",
+      "repo": "httpx",
+      "commit": "54f7708e2b8bc9bbd5f4ea9f1e4386b8acbf3811",
+      "title": "Event hooks (#1246)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "tests/client/test_properties.py",
+          "line_start": 51,
+          "kind": "tests",
+          "reason": "The new `event_hooks` property getter and setter on `BaseClient` are never exercised: the added tests only pass hooks through the constructor, while the documented usage `client.event_hooks['request'] = ...` / `client.event_hooks = {...}` is untested. Since the project enforces 100% coverage, these uncovered lines will fail CI unless a property test is added.",
+          "quote": "    assert client.timeout.pool == expected_timeout"
+        }
+      ]
+    },
+    {
+      "id": "rich-x720800e6",
+      "repo": "rich",
+      "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+      "title": "fix tab size issue",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "rich/text.py",
+          "line_start": 822,
+          "kind": "other",
+          "reason": "The changelog claims the Text.expand_tab assertion error is fixed, but expand_tabs still asserts when neither an explicit tab_size nor Text.tab_size is available. The change is incomplete unless this fallback handles the default/console tab size instead of raising.",
+          "quote": "assert tab_size is not None"
+        }
+      ]
+    },
+    {
+      "id": "rich-xaa092929",
+      "repo": "rich",
+      "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+      "title": "fix issue splitting segments",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "rich/segment.py",
+          "line_start": 122,
+          "kind": "other",
+          "reason": "The diff adds a regression test for mixed single/double cell widths and a changelog entry, but no code change. `Segment._split_cells` still starts from the estimate `pos = int((cut / cell_length) * len(text))`, which for \"a1\u3042\uff11\uff11bcdaef\" at cut=9 lands on 10 cells and returns (\"a1\u3042\uff11\uff11bc \", \" daef\") instead of the expected (\"a1\u3042\uff11\uff11b\", \"cdaef\") - the newly added test case would fail. The splitting logic must be fixed here.",
+          "quote": "        pos = int((cut / cell_length) * len(text))\n\n        before = text[:pos]\n        cell_pos = cell_len(before)"
+        }
+      ]
+    },
+    {
+      "id": "typer-x5568bab2",
+      "repo": "typer",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 2,
+      "hits": [
+        {
+          "path": "tests/test_others.py",
+          "line_start": 337,
+          "kind": "tests",
+          "reason": "The envvar fix for list Options adds a new `self.multiple` path in `TyperOption.value_from_envvar()`, but no existing test drives that path. The adjacent `test_option_uses_envvar_when_required` covers only a scalar Option, so a list-Option envvar test belongs right after it to keep the repository's 100% coverage requirement satisfied.",
+          "quote": "    assert \"Hello rick\" in result.output"
+        }
+      ]
+    }
+  ]
+}

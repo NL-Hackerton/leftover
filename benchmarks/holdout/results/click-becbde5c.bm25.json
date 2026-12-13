@@ -1,0 +1,45 @@
+{
+  "case": "click-becbde5c",
+  "strategy": "bm25",
+  "intent": "pager must not close streams it does not own",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 27089,
+    "completion_tokens": 15181,
+    "seconds": 286.89
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "class MaybeStripAnsi(io.TextIOWrapper):\n    def __init__(self, stream: t.IO[bytes], *, color: bool, **kwargs: t.Any):\n        super().__init__(stream, **kwargs)\n        self.color = color",
+      "kind": "sibling_implementation",
+      "reason": "MaybeStripAnsi subclasses TextIOWrapper and never overrides close/__del__, so when the pager context exits the wrapper finalizes and closes the borrowed binary buffer. In CliRunner that buffer belongs to the captured stdout, so the new test_with_echo_via_pager fails with a closed-file error. The wrapper must detach or otherwise avoid closing the stream it does not own.",
+      "suggested_change": "Override close (and the destructor path) to flush and detach the underlying buffer instead of closing it.",
+      "confidence": 0.93,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 388,
+      "line_end": 391
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        try:\n            yield stream\n        finally:\n            stream.flush()",
+      "kind": "call_site",
+      "reason": "After the pager context manager exits, the MaybeStripAnsi created over the caller's std-stream buffer is released and its finalizer closes that buffer. The cleanup here only flushes, so it must also release the wrapper without closing the borrowed buffer.",
+      "suggested_change": "After flushing, detach the MaybeStripAnsi wrapper (when one was created) so the underlying std stream stays open.",
+      "confidence": 0.72,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 448,
+      "line_end": 451
+    }
+  ]
+}

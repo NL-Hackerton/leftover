@@ -1,0 +1,31 @@
+{
+  "case": "rich-7a168a27",
+  "strategy": "full",
+  "intent": "Locations that must also change",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 1185415,
+    "completion_tokens": 47791,
+    "seconds": 522.2
+  },
+  "locations": [
+    {
+      "confidence": 0.55,
+      "kind": "docs",
+      "path": "docs/source/padding.rst",
+      "quote": "Padding\n=======\n\nThe :class:`~rich.padding.Padding` class may be used to add whitespace around text or other renderable.",
+      "reason": "tables.rst now cross-references :ref:`Padding`, but padding.rst has no explicit target label; other cross-referenced docs sections (appendix_box, appendix-colors, live, progress, protocol, styles) define explicit `.. _name:` targets, so this section should define one too.",
+      "suggested_change": "Add an explicit RST target label before the section title, e.g. `.. _Padding:` (or `.. _padding:` plus matching ref).",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 4
+    }
+  ]
+}

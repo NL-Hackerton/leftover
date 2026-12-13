@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 185048,
+    "completion_tokens": 2612,
+    "seconds": 32.87
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "import asyncio\nimport functools\nimport sys\nimport typing",
+      "kind": "sibling_implementation",
+      "reason": "The change makes `starlette/middleware/base.py` and `tests/middleware/test_wsgi.py` import `collapse_excgroups` from `starlette._utils`, but that helper does not exist in `_utils.py` in the current repository. It must be added (along with a `contextlib` import and the `BaseExceptionGroup` fallback import for Python < 3.11), otherwise the imports fail with ImportError.",
+      "suggested_change": "Add `import contextlib` (and an `exceptiongroup.BaseExceptionGroup` import guarded by `sys.version_info < (3, 11)`), then define a `collapse_excgroups()` context manager that unwraps single-exception `BaseExceptionGroup`s and re-raises the inner exception.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 4
+    }
+  ]
+}

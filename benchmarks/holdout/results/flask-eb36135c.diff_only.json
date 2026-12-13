@@ -1,0 +1,45 @@
+{
+  "case": "flask-eb36135c",
+  "strategy": "diff_only",
+  "intent": "The change makes Blueprint setup methods warn after registration by using the setup-finished check, but only some entry points were updated.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 29395,
+    "completion_tokens": 30460,
+    "seconds": 550.77
+  },
+  "locations": [
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "    def endpoint(self, endpoint: str) -> t.Callable:\n        \"\"\"Decorate a view function to register it for the given\n        endpoint. Used if a rule is added without a ``view_func`` with",
+      "kind": "sibling_implementation",
+      "reason": "Scaffold.route was given @setupmethod, but endpoint is the other Scaffold setup method that mutates view_functions directly and still has no setup-finished guard.",
+      "suggested_change": "@setupmethod\n    def endpoint(self, endpoint: str) -> t.Callable:",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 516
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "        if blueprint is self:\n            raise ValueError(\"Cannot register a blueprint on itself\")\n        self._blueprints.append((blueprint, options))",
+      "kind": "sibling_implementation",
+      "reason": "record() now warns when a Blueprint is modified after registration, but register_blueprint bypasses record() and silently appends to _blueprints, so it never triggers the new check.",
+      "suggested_change": "@setupmethod\n    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:",
+      "confidence": 0.75,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 267,
+      "line_end": 269
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-xa2215ebd",
+  "strategy": "bm25",
+  "intent": "Fix highlighting of optional variadic argument metavars",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24149,
+    "completion_tokens": 15093,
+    "seconds": 177.09
+  },
+  "locations": [
+    {
+      "path": "tests/test_others.py",
+      "quote": "from .utils import requires_completion_permission",
+      "kind": "tests",
+      "reason": "The diff adds a `needs_rich` skip marker in tests/utils.py but no test uses it. The rich help test for the optional variadic argument metavar highlighting must be added to this general test module, so this import also needs `needs_rich`.",
+      "suggested_change": "from .utils import needs_rich, requires_completion_permission",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 19,
+      "line_end": 19
+    }
+  ]
+}

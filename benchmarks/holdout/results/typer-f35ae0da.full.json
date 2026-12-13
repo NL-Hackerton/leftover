@@ -1,0 +1,31 @@
+{
+  "case": "typer-f35ae0da",
+  "strategy": "full",
+  "intent": "?",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 334350,
+    "completion_tokens": 2716,
+    "seconds": 61.14
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "def _has_ansi_character(text: str) -> bool:\n    return ANSI_PREFIX in text",
+      "kind": "types",
+      "reason": "The new helper references `ANSI_PREFIX`, but that name is neither defined nor imported anywhere in the repository. A constant such as `ANSI_PREFIX = \"\\x1b[\"` must be added (or the check rewritten with a literal/regex); otherwise rich-mode help rendering raises `NameError`.",
+      "suggested_change": "Define ANSI_PREFIX near the other module constants, e.g. ANSI_PREFIX = \"\\x1b[\".",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 127,
+      "line_end": 128
+    }
+  ]
+}

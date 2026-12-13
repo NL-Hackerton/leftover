@@ -1,0 +1,19 @@
+{
+  "id": "starlette-075efd0c",
+  "repo": "starlette",
+  "commit": "075efd0c5c9f5e49a4416f3b4a24e24efab135f8",
+  "parent": "b8139f9fe3b1acb34ddbe38dc6472a60b621540e",
+  "title": "generate boundary with token_hex (#2702)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "starlette/responses.py",
+      "line_start": 11,
+      "line_end": 17,
+      "hunk": "@@ -11,7 +11,7 @@ from datetime import datetime\n from email.utils import format_datetime, formatdate\n from functools import partial\n from mimetypes import guess_type\n-from random import choices as random_choices\n+from secrets import token_hex\n from urllib.parse import quote\n \n import anyio"
+    }
+  ],
+  "diff": "diff --git a/starlette/responses.py b/starlette/responses.py\nindex b951e51..6acc636 100644\n--- a/starlette/responses.py\n+++ b/starlette/responses.py\n@@ -399,11 +399,12 @@ class FileResponse(Response):\n         send: Send,\n         ranges: list[tuple[int, int]],\n         file_size: int,\n         send_header_only: bool,\n     ) -> None:\n-        boundary = \"\".join(random_choices(\"abcdefghijklmnopqrstuvwxyz0123456789\", k=13))\n+        # In firefox and chrome, they use boundary with 95-96 bits entropy (that's roughly 13 bytes).\n+        boundary = token_hex(13)\n         content_length, header_generator = self.generate_multipart(\n             ranges, boundary, file_size, self.headers[\"content-type\"]\n         )\n         self.headers[\"content-range\"] = f\"multipart/byteranges; boundary={boundary}\"\n         self.headers[\"content-length\"] = str(content_length)\ndiff --git a/tests/test_responses.py b/tests/test_responses.py\nindex 645d26a..1fb8c6b 100644\n--- a/tests/test_responses.py\n+++ b/tests/test_responses.py\n@@ -596,17 +596,17 @@ def test_file_response_range_head(file_response_client: TestClient) -> None:\n \n def test_file_response_range_multi(file_response_client: TestClient) -> None:\n     response = file_response_client.get(\"/\", headers={\"Range\": \"bytes=0-100, 200-300\"})\n     assert response.status_code == 206\n     assert response.headers[\"content-range\"].startswith(\"multipart/byteranges; boundary=\")\n-    assert response.headers[\"content-length\"] == \"400\"\n+    assert response.headers[\"content-length\"] == \"439\"\n \n \n def test_file_response_range_multi_head(file_response_client: TestClient) -> None:\n     response = file_response_client.head(\"/\", headers={\"Range\": \"bytes=0-100, 200-300\"})\n     assert response.status_code == 206\n-    assert response.headers[\"content-length\"] == \"400\"\n+    assert response.headers[\"content-length\"] == \"439\"\n     assert response.content == b\"\"\n \n     response = file_response_client.head(\n         \"/\",\n         headers={\"Range\": \"bytes=200-300\", \"if-range\": response.headers[\"etag\"][:-1]},\n",
+  "exclude": []
+}

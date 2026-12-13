@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "diff_only",
+  "intent": "fix",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 16368,
+    "completion_tokens": 14060,
+    "seconds": 131.58
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "        If 'var' is set True also return the names of the variable and\n        keyword arguments when present.",
+      "kind": "docs",
+      "reason": "Code.getargs now includes keyword-only arguments when var=True, but the docstring still only mentions variable and keyword arguments.",
+      "suggested_change": "        If 'var' is set True also return the names of the variable, keyword-only and\n        keyword arguments when present.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 117,
+      "line_end": 118
+    },
+    {
+      "path": "testing/code/test_code.py",
+      "quote": "    fr4 = Frame(f4(\"a\", \"b\", c=\"d\"))\n    assert fr4.getargs(var=True) == [(\"x\", \"a\"), (\"y\", (\"b\",)), (\"z\", {\"c\": \"d\"})]",
+      "kind": "tests",
+      "reason": "Frame.getargs delegates to Code.getargs, so its behavior also changes for keyword-only arguments. The parallel Frame test stops at *args/**kwargs and should cover a keyword-only argument as well.",
+      "suggested_change": "    def f5(x, *y, kw=1, **z) -> FrameType:\n        return sys._getframe(0)\n\n    fr5 = Frame(f5(\"a\", \"b\", kw=\"c\", z=\"d\"))\n    assert fr5.getargs(var=True) == [\n        (\"x\", \"a\"),\n        (\"kw\", \"c\"),\n        (\"y\", (\"b\",)),\n        (\"z\", {\"d\": \"d\"}),\n    ]",
+      "confidence": 0.62,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 155,
+      "line_end": 156
+    }
+  ]
+}

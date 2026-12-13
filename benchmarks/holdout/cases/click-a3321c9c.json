@@ -1,0 +1,19 @@
+{
+  "id": "click-a3321c9c",
+  "repo": "click",
+  "commit": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+  "parent": "b8b9ffeb5d012f5d041685c81152636bf596cf72",
+  "title": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+  "hunks_total": 5,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_shell_completion.py",
+      "line_start": 372,
+      "line_end": 377,
+      "hunk": "@@ -370,6 +372,20 @@ def test_full_complete(runner, shell, env, expect):\n     assert result.output == expect\n \n \n+def test_source_uses_lf_line_endings(monkeypatch):\n+    stdout = io.BytesIO()\n+    stream = io.TextIOWrapper(stdout, encoding=\"utf-8\", newline=\"\\r\\n\")\n+    monkeypatch.setattr(\"click.utils._default_text_stdout\", lambda: stream)\n+\n+    cli = Group(\"cli\", commands=[Command(\"a\"), Command(\"b\")])\n+    assert shell_complete(cli, {}, \"cli\", \"_CLI_COMPLETE\", \"zsh_source\") == 0\n+\n+    stream.flush()\n+    output = stdout.getvalue()\n+    assert b\"\\r\\n\" not in output\n+    assert b\"\\n\" in output\n+\n+\n @pytest.mark.parametrize(\n     (\"env\", \"expect\"),\n     ["
+    }
+  ],
+  "diff": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex a7ac523..3543009 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -3,10 +3,11 @@\n Version 8.4.1\n -------------\n \n Unreleased\n \n+-   Zsh completion scripts parse correctly on Windows. :issue:`3277`\n \n \n Version 8.4.0\n -------------\n \ndiff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 7235f10..9a4b80d 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -41,16 +41,17 @@ def shell_complete(\n     if comp_cls is None:\n         return 1\n \n     comp = comp_cls(cli, ctx_args, prog_name, complete_var)\n \n+    # Write bytes, otherwise Windows text stdout translates LF to CRLF and breaks.\n     if instruction == \"source\":\n-        echo(comp.source())\n+        echo(comp.source().encode(), nl=False)\n         return 0\n \n     if instruction == \"complete\":\n-        echo(comp.complete())\n+        echo(comp.complete().encode())\n         return 0\n \n     return 1\n \n \ndiff --git a/tests/test_shell_completion.py b/tests/test_shell_completion.py\nindex 492231e..e2ea523 100644\n--- a/tests/test_shell_completion.py\n+++ b/tests/test_shell_completion.py\n@@ -1,5 +1,6 @@\n+import io\n import textwrap\n import warnings\n from collections.abc import Mapping\n \n import pytest\n@@ -9,10 +10,11 @@ from click.core import Argument\n from click.core import Command\n from click.core import Group\n from click.core import Option\n from click.shell_completion import add_completion_class\n from click.shell_completion import CompletionItem\n+from click.shell_completion import shell_complete\n from click.shell_completion import ShellComplete\n from click.types import Choice\n from click.types import File\n from click.types import Path\n \n",
+  "exclude": []
+}

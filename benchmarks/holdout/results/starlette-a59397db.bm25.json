@@ -1,0 +1,31 @@
+{
+  "case": "starlette-a59397db",
+  "strategy": "bm25",
+  "intent": "The diff passes an `encoding` argument into `Config._read_file`, and the docs/tests use `Config(..., encoding=...)`, but the `Config.__init__` signature was never given an `encoding` parameter, so the constructor raises a NameError/TypeError.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23935,
+    "completion_tokens": 1368,
+    "seconds": 26.07
+  },
+  "locations": [
+    {
+      "path": "starlette/config.py",
+      "quote": "        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n    ) -> None:",
+      "kind": "sibling_implementation",
+      "reason": "`__init__` calls `self._read_file(env_file, encoding)` and the new test/docs pass `encoding=...`, but the constructor signature does not declare `encoding`. Add `encoding: str = \"utf-8\"` (default preserving current UTF-8 behavior) to the parameter list.",
+      "suggested_change": "        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n        encoding: str = \"utf-8\",\n    ) -> None:",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 53,
+      "line_end": 55
+    }
+  ]
+}

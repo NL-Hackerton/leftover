@@ -1,0 +1,45 @@
+{
+  "case": "click-a3321c9c",
+  "strategy": "full",
+  "intent": "find what the change forgot",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 289798,
+    "completion_tokens": 10685,
+    "seconds": 222.06
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "tests",
+      "path": "tests/test_shell_completion.py",
+      "quote": "    result = runner.invoke(cli, env={\"_CLI_COMPLETE\": f\"{shell}_source\"})\n    assert f\"_CLI_COMPLETE={shell}_complete\" in result.output",
+      "reason": "The source-output assertion goes through Result.output, which normalizes CRLF to LF. It therefore passes even if the Windows line-ending regression is present. Assert on raw bytes (result.stdout_bytes/output_bytes) or check b\"\\r\\n\" not in the captured bytes to cover the new byte-writing behavior.",
+      "suggested_change": "assert b\"\\r\\n\" not in result.stdout_bytes",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 352
+    },
+    {
+      "confidence": 0.9,
+      "kind": "tests",
+      "path": "tests/test_shell_completion.py",
+      "quote": "    result = runner.invoke(cli, env=env)\n    assert result.output == expect",
+      "reason": "The complete-output assertion also uses Result.output, which hides CRLF translation. Since shell_complete now writes bytes to avoid Windows newline translation, this test should compare raw captured bytes or explicitly assert that no b\"\\r\\n\" is present.",
+      "suggested_change": "assert result.stdout_bytes.replace(b\"\\n\", b\"\") == result.stdout_bytes.replace(b\"\\r\\n\", b\"\")",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 371,
+      "line_end": 372
+    }
+  ]
+}

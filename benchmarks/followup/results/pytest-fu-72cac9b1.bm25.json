@@ -1,0 +1,73 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "bm25",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 4,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 28596,
+    "completion_tokens": 37836,
+    "seconds": 784.47
+  },
+  "locations": [
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "The new \"Configuring hook specs/impls using markers\" section was inserted directly below this explicit target, so the label `legacy-path-hooks-deprecated` now points at the hook-marker section instead of the py.path.local hooks section. Existing references (the note in this same file that links `:ref:`outlined below <legacy-path-hooks-deprecated>`` and the 7.0 changelog entry in doc/en/changelog.rst) now resolve to the wrong section. The label must stay attached to the ``py.path.local`` arguments section (move it below the new section), and the new section should get its own label.",
+      "suggested_change": "Move the target to just before the ``py.path.local`` arguments section and add a new explicit target (e.g. ``.. _hook-legacy-marking-deprecated:``) for the new section.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    },
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": "Changed ``hookwrapper`` attributes:",
+      "kind": "docs",
+      "reason": "``firstresult`` and ``historic`` are options of ``pytest.hookspec``, not ``hookwrapper``. The heading should read ``hookspec`` so it matches the listed options and the wording of the new deprecation message (which formats ``pytest.hook{type}`` with type ``spec``).",
+      "suggested_change": "Changed ``hookspec`` attributes:",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 119,
+      "line_end": 119
+    },
+    {
+      "path": "pyproject.toml",
+      "quote": "    \"default:.*not marked using pytest.hook.*\",\n    \"ignore:.*not marked using pytest.hook.*::xdist.*\",",
+      "kind": "config",
+      "reason": "These filters were added to silence the new hook-marker deprecation, but the warning emitted by ``HOOK_LEGACY_MARKING`` is \"The hook{type} ... uses old-style configuration options (marks or attributes)\". Nothing in the repository emits a message containing \"not marked using pytest.hook\", so the regular expressions never match. With ``filterwarnings = [\"error\", ...]`` any legacy-marked hook in the suite (or in xdist) still becomes an error.",
+      "suggested_change": "Match the real message, e.g. \"default:.*uses old-style configuration options.*\" and \"ignore:.*uses old-style configuration options.*::xdist.*\".",
+      "confidence": 0.75,
+      "id": "L003",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 41,
+      "line_end": 42
+    },
+    {
+      "path": "changelog/4562.deprecation.rst",
+      "quote": "For more details, see the :ref:`docs <legacy-path-hooks-deprecated>`.",
+      "kind": "docs",
+      "reason": "The changelog fragment for the hook-marker deprecation links to the ``legacy-path-hooks-deprecated`` label, which by name belongs to the py.path.local hook-arguments section. It currently resolves to the new section only because the new section hijacked that label. Once the label is restored it will point to the wrong documentation, so the fragment should reference the new section's own label.",
+      "suggested_change": "Reference the new explicit label for the hook-marker deprecation section.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 4,
+      "line_end": 4
+    }
+  ]
+}

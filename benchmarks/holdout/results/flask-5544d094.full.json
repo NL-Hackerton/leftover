@@ -1,0 +1,31 @@
+{
+  "case": "flask-5544d094",
+  "strategy": "full",
+  "intent": "re-add the FLASK_RUN_FROM_CLI guard flag and update the ignored app.run message",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 279728,
+    "completion_tokens": 1365,
+    "seconds": 24.26
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_cli.py",
+      "quote": "from flask import _app_ctx_stack\nfrom flask import Blueprint",
+      "reason": "The diff removed the only use of `_app_ctx_stack` in this file (the `len(_app_ctx_stack._local.stack)` assertion), leaving the import unused, which will fail flake8 F401 under the project's style checks.",
+      "suggested_change": "remove the `from flask import _app_ctx_stack` import",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 16,
+      "line_end": 17
+    }
+  ]
+}

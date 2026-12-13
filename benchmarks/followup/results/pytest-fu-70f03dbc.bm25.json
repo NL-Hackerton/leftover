@@ -1,0 +1,59 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 26644,
+    "completion_tokens": 10528,
+    "seconds": 126.17
+  },
+  "locations": [
+    {
+      "path": "doc/en/how-to/capture-warnings.rst",
+      "quote": "which works in a similar manner to :ref:`raises <assertraises>` (except that\n:ref:`raises <assertraises>` does not capture all exceptions, only the\n``expected_exception``):",
+      "kind": "docs",
+      "reason": "This sentence still describes pytest.raises as matching only the exact expected_exception, contradicting the newly documented subclass-matching behavior.",
+      "suggested_change": "Update the parenthetical to say that raises matches the expected exception type or its subclasses, not just expected_exception.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 269,
+      "line_end": 271
+    },
+    {
+      "path": "doc/en/how-to/skipping.rst",
+      "quote": "If you want to be more specific as to why the test is failing, you can specify\na single exception, or a tuple of exceptions, in the ``raises`` argument.",
+      "kind": "docs",
+      "reason": "The xfail raises reference was updated to state that subclasses of the listed exception classes also match, but this tutorial section documenting the same raises parameter was not updated.",
+      "suggested_change": "Add that the test also xfails for subclasses of the listed exception class or tuple of classes.",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 299,
+      "line_end": 300
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "        :param Type[BaseException] | Tuple[Type[BaseException]] expected_exception:\n            The expected exception type, or a tuple if one of multiple possible\n            exception types are expected.",
+      "kind": "docs",
+      "reason": "ExceptionInfo.group_contains uses isinstance against expected_exception, so it matches subclasses; the raises docs now explicitly call out that same behavior, but this docstring does not.",
+      "suggested_change": "Note that subclasses of the expected exception type(s) will also match.",
+      "confidence": 0.66,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 762,
+      "line_end": 764
+    }
+  ]
+}

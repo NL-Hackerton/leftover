@@ -1,0 +1,31 @@
+{
+  "case": "click-becbde5c",
+  "strategy": "diff_only",
+  "intent": "Pager must not close the stream it writes to (issue 3449).",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 38372,
+    "completion_tokens": 27377,
+    "seconds": 499.78
+  },
+  "locations": [
+    {
+      "path": "tests/test_termui.py",
+      "quote": "        with click.get_pager_file(color=color) as pager:\n            pager.write(click.style(\"hello\", fg=\"red\") + \"\\n\")",
+      "kind": "tests",
+      "reason": "This test simulates stdout with a real TextIO stream, but after the pager context it only re-reads the file on disk. Since the change is specifically about not closing the stream, it should assert the simulated stdout is still open (e.g. `assert not text_stream.closed`) inside the outer `with`, mirroring the explicit closure assertion added to the StringIO test; otherwise a regression that closes the TextIO path would go unnoticed.",
+      "suggested_change": "Add `assert not text_stream.closed` after the pager context, before leaving the outer `with pager_out.open(...)` block.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 792,
+      "line_end": 793
+    }
+  ]
+}

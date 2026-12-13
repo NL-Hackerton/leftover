@@ -1,0 +1,87 @@
+{
+  "case": "flask-28d5a4d7",
+  "strategy": "bm25",
+  "intent": "n/a",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 5,
+    "prompt_tokens": 25069,
+    "completion_tokens": 10241,
+    "seconds": 76.77
+  },
+  "locations": [
+    {
+      "path": "src/flask/app.py",
+      "quote": "return open(os.path.join(self.root_path, resource), mode)",
+      "kind": "call_site",
+      "reason": "Flask.open_resource now accepts an encoding parameter but its body still ignores it; it must open the file with the given encoding in text mode like Blueprint.open_resource does.",
+      "suggested_change": "Build the path, return open(path, mode) when mode is rb, otherwise open(path, mode, encoding=encoding).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 349,
+      "line_end": 349
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": ":param mode: Open the file in this mode. Only reading is\n            supported, valid values are \"r\" (or \"rt\") and \"rb\".",
+      "kind": "docs",
+      "reason": "The docstring of Flask.open_resource does not document the new encoding parameter (nor a versionchanged note), unlike the updated Blueprint.open_resource docstring.",
+      "suggested_change": "Add a :param encoding: entry and a .. versionchanged:: 3.1 note.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 339,
+      "line_end": 340
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:",
+      "kind": "call_site",
+      "reason": "CHANGES.rst states Flask.open_instance_resource also takes the new encoding parameter, but its signature was not updated.",
+      "suggested_change": "Add encoding: str | None = None (or 'utf-8') to the signature.",
+      "confidence": 0.9,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 351
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "return open(os.path.join(self.instance_path, resource), mode)",
+      "kind": "call_site",
+      "reason": "Even if the parameter is added, open_instance_resource must pass the encoding through when opening in text mode.",
+      "suggested_change": "Mirror the open_resource implementation, passing encoding for text modes.",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 361,
+      "line_end": 361
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": ":param mode: resource file opening mode, default is 'rb'.",
+      "kind": "docs",
+      "reason": "The open_instance_resource docstring must document the new encoding parameter once it is added.",
+      "suggested_change": "Add a :param encoding: entry.",
+      "confidence": 0.75,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 359,
+      "line_end": 359
+    }
+  ]
+}

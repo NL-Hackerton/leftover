@@ -1,0 +1,59 @@
+{
+  "case": "starlette-6ad24bb7",
+  "strategy": "bm25",
+  "intent": "Support IPv6 Host headers in TrustedHostMiddleware by moving Host-header validation into a shared parse_host_header helper in starlette._utils and using it from TrustedHostMiddleware and URL.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 25048,
+    "completion_tokens": 6386,
+    "seconds": 54.6
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "_HOST_RE = re.compile(r\"^([a-z0-9._~%!$&'()*+,;=-]+|\\[[a-f0-9]*:[a-f0-9.:]+\\])(?::[0-9]+)?$\", re.IGNORECASE)",
+      "kind": "tests",
+      "reason": "parse_host_header is imported from starlette._utils by trustedhost.py and used by datastructures.py, but it is never defined in _utils.py. The helper must be added here (using _HOST_RE) or both middleware and URL construction fail with ImportError.",
+      "suggested_change": "Define parse_host_header(host_header: str) -> str | None after _HOST_RE, returning the host (with brackets for IPv6, without port) when _HOST_RE matches, and None otherwise.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 35,
+      "line_end": 35
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "kind": "call_site",
+      "reason": "URL.__init__ now calls parse_host_header(host_header), but datastructures.py does not import it. Since the local _HOST_RE was moved to _utils, the import must be added here.",
+      "suggested_change": "Add `from starlette._utils import parse_host_header` to the imports.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 10
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "import re\nfrom collections.abc import ItemsView",
+      "kind": "tests",
+      "reason": "The only regex in this module, _HOST_RE, was moved to starlette._utils, so the `re` import is now unused and will be flagged by linting.",
+      "suggested_change": "Remove the now-unused `import re`.",
+      "confidence": 0.8,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 4
+    }
+  ]
+}

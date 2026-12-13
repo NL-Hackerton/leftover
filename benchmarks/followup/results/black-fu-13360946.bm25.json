@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "bm25",
+  "intent": "finding incomplete change locations",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 27734,
+    "completion_tokens": 11821,
+    "seconds": 117.38
+  },
+  "locations": [
+    {
+      "path": "README.md",
+      "quote": "* added `-h` equivalent to `--help` (#316)",
+      "kind": "docs",
+      "reason": "This is a user-visible formatting behaviour change (long lines carrying `# type: ignore` are no longer split), but the changelog has no entry for it. A new bullet should be added to the current changelog section in README.md, above the existing newest entries.",
+      "suggested_change": "Add a changelog bullet such as: `* fixed long lines with `# type: ignore` being split (#1040)`.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1164,
+      "line_end": 1164
+    }
+  ]
+}

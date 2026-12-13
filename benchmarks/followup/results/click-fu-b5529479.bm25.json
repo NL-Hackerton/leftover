@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "bm25",
+  "intent": "The diff splits pager commands into argv parts and documents that PAGER is parsed with shlex.split, but _tempfilepager (the primary Windows pager path) still invokes the pager with only cmd_parts[0], silently discarding any arguments from PAGER; _pipepager uses cmd_parts[1:], so the backends disagree.",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 28197,
+    "completion_tokens": 28282,
+    "seconds": 400.7
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        subprocess.call([str(cmd_path), filename])",
+      "kind": "call_site",
+      "reason": "The change makes pager commands argv lists and _pipepager forwards cmd_parts[1:], but _tempfilepager drops every argument after the executable. A PAGER such as 'less -R' or 'more /E' loses its flags on Windows. Pass the remaining parts (e.g. *cmd_parts[1:]) here as well.",
+      "suggested_change": "        subprocess.call([str(cmd_path), *cmd_parts[1:], filename])",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 574,
+      "line_end": 574
+    }
+  ]
+}

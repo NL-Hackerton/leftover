@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "diff_only",
+  "intent": "make redirect Location header assertions relative, matching Flask's new default",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 23102,
+    "completion_tokens": 8434,
+    "seconds": 153.78
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "\"http://localhost/auth/login\"",
+      "kind": "tests",
+      "reason": "This tutorial example still asserts the old absolute redirect Location for the register view; the corresponding docs test was updated to /auth/login.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "This tutorial example still asserts the old absolute redirect Location for the login view; the corresponding docs test was updated to /.",
+      "suggested_change": "response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

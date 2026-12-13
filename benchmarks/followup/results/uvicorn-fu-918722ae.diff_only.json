@@ -1,0 +1,45 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "diff_only",
+  "intent": "The diff declares AF_UNIX a supported socket family so get_remote_addr/get_local_addr return an address for unix-domain sockets. But AF_UNIX addresses are not (host, port) pairs: getpeername()/getsockname() return a path string (often empty), so indexing info[0]/info[1] and calling int(info[1]) is wrong. The family check alone cannot decide whether the address is a 2-tuple; the address shape must be validated (as the peername/sockname fallback branches already do with isinstance(info, (list, tuple)) and len(info) == 2).",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 2,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 1412,
+    "completion_tokens": 13876,
+    "seconds": 131.55
+  },
+  "locations": [
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "        if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))\n\n        return None",
+      "kind": "other",
+      "reason": "In get_remote_addr, adding AF_UNIX to SUPPORTED_SOCKET_FAMILIES lets a unix-socket peer address (a string, possibly empty) reach info[0]/int(info[1]); the family test must be replaced by a tuple-shape check (or combined with one) before unpacking.",
+      "suggested_change": "Replace the family check with `if info is not None and isinstance(info, tuple) and len(info) == 2:` before returning the (host, port) tuple.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 23,
+      "line_end": 26
+    },
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "        if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))\n        return None\n    info = transport.get_extra_info(\"sockname\")",
+      "kind": "other",
+      "reason": "The same problem exists in get_local_addr: for AF_UNIX, getsockname() returns a path string, so the family check now admits a value that fails at info[1] / int(). It needs the same tuple-shape validation.",
+      "suggested_change": "Guard with `if info is not None and isinstance(info, tuple) and len(info) == 2:` instead of checking socket_info.family.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 38,
+      "line_end": 41
+    }
+  ]
+}

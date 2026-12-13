@@ -1,0 +1,31 @@
+{
+  "case": "httpx-b7dc0c3d",
+  "strategy": "diff_only",
+  "intent": "The fix makes IteratorByteStream/AsyncIteratorByteStream respect the byte-stream protocols instead of treating protocol objects as file-like objects with read/aread. The same distinction is still missing where encode_content decides whether content is a sync iterable.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2674,
+    "completion_tokens": 6913,
+    "seconds": 157.24
+  },
+  "locations": [
+    {
+      "path": "httpx/_content.py",
+      "quote": "    elif isinstance(content, Iterable):",
+      "kind": "example",
+      "reason": "An AsyncByteStream that also implements __iter__ is matched here and wrapped in the sync IteratorByteStream, bypassing the async stream path that this fix is meant to preserve. The branch should exclude AsyncByteStream, e.g. `elif isinstance(content, Iterable) and not isinstance(content, AsyncByteStream):`.",
+      "suggested_change": "elif isinstance(content, Iterable) and not isinstance(content, AsyncByteStream):",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 119,
+      "line_end": 119
+    }
+  ]
+}

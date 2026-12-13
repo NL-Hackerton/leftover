@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Leftover audit"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "drift/version",
+          "level": "error",
+          "message": {
+            "text": "README advertises Python 3.9+ while packaging requires 3.10+: README claims Python 3.9+ support, but the packaging metadata requires Python >=3.10 (and docs/index.md repeats the 3.9+ claim)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md"
+                },
+                "region": {
+                  "startLine": 104,
+                  "endLine": 104
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/renamed_or_removed",
+          "level": "warning",
+          "message": {
+            "text": "Response.next()/anext() documented but no longer exist: The API reference lists Response.next()/anext() methods, but responses only expose the next_request attribute; the methods were removed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/api.md"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_models.py"
+                },
+                "region": {
+                  "startLine": 538,
+                  "endLine": 538
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/renamed_or_removed",
+          "level": "warning",
+          "message": {
+            "text": "Docs use nonexistent httpx.Mounts class: The docs show constructing httpx.Mounts, but no Mounts class exists in the package; mounts are passed as a plain mapping of URL patterns to transports."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/advanced/transports.md"
+                },
+                "region": {
+                  "startLine": 190,
+                  "endLine": 190
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_transports/__init__.py"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/signature",
+          "level": "warning",
+          "message": {
+            "text": "Mounting example uses the old low-level handle_request signature: The mounting-transports example implements the obsolete transport signature taking method/url/headers/stream/extensions and returning a tuple; the current Transport API takes a single Request and returns a Response."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/advanced/transports.md"
+                },
+                "region": {
+                  "startLine": 285,
+                  "endLine": 285
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_transports/base.py"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/behavior",
+          "level": "warning",
+          "message": {
+            "text": "Troubleshooting guide says HTTPS proxies are unsupported: The troubleshooting page says HTTPS proxies are unsupported, but the transports handle the https proxy scheme (with proxy_ssl_context) and Proxy accepts https URLs."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/troubleshooting.md"
+                },
+                "region": {
+                  "startLine": 63,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_transports/default.py"
+                },
+                "region": {
+                  "startLine": 168,
+                  "endLine": 169
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/behavior",
+          "level": "warning",
+          "message": {
+            "text": "Compatibility guide describes charset_normalizer auto-detection that isn't implemented: The compatibility guide claims charset_normalizer-based detection, but the implementation defaults to utf-8 and only auto-detects when a callable is supplied as default_encoding; charset_normalizer is not a dependency or import."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/compatibility.md"
+                },
+                "region": {
+                  "startLine": 101,
+                  "endLine": 101
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_models.py"
+                },
+                "region": {
+                  "startLine": 529,
+                  "endLine": 529
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/renamed_or_removed",
+          "level": "note",
+          "message": {
+            "text": "URL class docstring expects a leading '?' in .query: The URL class docstring example expects the query to include the leading '?', but URL.query returns the raw query without the leading '?' (as its own docstring states)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_urls.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "endLine": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_urls.py"
+                },
+                "region": {
+                  "startLine": 271,
+                  "endLine": 272
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/example",
+          "level": "note",
+          "message": {
+            "text": "Transport docstring example passes a tuple as the request URL: The BaseTransport.handle_request docstring example constructs a Request with a tuple URL, but URL() only accepts a string or httpx.URL and raises TypeError otherwise; the example cannot run."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_transports/base.py"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_urls.py"
+                },
+                "region": {
+                  "startLine": 122,
+                  "endLine": 122
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/behavior",
+          "level": "note",
+          "message": {
+            "text": "Multipart docs cap file tuples at 3 elements while code supports 4: The multipart docs say a file tuple must have 2-3 elements, but FileField also accepts a 4-element tuple (filename, file, content type, headers), as exercised by the test suite."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/advanced/clients.md"
+                },
+                "region": {
+                  "startLine": 286,
+                  "endLine": 286
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "httpx/_multipart.py"
+                },
+                "region": {
+                  "startLine": 143,
+                  "endLine": 143
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

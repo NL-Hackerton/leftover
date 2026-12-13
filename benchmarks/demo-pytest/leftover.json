@@ -1,0 +1,55 @@
+{
+  "repository": "pytest-fu-3a479db1",
+  "intent": "The change renames hook parameters fspath/startpath to collection_path/file_path/module_path/start_path across hookspec, compat proxy, and internal callers. Remaining locations still using the old names break hook validation or documentation consistency.",
+  "usage": {
+    "completion_tokens": 22799,
+    "prompt_tokens": 974865,
+    "total_tokens": 997664,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 22485,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 963840,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 287.22,
+  "request_id": "chatcmpl-mxmbr3ck_iwz9tt",
+  "locations": [
+    {
+      "confidence": 0.99,
+      "kind": "docs",
+      "path": "doc/en/example/nonpython/conftest.py",
+      "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)",
+      "reason": "Implements pytest_collect_file with the removed fspath parameter; must use file_path (and update its body) to remain valid after the rename.",
+      "suggested_change": "Rename the parameter to file_path and update body references.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 7
+    },
+    {
+      "confidence": 0.97,
+      "kind": "docs",
+      "path": "src/_pytest/hookspec.py",
+      "quote": "The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "reason": "Stale hook documentation: after this change the new parameter is module_path, not fspath; the docstring now refers to a parameter that no longer exists.",
+      "suggested_change": "Refer to module_path instead of fspath.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357
+    }
+  ]
+}

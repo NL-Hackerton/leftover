@@ -1,0 +1,31 @@
+{
+  "case": "httpx-0d3fcc74",
+  "strategy": "full",
+  "intent": "Close WSGI application iterables when the response stream is closed.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 175807,
+    "completion_tokens": 2119,
+    "seconds": 34.5
+  },
+  "locations": [
+    {
+      "confidence": 0.99,
+      "kind": "tests",
+      "path": "tests/test_wsgi.py",
+      "quote": "import sys\nfrom functools import partial",
+      "reason": "The updated test helper now calls `wsgiref.validate.validator(application)`, but `wsgiref.validate` is never imported in this module, so the tests will fail with a NameError. Add `import wsgiref.validate` alongside the other standard-library imports.",
+      "suggested_change": "import sys\nimport wsgiref.validate\nfrom functools import partial",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

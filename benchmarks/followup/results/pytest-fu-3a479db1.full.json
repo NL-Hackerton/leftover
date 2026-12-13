@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-3a479db1",
+  "strategy": "full",
+  "intent": "Rename pathlib hook parameters",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 974878,
+    "completion_tokens": 17830,
+    "seconds": 231.61
+  },
+  "locations": [
+    {
+      "confidence": 0.98,
+      "kind": "call_site",
+      "path": "doc/en/example/nonpython/conftest.py",
+      "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)",
+      "reason": "This conftest hook implementation still uses the removed `fspath` hook parameter; after the rename it must use `file_path`.",
+      "suggested_change": "Rename the `fspath` parameter and its uses to `file_path`.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 7
+    },
+    {
+      "confidence": 0.97,
+      "kind": "docs",
+      "path": "src/_pytest/hookspec.py",
+      "quote": "        The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "reason": "The `pytest_pycollect_makemodule` docstring still says the legacy `path` argument was replaced by `fspath`, but the new argument is now named `module_path`.",
+      "suggested_change": "Update the sentence to refer to `module_path` instead of `fspath`.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357
+    }
+  ]
+}

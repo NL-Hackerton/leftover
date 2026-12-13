@@ -1,0 +1,59 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "full",
+  "intent": "...",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 138889,
+    "completion_tokens": 4471,
+    "seconds": 58.46
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "docs/quickstart.md",
+      "quote": "By default, HTTPX will follow redirects for anything except `HEAD` requests.",
+      "reason": "The diff makes HEAD follow redirects by default, so this documented exception is no longer true.",
+      "suggested_change": "Remove the HEAD exception and state that redirects are followed by default for all methods.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393
+    },
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "docs/quickstart.md",
+      "quote": "If you\u2019re making a `HEAD` request, you can use this to enable redirection:",
+      "reason": "The following example uses allow_redirects=True, but HEAD now enables redirects by default; the example no longer demonstrates enabling redirection.",
+      "suggested_change": "Update the wording/example to show disabling redirects with allow_redirects=False, or remove the HEAD-specific example.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 421
+    },
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "httpx/_api.py",
+      "quote": "`HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "reason": "The head() function signature now defaults allow_redirects to True, so its docstring is incorrect.",
+      "suggested_change": "Remove this sentence or state that allow_redirects defaults to True like the other helper functions.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 239,
+      "line_end": 240
+    }
+  ]
+}

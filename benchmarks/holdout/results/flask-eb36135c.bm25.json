@@ -1,0 +1,59 @@
+{
+  "case": "flask-eb36135c",
+  "strategy": "bm25",
+  "intent": "find leftover locations",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 23909,
+    "completion_tokens": 25653,
+    "seconds": 363.51
+  },
+  "locations": [
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "    def endpoint(self, endpoint: str) -> t.Callable:\n        \"\"\"Decorate a view function to register it for the given",
+      "kind": "types",
+      "reason": "`route` now has `@setupmethod`, but the sibling setup decorator `endpoint` still does not. After a blueprint is registered, `endpoint` silently updates only the blueprint's `view_functions`, which will never be merged into the app, so it needs the same setup check.",
+      "suggested_change": "@setupmethod\n    def endpoint(self, endpoint: str) -> t.Callable:",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 515
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "from .scaffold import _endpoint_from_view_func\nfrom .scaffold import _sentinel\nfrom .scaffold import Scaffold",
+      "kind": "types",
+      "reason": "`setupmethod` is not imported in `blueprints.py`. It is required to decorate Blueprint setup methods that currently bypass the setup check, such as `register_blueprint`.",
+      "suggested_change": "from .scaffold import setupmethod",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 8
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n        \"\"\"Register a :class:`~flask.Blueprint` on this blueprint. Keyword",
+      "kind": "types",
+      "reason": "Registering a nested blueprint after the parent blueprint has already been registered is a silent no-op, because `_blueprints` is only processed during `register`. Unlike `Flask.register_blueprint`, this method lacks `@setupmethod`, so it does not warn or error after setup is finished.",
+      "suggested_change": "@setupmethod\n    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:",
+      "confidence": 0.7,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 254,
+      "line_end": 255
+    }
+  ]
+}

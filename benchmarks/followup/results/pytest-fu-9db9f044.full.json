@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-9db9f044",
+  "strategy": "full",
+  "intent": "review",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 887619,
+    "completion_tokens": 23301,
+    "seconds": 259.52
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "call_site",
+      "path": "doc/en/example/assertion/failure_demo.py",
+      "quote": "    code = _pytest._code.compile(src, name, \"exec\")",
+      "reason": "Uses the removed `_pytest._code.compile` alias; replace it with plain `compile(src, name, \"exec\")` and drop the now-unused `_pytest._code` import.",
+      "suggested_change": "    code = compile(src, name, \"exec\")",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 200,
+      "line_end": 200
+    },
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "doc/en/example/reportingdemo.rst",
+      "quote": "        code = _pytest._code.compile(src, name, \"exec\")",
+      "reason": "The demo output documents the removed `_pytest._code.compile` call and the artificial `<0-codegen ...>` traceback filename it produced; regenerate it after updating `failure_demo.py`.",
+      "suggested_change": "        code = compile(src, name, \"exec\")",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 463,
+      "line_end": 463
+    }
+  ]
+}

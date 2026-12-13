@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "diff_only",
+  "intent": "Add the missing changelog link reference for the new 13.0.1 release.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23064,
+    "completion_tokens": 2243,
+    "seconds": 21.89
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "kind": "docs",
+      "reason": "The diff adds a new [13.0.1] section at the top of the changelog, but the corresponding link reference at the bottom is missing. Every other release heading has a matching `[version]: compare/...` entry, so `[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1` must be added directly above the [13.0.0] reference.",
+      "suggested_change": "[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1\n[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

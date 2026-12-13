@@ -1,0 +1,45 @@
+{
+  "case": "httpx-b7dc0c3d",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 23581,
+    "completion_tokens": 18768,
+    "seconds": 178.77
+  },
+  "locations": [
+    {
+      "path": "tests/test_content.py",
+      "quote": "    content = b\"\".join([part for part in stream])\n\n    assert headers == {\"Transfer-Encoding\": \"chunked\"}\n    assert content == b\"Hello, world!\"",
+      "kind": "tests",
+      "reason": "The fix makes IteratorByteStream iterate SyncByteStream subclasses instead of calling their inherited .read(); a regression test using encode_request() with a custom SyncByteStream subclass is needed to cover the sync path.",
+      "suggested_change": "",
+      "confidence": 0.5,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 98,
+      "line_end": 101
+    },
+    {
+      "path": "tests/test_content.py",
+      "quote": "    content = b\"\".join([part async for part in stream])\n\n    assert headers == {\"Transfer-Encoding\": \"chunked\"}",
+      "kind": "tests",
+      "reason": "The fix makes AsyncIteratorByteStream iterate AsyncByteStream subclasses instead of calling their inherited .aread(); a regression test using encode_request() with a custom AsyncByteStream subclass is needed to cover the async path.",
+      "suggested_change": "",
+      "confidence": 0.5,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 82,
+      "line_end": 84
+    }
+  ]
+}

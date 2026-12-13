@@ -1,0 +1,31 @@
+{
+  "case": "click-4f9086bf",
+  "strategy": "bm25",
+  "intent": "Patch `pdb.Pdb` in `CliRunner` isolation so debuggers use the real terminal.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 25786,
+    "completion_tokens": 11422,
+    "seconds": 166.35
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        _compat.should_strip_ansi = should_strip_ansi",
+      "kind": "sibling_implementation",
+      "reason": "The diff adds `pdb.Pdb.__init__ = old_pdb_init` in the `finally` block, but `isolation()` never captures `old_pdb_init` and never installs the `pdb.Pdb.__init__` wrapper. As written this raises `NameError` on exit and the debugger-stream behavior is never applied. Add `old_pdb_init = pdb.Pdb.__init__` and the wrapper assignment alongside the other isolation patches before yielding.",
+      "suggested_change": "old_pdb_init = pdb.Pdb.__init__\n\ndef _pdb_init(self, *args, **kwargs):\n    kwargs.setdefault(\"stdin\", sys.__stdin__)\n    kwargs.setdefault(\"stdout\", sys.__stdout__)\n    old_pdb_init(self, *args, **kwargs)\n\npdb.Pdb.__init__ = _pdb_init",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 398,
+      "line_end": 398
+    }
+  ]
+}

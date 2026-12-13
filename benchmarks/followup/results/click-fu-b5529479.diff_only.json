@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "diff_only",
+  "intent": "Fix _tempfilepager discarding pager arguments",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 34643,
+    "completion_tokens": 31288,
+    "seconds": 547.23
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        subprocess.call([str(cmd_path), filename])",
+      "kind": "sibling_implementation",
+      "reason": "_tempfilepager receives the argv list from pager() but only uses cmd_parts[0], silently dropping pager flags such as PAGER=\"less -R\" on Windows. _pipepager already keeps cmd_parts[1:] as cmd_params; _tempfilepager should do the same and pass them before filename.",
+      "suggested_change": "cmd_params = cmd_parts[1:]\n...\nsubprocess.call([str(cmd_path), *cmd_params, filename])",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 574,
+      "line_end": 574
+    }
+  ]
+}

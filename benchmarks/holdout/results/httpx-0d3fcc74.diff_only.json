@@ -1,0 +1,31 @@
+{
+  "case": "httpx-0d3fcc74",
+  "strategy": "diff_only",
+  "intent": "The diff switches tests to wsgiref.validate.validator, but the module never imports wsgiref.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 2881,
+    "completion_tokens": 5201,
+    "seconds": 102.15
+  },
+  "locations": [
+    {
+      "path": "tests/test_wsgi.py",
+      "quote": "import sys\nfrom functools import partial",
+      "kind": "tests",
+      "reason": "application_factory now calls wsgiref.validate.validator(application), but wsgiref is not imported anywhere in this module, so every test using application_factory fails with NameError. Add `import wsgiref.validate` (stdlib import block, next to `import sys`).",
+      "suggested_change": "Add `import wsgiref.validate` alongside the standard-library imports.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

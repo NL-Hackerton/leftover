@@ -1,0 +1,31 @@
+{
+  "case": "typer-de1b20d1",
+  "strategy": "diff_only",
+  "intent": "The diff stops passing the metavar to get_default_option_flag_name so an option's name is no longer derived from its metavar, but the helper itself still accepts and applies metavar.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 19378,
+    "completion_tokens": 882,
+    "seconds": 21.14
+  },
+  "locations": [
+    {
+      "path": "typer/main.py",
+      "quote": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:",
+      "kind": "other",
+      "reason": "The only caller now passes just `param.name`, so the `metavar` parameter and the branch that maps the metavar to the flag name are dead code and contradict the new behavior; the helper should be reduced to a single-argument function that just replaces underscores.",
+      "suggested_change": "def get_default_option_flag_name(name: str) -> str:",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1364,
+      "line_end": 1364
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "click-xab86af37",
+  "repo": "click",
+  "commit": "ab86af37cb820f1df17087e08eae595f31d3d623",
+  "parent": "6707116ab7c37282ac3bc4938f2d30aeca7bd67d",
+  "title": "Add section for help page and exit codes and cross link",
+  "hunks_total": 5,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "docs/exceptions.rst",
+      "line_start": 1,
+      "line_end": 4,
+      "hunk": "@@ -1,5 +1,7 @@\n-Exception Handling\n-==================\n+.. _exception-handling-exit-codes\n+\n+Exception Handling and Exit Codes\n+==================================\n \n .. currentmodule:: click"
+    },
+    {
+      "path": "docs/exceptions.rst",
+      "line_start": 7,
+      "line_end": 11,
+      "hunk": "@@ -7,6 +9,10 @@ Click internally uses exceptions to signal various error conditions that\n the user of the application might have caused.  Primarily this is things\n like incorrect usage.\n \n+.. contents::\n+    :depth: 1\n+    :local:\n+\n Where are Errors Handled?\n -------------------------"
+    },
+    {
+      "path": "docs/exceptions.rst",
+      "line_start": 71,
+      "line_end": 73,
+      "hunk": "@@ -71,3 +77,36 @@ The following common subclasses exist:\n     the parameter name if possible.\n *   :exc:`FileError` this is an error that is raised by the\n     :exc:`FileType` if Click encounters issues opening the file.\n+\n+\n+.. _help-page-exit-codes:\n+\n+Help Pages and Exit Codes\n+--------------------------\n+\n+Triggering the a help page intentionally (by passing in ``--help``) returns exit code 0. If a help page is display due to incorrect user provided input, the program returns exit code 2. See :ref:`exit-codes` for more on exit codes.\n+\n+\n+.. click:example::\n+\n+    @click.group()\n+    def printer_group():\n+        pass\n+\n+    @printer_group.command('printer')\n+    @click.option('--this')\n+    def printer(this):\n+        if this:\n+            click.echo(this)\n+\n+\n+.. click:run::\n+    invoke(printer_group, args=[])\n+\n+The above invocation returns exit code 2 since the user invoked the command incorrect. However, since this is such a common error when first using a command, Click invokes the help page for the user.\n+\n+\n+.. click:run::\n+    invoke(printer_group, args=['--help'])\n+\n+The above invocation returns exit code 0."
+    }
+  ],
+  "diff": "diff --git a/docs/command-line-reference.md b/docs/command-line-reference.md\nindex 71b289b..e4ed727 100644\n--- a/docs/command-line-reference.md\n+++ b/docs/command-line-reference.md\n@@ -8,10 +8,11 @@\n depth: 1\n local: true\n ---\n ```\n \n+(exit-codes)=\n ## Exit Codes\n \n When a command is executed from the command line, then an exit code is return. The exit code, also called exit status or exit status code, is a positive integer that tells you whether the command executed with or without errors.\n \n | Exit Code | Meaning                                         |\n@@ -43,6 +44,8 @@ To access the exit code, execute the command, then do the following depending:\n \n         .. code-block:: text\n \n             > echo %ERRORLEVEL%\n \n-```\n+\n+\n+For Click specific behavior on exit codes, see {ref}`exception-handling-exit-codes`.\n",
+  "exclude": []
+}

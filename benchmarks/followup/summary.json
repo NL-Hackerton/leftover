@@ -1,0 +1,368 @@
+{
+  "cases": 18,
+  "held_out": 149,
+  "strategies": {
+    "full": {
+      "found": 10,
+      "held_out": 149,
+      "recall": 0.067,
+      "macro_recall": 0.284,
+      "cases_with_a_hit": 8,
+      "verified_predictions": 34,
+      "matching_predictions": 10,
+      "precision_lower_bound": 0.294,
+      "mean_prompt_tokens": 659283,
+      "max_prompt_tokens": 1262247,
+      "by_kind": {
+        "code": "4/38",
+        "config": "2/2",
+        "docs": "2/31",
+        "tests": "2/78"
+      },
+      "by_reach": {
+        "file the diff does not touch": "6/21",
+        "file the diff touches": "4/128"
+      }
+    },
+    "diff_only": {
+      "found": 5,
+      "held_out": 149,
+      "recall": 0.034,
+      "macro_recall": 0.126,
+      "cases_with_a_hit": 4,
+      "verified_predictions": 22,
+      "matching_predictions": 5,
+      "precision_lower_bound": 0.227,
+      "mean_prompt_tokens": 56226,
+      "max_prompt_tokens": 176354,
+      "by_kind": {
+        "code": "3/38",
+        "config": "2/2",
+        "docs": "0/31",
+        "tests": "0/78"
+      },
+      "by_reach": {
+        "file the diff does not touch": "0/21",
+        "file the diff touches": "5/128"
+      }
+    },
+    "bm25": {
+      "found": 5,
+      "held_out": 149,
+      "recall": 0.034,
+      "macro_recall": 0.126,
+      "cases_with_a_hit": 4,
+      "verified_predictions": 27,
+      "matching_predictions": 6,
+      "precision_lower_bound": 0.222,
+      "mean_prompt_tokens": 29252,
+      "max_prompt_tokens": 63249,
+      "by_kind": {
+        "code": "2/38",
+        "config": "2/2",
+        "docs": "0/31",
+        "tests": "1/78"
+      },
+      "by_reach": {
+        "file the diff does not touch": "1/21",
+        "file the diff touches": "4/128"
+      }
+    }
+  },
+  "per_case": [
+    {
+      "id": "aiohttp-fu-d067260d",
+      "title": "Explicitly close the socket if there is a failure in start_connection() (#10464)",
+      "commit": "d067260d",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 825851
+    },
+    {
+      "id": "black-fu-13360946",
+      "title": "Don't break long lines when `type: ignore` is present (#1040)",
+      "commit": "13360946",
+      "held_out": 3,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 331348
+    },
+    {
+      "id": "click-fu-9835b0f7",
+      "title": "Refactor pager stream handling (#3767)",
+      "commit": "9835b0f7",
+      "held_out": 8,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 322920
+    },
+    {
+      "id": "click-fu-acad1d26",
+      "title": "drop support for python 3.7 (#2588)",
+      "commit": "acad1d26",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 2,
+      "full_prompt_tokens": 205167
+    },
+    {
+      "id": "click-fu-b5529479",
+      "title": "Document and fix command sanitizing with `shlex.split` (#3245)",
+      "commit": "b5529479",
+      "held_out": 9,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 259115
+    },
+    {
+      "id": "flask-fu-0edf0a0e",
+      "title": "Merge pull request #1671 from jeffwidman/support-json-top-level-arrays",
+      "commit": "0edf0a0e",
+      "held_out": 3,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 229712
+    },
+    {
+      "id": "httpx-fu-89a8100b",
+      "title": "Httpcore interface (#804)",
+      "commit": "89a8100b",
+      "held_out": 70,
+      "full": 2,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 160537
+    },
+    {
+      "id": "httpx-fu-bd8165a1",
+      "title": "Fix #1146 Set default allow_redirects to true (#1183)",
+      "commit": "bd8165a1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 138889
+    },
+    {
+      "id": "pytest-fu-2157caf8",
+      "title": "Fix error with --import-mode=importlib and modules containing dataclasses or pickle (#7870)",
+      "commit": "2157caf8",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1035190
+    },
+    {
+      "id": "pytest-fu-3a479db1",
+      "title": "Rename pathlib hook parameters  (#9363)",
+      "commit": "3a479db1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 974878
+    },
+    {
+      "id": "pytest-fu-57bbf5a0",
+      "title": "Fix Code.getargs() treating co_flags bitmask values as counts (#14493)",
+      "commit": "57bbf5a0",
+      "held_out": 4,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 1172478
+    },
+    {
+      "id": "pytest-fu-69890d20",
+      "title": "Allow int for ``truncation_limit_lines`` and ``truncation_limit_chars`` in TOML (#14692)",
+      "commit": "69890d20",
+      "held_out": 35,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1262247
+    },
+    {
+      "id": "pytest-fu-70f03dbc",
+      "title": "Improve pytest.raises docs (#11578)",
+      "commit": "70f03dbc",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1059410
+    },
+    {
+      "id": "pytest-fu-72cac9b1",
+      "title": "Merge pull request #9118 from RonnyPfannschmidt/fix-4562-deprecate-hookmarkers",
+      "commit": "72cac9b1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 985382
+    },
+    {
+      "id": "pytest-fu-73c2d1c6",
+      "title": "Remove docs on Python 2.7 and 3.4 Support (#9957)",
+      "commit": "73c2d1c6",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 974997
+    },
+    {
+      "id": "pytest-fu-8436d695",
+      "title": "Change deprecation warnings into errors for 7.0 release, using a new mechanism (#9309)",
+      "commit": "8436d695",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 968221
+    },
+    {
+      "id": "pytest-fu-9db9f044",
+      "title": "Merge pull request #7438 from bluetech/source-cleanups",
+      "commit": "9db9f044",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 887619
+    },
+    {
+      "id": "uvicorn-fu-918722ae",
+      "title": "Corrected --proxy-headers client ip/host when using a unix socket (#636)",
+      "commit": "918722ae",
+      "held_out": 4,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 73135
+    }
+  ],
+  "full_only": [
+    {
+      "id": "black-fu-13360946",
+      "repo": "black",
+      "commit": "13360946",
+      "title": "Don't break long lines when `type: ignore` is present (#1040)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 3,
+      "hits": [
+        {
+          "path": "tests/data/comments2.py",
+          "line_start": 238,
+          "kind": "tests",
+          "reason": "The new `Line.contains_unsplittable_type_ignore()` check in `split_line()` prevents splitting a physical source line that ends with a `# type: ignore` comment attached to its last leaf. This assignment is exactly such a line: it is one physical line in the input, is longer than the line limit, and the `# type: ignore` comment is attached to the closing `]` (the last leaf, with no trailing comma). With the change, Black now leaves it on one line, so the expected output in this test data must be updated to the unsplit line; otherwise `test_comments2` fails.",
+          "quote": "        parameters.children = [\n            parameters.what_if_this_was_actually_long.children[0],\n            body,\n            parameters.children[-1],\n        ]  # type: ignore"
+        }
+      ]
+    },
+    {
+      "id": "httpx-fu-89a8100b",
+      "repo": "httpx",
+      "commit": "89a8100b",
+      "title": "Httpcore interface (#804)",
+      "found": {
+        "full": 2,
+        "diff_only": 1,
+        "bm25": 1
+      },
+      "held_out": 70,
+      "hits": [
+        {
+          "path": "httpx/_transports/asgi.py",
+          "line_start": 42,
+          "kind": "docs",
+          "reason": "The public API now names this a transport; the docstring still demonstrates the deprecated `dispatch` alias.",
+          "quote": "    dispatch = httpx.ASGITransport(\n        app=app,\n        root_path=\"/submount\",\n        client=(\"1.2.3.4\", 123)\n    )\n    client = httpx.AsyncClient(dispatch=dispatch)"
+        },
+        {
+          "path": "httpx/_transports/wsgi.py",
+          "line_start": 33,
+          "kind": "docs",
+          "reason": "The docstring still uses the deprecated `dispatch` name instead of `transport`.",
+          "quote": "    dispatch = httpx.WSGITransport(\n        app=app,\n        script_name=\"/submount\",\n        remote_addr=\"1.2.3.4\"\n    )\n    client = httpx.Client(dispatch=dispatch)"
+        }
+      ]
+    },
+    {
+      "id": "pytest-fu-3a479db1",
+      "repo": "pytest",
+      "commit": "3a479db1",
+      "title": "Rename pathlib hook parameters  (#9363)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "doc/en/example/nonpython/conftest.py",
+          "line_start": 5,
+          "kind": "call_site",
+          "reason": "This conftest hook implementation still uses the removed `fspath` hook parameter; after the rename it must use `file_path`.",
+          "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)"
+        }
+      ]
+    },
+    {
+      "id": "pytest-fu-72cac9b1",
+      "repo": "pytest",
+      "commit": "72cac9b1",
+      "title": "Merge pull request #9118 from RonnyPfannschmidt/fix-4562-deprecate-hookmarkers",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "src/_pytest/config/__init__.py",
+          "line_start": 514,
+          "kind": "docs",
+          "reason": "These tryfirst/trylast marker registrations are exactly the legacy hook-configuration mechanism being deprecated (issue #4562); their help text is shown by `pytest --markers` and should point users to `pytest.hookimpl(tryfirst=True)` instead of presenting them as ordinary markers.",
+          "quote": "            \"tryfirst: mark a hook implementation function such that the \"\n            \"plugin machinery will try to call it first/as early as possible.\","
+        }
+      ]
+    },
+    {
+      "id": "pytest-fu-9db9f044",
+      "repo": "pytest",
+      "commit": "9db9f044",
+      "title": "Merge pull request #7438 from bluetech/source-cleanups",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 2,
+      "hits": [
+        {
+          "path": "doc/en/example/assertion/failure_demo.py",
+          "line_start": 200,
+          "kind": "call_site",
+          "reason": "Uses the removed `_pytest._code.compile` alias; replace it with plain `compile(src, name, \"exec\")` and drop the now-unused `_pytest._code` import.",
+          "quote": "    code = _pytest._code.compile(src, name, \"exec\")"
+        }
+      ]
+    }
+  ]
+}

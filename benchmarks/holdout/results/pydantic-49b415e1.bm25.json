@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-49b415e1",
+  "strategy": "bm25",
+  "intent": "Fix typos in comments and internal function names",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 25019,
+    "completion_tokens": 64902,
+    "seconds": 1311.9
+  },
+  "locations": [
+    {
+      "path": "pydantic-core/src/errors/location.rs",
+      "quote": "                // Don't force Python users to give use the location reversed\n                // just be we internally store it like that",
+      "kind": "types",
+      "reason": "Comment typos: 'give use' should be 'give us' and 'just be we' should be 'just because we'. This typo-fixing change should correct them as well.",
+      "suggested_change": "// Don't force Python users to give us the location reversed\n// just because we internally store it like that",
+      "confidence": 0.42,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 185,
+      "line_end": 186
+    }
+  ]
+}

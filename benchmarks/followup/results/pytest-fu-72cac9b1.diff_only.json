@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "diff_only",
+  "intent": "find what the change forgot",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 32150,
+    "completion_tokens": 55742,
+    "seconds": 1235.31
+  },
+  "locations": [
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "The new 'Configuring hook specs/impls using markers' section was inserted directly after this anchor, so `legacy-path-hooks-deprecated` now labels the markers section instead of the py.path hook-arguments section it was created for. The anchor (or a dedicated new anchor for the markers section) must be adjusted.",
+      "suggested_change": "Move the anchor down to the py.path hooks section or add a separate anchor before the markers section.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    },
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ":ref:`outlined below <legacy-path-hooks-deprecated>`",
+      "kind": "docs",
+      "reason": "This reference in the fspath section now resolves to the hook-markers section because of the insertion, so it no longer points to the py.path hook-arguments discussion.",
+      "suggested_change": "Update the target once the anchors are corrected.",
+      "confidence": 0.5,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 66,
+      "line_end": 66
+    }
+  ]
+}

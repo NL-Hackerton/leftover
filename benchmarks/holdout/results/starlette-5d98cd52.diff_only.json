@@ -1,0 +1,31 @@
+{
+  "case": "starlette-5d98cd52",
+  "strategy": "diff_only",
+  "intent": "change in progress",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2062,
+    "completion_tokens": 8789,
+    "seconds": 165.62
+  },
+  "locations": [
+    {
+      "path": "pyproject.toml",
+      "quote": "\"Programming Language :: Python :: 3.13\",",
+      "kind": "config",
+      "reason": "The CI matrix now includes Python 3.14, but the package classifiers still stop at 3.13. Add a corresponding \"Programming Language :: Python :: 3.14\" classifier so published metadata reflects the newly tested/supported interpreter.",
+      "suggested_change": "\"Programming Language :: Python :: 3.14\",",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 25,
+      "line_end": 25
+    }
+  ]
+}

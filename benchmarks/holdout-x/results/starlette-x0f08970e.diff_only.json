@@ -1,0 +1,27 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "diff_only",
+  "intent": "Report locations outside the diff that must change for the new partial-endpoint schema test to pass.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 2867,
+    "completion_tokens": 8413,
+    "seconds": 153.27
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "endpoint = route.endpoint",
+      "kind": "sibling_implementation",
+      "reason": "SchemaGenerator.get_schema still inspects the raw route endpoint. The new test expects functools.partial(list_users) and functools.partial(OrganisationsEndpoint) to produce the same schema as the wrapped function/class, so partials must be unwrapped here before the inspect.isclass/docstring handling.",
+      "suggested_change": "Unwrap functools.partial before inspecting the endpoint, e.g.:\n```python\nendpoint = route.endpoint\nwhile isinstance(endpoint, functools.partial):\n    endpoint = endpoint.func\n```",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

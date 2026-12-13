@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "bm25",
+  "intent": "not used",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 24194,
+    "completion_tokens": 39498,
+    "seconds": 665.76
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "    def getargs(self, var: bool = False):\n        \"\"\"Return a list of tuples (name, value) for all arguments.\n\n        If 'var' is set True, also include the variable and keyword arguments\n        when present.\n        \"\"\"",
+      "kind": "docs",
+      "reason": "Code.getargs(var=True) now also returns keyword-only parameters, and Frame.getargs is a thin wrapper around it, so this sibling docstring still describes the old set of returned arguments. It should mention keyword-only arguments to stay consistent with the behaviour change and with the updated changelog/tests.",
+      "suggested_change": "Update the docstring to say that var=True also includes keyword-only, variable and keyword arguments.",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 177,
+      "line_end": 182
+    },
+    {
+      "path": "testing/code/test_code.py",
+      "quote": "    assert fr4.getargs(var=True) == [(\"x\", \"a\"), (\"y\", (\"b\",)), (\"z\", {\"c\": \"d\"})]",
+      "kind": "tests",
+      "reason": "The regression tests added in test_code_getargs cover Code.getargs with keyword-only arguments and with extra locals. test_frame_getargs covers the sibling Frame.getargs only for positional, *args and **kwargs cases, and all of its functions have empty bodies apart from sys._getframe(0), so the delegation path that now includes keyword-only arguments is untested. A keyword-only case (e.g. def f5(x, *y, kw=1, **z) with locals) belongs after the fr4 assertion.",
+      "suggested_change": "Add an f5 case with a keyword-only parameter and locals, and assert that getargs(var=True) yields only the real arguments.",
+      "confidence": 0.74,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 156,
+      "line_end": 156
+    }
+  ]
+}

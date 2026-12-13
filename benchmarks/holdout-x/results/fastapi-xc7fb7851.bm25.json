@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 17895,
+    "completion_tokens": 5674,
+    "seconds": 86.26
+  },
+  "locations": [
+    {
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "kind": "docs",
+      "reason": "The new tests require both `event` and `id` to reject newline characters with an error like \"SSE '<field>' must be a single line\", but the only field validator here checks null characters in `id`; this validation must be extended/generalized and applied to `event` as well.",
+      "suggested_change": "Add single-line validation for `event` and `id`, rejecting `\\n` and `\\r`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    }
+  ]
+}

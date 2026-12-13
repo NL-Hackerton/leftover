@@ -1,0 +1,16 @@
+{
+  "case": "httpx-ea5ffce1",
+  "strategy": "bm25",
+  "intent": "Correct the documentation to state that HTTPX follows redirects for all HTTP methods, including HEAD.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 23773,
+    "completion_tokens": 6823,
+    "seconds": 50.55
+  },
+  "locations": []
+}

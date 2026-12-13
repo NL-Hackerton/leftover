@@ -1,0 +1,19 @@
+{
+  "id": "flask-x1af8f957",
+  "repo": "flask",
+  "commit": "1af8f95785b85d0937153ee63d504c0b51934d80",
+  "parent": "3435d2ff1589eb0c1a85cc294a20985910a1a606",
+  "title": "fix super call in list comprehension",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "src/flask/cli.py",
+      "line_start": 858,
+      "line_end": 864,
+      "hunk": "@@ -858,7 +858,9 @@ class SeparatedPathType(click.Path):\n         self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None\n     ) -> t.Any:\n         items = self.split_envvar_value(value)\n-        return [super().convert(item, param, ctx) for item in items]\n+        # can't call no-arg super() inside list comprehension until Python 3.12\n+        super_convert = super().convert\n+        return [super_convert(item, param, ctx) for item in items]\n \n \n @click.command(\"run\", short_help=\"Run a development server.\")"
+    }
+  ],
+  "diff": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 302abec4..edbaa963 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -2,10 +2,12 @@ Version 3.0.2\n -------------\n \n Unreleased\n \n -   Correct type for ``jinja_loader`` property. :issue:`5388`\n+-   Fix error with ``--extra-files`` and ``--exclude-patterns`` CLI options.\n+    :issue:`5391`\n \n \n Version 3.0.1\n -------------\n \ndiff --git a/tests/test_cli.py b/tests/test_cli.py\nindex 79de1fc8..09995488 100644\n--- a/tests/test_cli.py\n+++ b/tests/test_cli.py\n@@ -677,5 +677,10 @@ def test_cli_empty(app):\n     bp = Blueprint(\"blue\", __name__, cli_group=\"blue\")\n     app.register_blueprint(bp)\n \n     result = app.test_cli_runner().invoke(args=[\"blue\", \"--help\"])\n     assert result.exit_code == 2, f\"Unexpected success:\\n\\n{result.output}\"\n+\n+\n+def test_run_exclude_patterns():\n+    ctx = run_command.make_context(\"run\", [\"--exclude-patterns\", __file__])\n+    assert ctx.params[\"exclude_patterns\"] == [__file__]\n",
+  "exclude": []
+}

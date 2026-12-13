@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "bm25",
+  "intent": "The change makes Flask's Response keep redirect Location headers relative, so every test asserting an absolute 'http://localhost/...' Location must be updated. The diff updated docs/tutorial/tests.rst and examples/tutorial/tests/test_blog.py, but examples/tutorial/tests/test_auth.py still asserts absolute URLs.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 22301,
+    "completion_tokens": 1374,
+    "seconds": 27.01
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "kind": "tests",
+      "reason": "This example test still expects an absolute redirect URL. With Response.autocorrect_location_header = False the register view redirects to the relative '/auth/login', matching the updated assertion in docs/tutorial/tests.rst and examples/tutorial/tests/test_blog.py.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "The login redirect Location is now relative ('/'), as already updated for the equivalent tutorial test in docs/tutorial/tests.rst and the blog delete test. This assertion will fail against the new behavior and must be changed to '/'.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.98,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

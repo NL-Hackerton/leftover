@@ -1,0 +1,19 @@
+{
+  "id": "starlette-3734e85c",
+  "repo": "starlette",
+  "commit": "3734e85c187a22e30c5ba3530a4f4506912f8eec",
+  "parent": "1081520b7575975666477eca2f70af77944652a3",
+  "title": "\u267b\ufe0f Do not use the deprecated `method` parameter in `FileResponse` inside of `StaticFiles` (#2406)",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "starlette/staticfiles.py",
+      "line_start": 184,
+      "line_end": 194,
+      "hunk": "@@ -184,11 +184,10 @@ class StaticFiles:\n         scope: Scope,\n         status_code: int = 200,\n     ) -> Response:\n-        method = scope[\"method\"]\n         request_headers = Headers(scope=scope)\n \n         response = FileResponse(\n-            full_path, status_code=status_code, stat_result=stat_result, method=method\n+            full_path, status_code=status_code, stat_result=stat_result\n         )\n         if self.is_not_modified(response.headers, request_headers):\n             return NotModifiedResponse(response.headers)"
+    }
+  ],
+  "diff": "diff --git a/pyproject.toml b/pyproject.toml\nindex 6e7e4e1..9909fb8 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -86,11 +86,10 @@ filterwarnings = [\n     \"ignore: path is deprecated.*:DeprecationWarning:certifi\",\n     \"ignore: Use 'content=<...>' to upload raw bytes/text content.:DeprecationWarning\",\n     \"ignore: The `allow_redirects` argument is deprecated. Use `follow_redirects` instead.:DeprecationWarning\",\n     \"ignore: 'cgi' is deprecated and slated for removal in Python 3.13:DeprecationWarning\",\n     \"ignore: You seem to already have a custom sys.excepthook handler installed. I'll skip installing Trio's custom handler, but this means MultiErrors will not show full tracebacks.:RuntimeWarning\",\n-    \"ignore: The 'method' parameter is not used, and it will be removed.:DeprecationWarning:starlette\",\n ]\n \n [tool.coverage.run]\n source_pkgs = [\n     \"starlette\",\ndiff --git a/tests/test_responses.py b/tests/test_responses.py\nindex 6b6d079..6bccd23 100644\n--- a/tests/test_responses.py\n+++ b/tests/test_responses.py\n@@ -322,10 +322,15 @@ def test_file_response_with_inline_disposition(tmpdir, test_client_factory):\n     assert response.status_code == status.HTTP_200_OK\n     assert response.content == content\n     assert response.headers[\"content-disposition\"] == expected_disposition\n \n \n+def test_file_response_with_method_warns(tmpdir, test_client_factory):\n+    with pytest.warns(DeprecationWarning):\n+        FileResponse(path=tmpdir, filename=\"example.png\", method=\"GET\")\n+\n+\n def test_set_cookie(test_client_factory, monkeypatch):\n     # Mock time used as a reference for `Expires` by stdlib `SimpleCookie`.\n     mocked_now = dt.datetime(2037, 1, 22, 12, 0, 0, tzinfo=dt.timezone.utc)\n     monkeypatch.setattr(time, \"time\", lambda: mocked_now.timestamp())\n \n",
+  "exclude": []
+}

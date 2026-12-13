@@ -1,0 +1,29 @@
+{
+  "id": "fastapi-xc7fb7851",
+  "repo": "fastapi",
+  "commit": "c7fb7851b3389f24c51701d705458989be53ccbb",
+  "parent": "cb83b83dcf78eab4ea17d504db5abcda705fbdc4",
+  "title": "\u267b\ufe0f Validate Server Sent Event fields to avoid applications from sending broken data (#15588)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "fastapi/sse.py",
+      "line_start": 33,
+      "line_end": 42,
+      "hunk": "@@ -33,10 +33,20 @@ class EventSourceResponse(StreamingResponse):\n     media_type = \"text/event-stream\"\n \n \n-def _check_id_no_null(v: str | None) -> str | None:\n+def _check_single_line(v: str | None, field_name: str) -> str | None:\n+    if v is not None and (\"\\r\" in v or \"\\n\" in v):\n+        raise ValueError(f\"SSE '{field_name}' must be a single line\")\n+    return v\n+\n+\n+def _check_event_single_line(v: str | None) -> str | None:\n+    return _check_single_line(v, \"event\")\n+\n+\n+def _check_id_valid(v: str | None) -> str | None:\n     if v is not None and \"\\0\" in v:\n         raise ValueError(\"SSE 'id' must not contain null characters\")\n-    return v\n+    return _check_single_line(v, \"id\")\n \n \n class ServerSentEvent(BaseModel):"
+    },
+    {
+      "path": "fastapi/sse.py",
+      "line_start": 86,
+      "line_end": 109,
+      "hunk": "@@ -86,24 +96,27 @@ class ServerSentEvent(BaseModel):\n     ] = None\n     event: Annotated[\n         str | None,\n+        AfterValidator(_check_event_single_line),\n         Doc(\n             \"\"\"\n             Optional event type name.\n \n             Maps to `addEventListener(event, ...)` on the browser. When omitted,\n-            the browser dispatches on the generic `message` event.\n+            the browser dispatches on the generic `message` event. Must be a\n+            single line.\n             \"\"\"\n         ),\n     ] = None\n     id: Annotated[\n         str | None,\n-        AfterValidator(_check_id_no_null),\n+        AfterValidator(_check_id_valid),\n         Doc(\n             \"\"\"\n             Optional event ID.\n \n             The browser sends this value back as the `Last-Event-ID` header on\n-            automatic reconnection. **Must not contain null (`\\\\0`) characters.**\n+            automatic reconnection. **Must be a single line** and must not contain\n+            null (`\\\\0`) characters.\n             \"\"\"\n         ),\n     ] = None"
+    }
+  ],
+  "diff": "diff --git a/tests/test_sse.py b/tests/test_sse.py\nindex 6dfec618..86a67f8f 100644\n--- a/tests/test_sse.py\n+++ b/tests/test_sse.py\n@@ -219,10 +219,19 @@ def test_string_data_json_encoded(client: TestClient):\n def test_server_sent_event_null_id_rejected():\n     with pytest.raises(ValueError, match=\"null\"):\n         ServerSentEvent(data=\"test\", id=\"has\\0null\")\n \n \n+@pytest.mark.parametrize(\"field_name\", [\"event\", \"id\"])\n+@pytest.mark.parametrize(\"value\", [\"first\\nsecond\", \"first\\rsecond\", \"first\\r\\nsecond\"])\n+def test_server_sent_event_single_line_fields_reject_newlines(\n+    field_name: str, value: str\n+):\n+    with pytest.raises(ValueError, match=f\"SSE '{field_name}' must be a single line\"):\n+        ServerSentEvent(data=\"test\", **{field_name: value})\n+\n+\n def test_server_sent_event_negative_retry_rejected():\n     with pytest.raises(ValueError):\n         ServerSentEvent(data=\"test\", retry=-1)\n \n \n",
+  "exclude": [
+    "docs/[a-df-z]*/**",
+    "docs/e[a-mo-z]*/**",
+    "docs_src/**"
+  ]
+}

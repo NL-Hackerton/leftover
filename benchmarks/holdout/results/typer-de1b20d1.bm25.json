@@ -1,0 +1,31 @@
+{
+  "case": "typer-de1b20d1",
+  "strategy": "bm25",
+  "intent": "The call site stopped passing the metavar, so the helper's metavar parameter and its metavar-based override logic are now dead and must be removed to keep the API consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21714,
+    "completion_tokens": 3850,
+    "seconds": 103.03
+  },
+  "locations": [
+    {
+      "path": "typer/main.py",
+      "quote": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n    flag_name = name.replace(\"_\", \"-\")\n    if metavar is not None:\n        meta_flag = metavar.replace(\"_\", \"-\")\n        if meta_flag.lower() == flag_name.lower():\n            return meta_flag\n    return flag_name",
+      "kind": "call_site",
+      "reason": "The only caller now calls get_default_option_flag_name(param.name), but the function still requires the metavar argument and still uses it to override the flag name. Its signature and metavar logic must be updated (metavar removed), otherwise the intended fix is incomplete and the helper's behavior contradicts the new call.",
+      "suggested_change": "def get_default_option_flag_name(name: str) -> str:\n    return name.replace(\"_\", \"-\")",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1364,
+      "line_end": 1370
+    }
+  ]
+}

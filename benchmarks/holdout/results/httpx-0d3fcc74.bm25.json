@@ -1,0 +1,31 @@
+{
+  "case": "httpx-0d3fcc74",
+  "strategy": "bm25",
+  "intent": "close WSGI iterable",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21662,
+    "completion_tokens": 2476,
+    "seconds": 16.39
+  },
+  "locations": [
+    {
+      "path": "tests/test_wsgi.py",
+      "quote": "import sys\nfrom functools import partial",
+      "kind": "tests",
+      "reason": "The change wraps the WSGI application in `wsgiref.validate.validator(...)`, but `wsgiref` (and its `validate` submodule) is never imported in this test module, so the test will fail with `NameError` when run.",
+      "suggested_change": "Add `import wsgiref.validate` alongside the other standard-library imports (after `import sys`).",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

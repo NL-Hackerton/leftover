@@ -1,0 +1,45 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "bm25",
+  "intent": "json",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 22600,
+    "completion_tokens": 19372,
+    "seconds": 352.16
+  },
+  "locations": [
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, sockname=[\"123.45.6.7\", 123])}\n    )\n    assert get_local_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "The socket-family support change adds AF_UNIX, but test_get_local_addr_with_socket only covers AF_IPX, AF_INET6 and AF_INET. An AF_UNIX socket case must be added to keep the test coverage consistent with the new SUPPORTED_SOCKET_FAMILIES behavior.",
+      "suggested_change": "Add an AF_UNIX MockSocket case to test_get_local_addr_with_socket, using the expected address behavior for a Unix-domain socket.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, peername=[\"123.45.6.7\", 123])}\n    )\n    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "The same AF_UNIX support is added to get_remote_addr, but test_get_remote_addr_with_socket has no AF_UNIX case. The parallel test must be updated or the new branch is untested.",
+      "suggested_change": "Add an AF_UNIX MockSocket case to test_get_remote_addr_with_socket, asserting the intended peer-address result for a Unix-domain socket.",
+      "confidence": 0.72,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 54
+    }
+  ]
+}

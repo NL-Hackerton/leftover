@@ -1,0 +1,31 @@
+{
+  "case": "flask-714ccefe",
+  "strategy": "full",
+  "intent": "The diff deprecates the JSON encoder/decoder attributes and switches internal use to private attributes, but the Blueprint module now references json.JSONEncoder and json.JSONDecoder without importing json. Add `import json` to the import block; otherwise importing flask.blueprints raises NameError at class definition time.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 284698,
+    "completion_tokens": 7672,
+    "seconds": 94.31
+  },
+  "locations": [
+    {
+      "confidence": 10,
+      "kind": "config",
+      "path": "src/flask/blueprints.py",
+      "quote": "import os\nimport typing as t\nfrom collections import defaultdict",
+      "reason": "The new json_encoder/json_decoder property annotations use json.JSONEncoder and json.JSONDecoder, but this module has no `import json`. Add it to the import block so the module can be imported.",
+      "suggested_change": "import json\nimport os\nimport typing as t\nfrom collections import defaultdict",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 3
+    }
+  ]
+}

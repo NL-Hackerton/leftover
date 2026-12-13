@@ -1,0 +1,31 @@
+{
+  "case": "flask-5544d094",
+  "strategy": "diff_only",
+  "intent": "Re-add FLASK_RUN_FROM_CLI so app.run() no-ops when invoked from the flask CLI.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 36279,
+    "completion_tokens": 12265,
+    "seconds": 226.68
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "from flask import _app_ctx_stack",
+      "kind": "tests",
+      "reason": "The change removed the only use of _app_ctx_stack (the stack_size assertion) from test_app_cli_has_app_context, so this import is now unused and would fail flake8's F401 check. It must be removed as part of the change.",
+      "suggested_change": "Delete the unused import.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 16,
+      "line_end": 16
+    }
+  ]
+}

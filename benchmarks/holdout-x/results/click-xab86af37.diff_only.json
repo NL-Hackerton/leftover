@@ -1,0 +1,31 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "diff_only",
+  "intent": "Add a Help section and an Exit Codes section to the command-line reference and cross-link the Exit Codes section to the exception-handling exit-codes documentation.",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 852,
+    "completion_tokens": 13304,
+    "seconds": 139.38
+  },
+  "locations": [
+    {
+      "path": "docs/command-line-reference.md",
+      "quote": "depth: 1\nlocal: true\n---\n```",
+      "kind": "docs",
+      "reason": "The change adds the Exit Codes section label and the cross-reference, but the Help section that the change is meant to add is missing. It belongs before the Exit Codes section, immediately after the contents directive.",
+      "suggested_change": "Insert the missing Help section between the contents directive and the `(exit-codes)=` label.",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 11
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "fastapi-4cafad58",
+  "strategy": "diff_only",
+  "intent": "keep_topic",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 2257,
+    "completion_tokens": 10326,
+    "seconds": 204.66
+  },
+  "locations": []
+}

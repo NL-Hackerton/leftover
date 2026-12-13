@@ -1,0 +1,59 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "bm25",
+  "intent": "add event hooks",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 26807,
+    "completion_tokens": 15692,
+    "seconds": 163.15
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    def event_hooks(self) -> typing.Dict[str, typing.List[typing.Callable]]:\n        return self._event_hooks",
+      "kind": "docs",
+      "reason": "The new public event_hooks property has no docstring, unlike the other public client properties, so generated API docs will not describe it.",
+      "suggested_change": "Add a docstring such as \"Event hooks to call when sending requests.\"",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 144,
+      "line_end": 145
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    that should be followed.\n    * **base_url** - *(optional)* A URL to use as the base when building\n    request URLs.\n    * **transport** - *(optional)* A transport class to use for sending requests\n    over the network.\n    * **app** - *(optional)* An WSGI application to send requests to,",
+      "kind": "docs",
+      "reason": "The Client constructor docstring lists constructor parameters but was not updated with the new event_hooks parameter.",
+      "suggested_change": "Document event_hooks in the Client.__init__ docstring.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 529,
+      "line_end": 534
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    that should be followed.\n    * **base_url** - *(optional)* A URL to use as the base when building\n    request URLs.\n    * **transport** - *(optional)* A transport class to use for sending requests\n    over the network.\n    * **app** - *(optional)* An ASGI application to send requests to,",
+      "kind": "docs",
+      "reason": "The AsyncClient constructor docstring lists constructor parameters but was not updated with the new event_hooks parameter.",
+      "suggested_change": "Document event_hooks in the AsyncClient.__init__ docstring.",
+      "confidence": 0.9,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1162,
+      "line_end": 1167
+    }
+  ]
+}

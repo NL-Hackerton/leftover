@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-1b108ded",
+  "strategy": "full",
+  "intent": "fix smart union field counting",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2310609,
+    "completion_tokens": 28324,
+    "seconds": 389.61
+  },
+  "locations": [
+    {
+      "confidence": 0.65,
+      "kind": "tests",
+      "path": "tests/types/unions/test_union.py",
+      "quote": "    X(x=a1)\n    X(x=a2)",
+      "reason": "The diff adds `Any` to this file's imports, but no test in the file uses it: the regression test for the smart-union counting fix is missing and should be added here.",
+      "suggested_change": "add a test using Any that asserts a model with extra='allow' extra data is not preferred over a more specific union member",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 276,
+      "line_end": 277
+    }
+  ]
+}

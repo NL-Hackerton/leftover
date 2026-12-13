@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4cafad58",
+  "strategy": "bm25",
+  "intent": "Add TutorCruncher as a silver sponsor in the sponsor data and mark its GitHub login as a tier sponsor so it isn't duplicated in the individual sponsors list.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22846,
+    "completion_tokens": 993,
+    "seconds": 12.34
+  },
+  "locations": [
+    {
+      "path": "README.md",
+      "quote": "<a href=\"https://www.bairesdev.com/\" target=\"_blank\" title=\"BairesDev | Nearshore Software Development & Staff Augmentation Company\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/bairesdev.svg\"></a>",
+      "kind": "docs",
+      "reason": "README.md is generated from docs/en/docs/index.md and docs/en/data/sponsors.yml by scripts/docs.py generate_readme (enforced by the generate-readme pre-commit hook). Since sponsors.yml now has a new silver sponsor, the generated Silver Sponsors block in README.md is stale and must be regenerated to include TutorCruncher after BairesDev.",
+      "suggested_change": "Add the TutorCruncher silver sponsor anchor after the BairesDev entry (regenerate via `uv run ./scripts/docs.py generate-readme`).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 69,
+      "line_end": 69
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "httpx-4fbf2751",
+  "strategy": "bm25",
+  "intent": "fix",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 25104,
+    "completion_tokens": 34427,
+    "seconds": 297.26
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).",
+      "kind": "docs",
+      "reason": "The change fixes the Host header on cross-origin redirects and clarifies that Request(stream=...) no longer gets auto-populated headers. That is user-facing behaviour, so it needs a changelog entry in a new unreleased/0.18.1 section, which belongs directly below this line and above the 0.18.0 section.",
+      "suggested_change": "Add a new section before the 0.18.0 section, e.g. '## 0.18.1 (unreleased)' with a '### Fixed' entry such as '* Fix `Host` header on redirects. (Pull #1607)'.",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 5
+    }
+  ]
+}

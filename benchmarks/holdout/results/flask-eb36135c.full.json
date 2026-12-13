@@ -1,0 +1,73 @@
+{
+  "case": "flask-eb36135c",
+  "strategy": "full",
+  "intent": "The change makes Blueprint setup methods warn/error after registration. Several setup paths still bypass that check, and the inherited setupmethod error is app-specific rather than a Blueprint warning.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 1,
+    "prompt_tokens": 277042,
+    "completion_tokens": 27644,
+    "seconds": 294.8
+  },
+  "locations": [
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "        if self._is_setup_finished():\n            raise AssertionError(\n                \"A setup function was called after the first request \"",
+      "kind": "call_site",
+      "reason": "Blueprint._is_setup_finished now returns True after registration, so inherited setup methods such as route raise this app-oriented AssertionError. The changelog promises a warning until 2.3, and Blueprint.record already warns. The check needs to warn for Blueprint while still raising for Flask, and the message should not say 'first request' for a blueprint.",
+      "suggested_change": "Delegate the check to a method that Blueprint can override to warn, and make the Flask implementation raise the existing error.",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 47
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "        self._blueprints.append((blueprint, options))",
+      "kind": "call_site",
+      "reason": "register_blueprint is a setup function, but it appends directly instead of going through record/record_once. After the parent blueprint is registered, the nested blueprint is silently never registered and no warning is emitted, which is exactly the situation this change is meant to report.",
+      "suggested_change": "Route nested blueprint registration through record/record_once or an equivalent setup check.",
+      "confidence": 0.62,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 269,
+      "line_end": 269
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "    def endpoint(self, endpoint: str) -> t.Callable:",
+      "kind": "call_site",
+      "reason": "endpoint is a setup decorator that mutates view_functions directly. It is not decorated with setupmethod, so after a blueprint is registered it silently has no effect, unlike route/add_url_rule which are now checked.",
+      "suggested_change": "Add @setupmethod (or an equivalent check) to endpoint.",
+      "confidence": 0.55,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 514
+    },
+    {
+      "path": "tests/test_blueprints.py",
+      "quote": "    assert client.get(\"/a/error\").data == b\"Error\"\n    assert client.get(\"/b/error\").data == b\"Error\"",
+      "kind": "tests",
+      "reason": "No test covers the new post-registration behavior for Blueprint setup methods. A test should be added near the other blueprint tests to lock in the warning/error behavior for both record-based methods and setupmethod-based methods such as route.",
+      "suggested_change": "Add a test that registers a blueprint then calls a setup method and asserts the warning (or the intended error).",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1002,
+      "line_end": 1003
+    }
+  ]
+}

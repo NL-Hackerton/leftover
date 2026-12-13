@@ -1,0 +1,45 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "full",
+  "intent": "fix Segment.split_cells for mixed single and double cell widths",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 1173808,
+    "completion_tokens": 12374,
+    "seconds": 165.94
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))\n\n        before = text[:pos]\n        cell_pos = cell_len(before)",
+      "reason": "The diff adds a regression test for mixed single/double cell widths and a changelog entry, but no code change. `Segment._split_cells` still starts from the estimate `pos = int((cut / cell_length) * len(text))`, which for \"a1\u3042\uff11\uff11bcdaef\" at cut=9 lands on 10 cells and returns (\"a1\u3042\uff11\uff11bc \", \" daef\") instead of the expected (\"a1\u3042\uff11\uff11b\", \"cdaef\") - the newly added test case would fail. The splitting logic must be fixed here.",
+      "suggested_change": "Rewrite the position search so it never overshoots the cut, e.g. walk characters accumulating cell sizes and stop exactly at `cut`, only substituting a space when the cut falls inside a double-width character.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 125
+    },
+    {
+      "confidence": 0.7,
+      "kind": "other",
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "reason": "Every released version in the changelog has a reference-style link at the bottom of the file. The diff adds a `## [13.0.1]` section but no matching link target; `[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1` should be added above the 13.0.0 line.",
+      "suggested_change": "[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "diff_only",
+  "intent": "Make jsonify() serialize top-level arrays and document the related JSON security considerations.",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 20332,
+    "completion_tokens": 17508,
+    "seconds": 340.09
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security",
+      "kind": "docs",
+      "reason": "The change adds references to :ref:`json_security` in CHANGES and flask/json.py, but the target label in docs/security.rst is still `.. _json-security:` (hyphen). The label must match the new references (or the references must be reverted) or the cross-references will not resolve.",
+      "suggested_change": "Rename the label to `.. _json_security:` to match the new :ref:`json_security` references.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 95
+    }
+  ]
+}

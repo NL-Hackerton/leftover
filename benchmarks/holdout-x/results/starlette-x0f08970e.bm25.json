@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "bm25",
+  "intent": "The change adds a test asserting that endpoints wrapped in functools.partial are included in the generated schema, but the schema generator still classifies endpoints with inspect.isfunction/ismethod, which are both False for a functools.partial object, so partial endpoints fall into the class branch and are silently dropped (the new test would fail).",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21114,
+    "completion_tokens": 919,
+    "seconds": 10.57
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "types",
+      "reason": "functools.partial instances are neither functions nor methods, so this branch must also unwrap partials (e.g. via isinstance(route.endpoint, functools.partial) / route.endpoint.func) for the new behaviour exercised by test_schema_includes_partial_endpoints to work. The class-endpoint branch below has the same problem, since a partial wrapping an HTTPEndpoint class has no get/post attributes.",
+      "suggested_change": "Import functools and unwrap partial endpoints before branching, e.g. `endpoint = route.endpoint.func if isinstance(route.endpoint, functools.partial) else route.endpoint`, then use `endpoint` in the isfunction/ismethod check, the attribute lookup and parse_docstring.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    }
+  ]
+}

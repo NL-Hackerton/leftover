@@ -1,0 +1,31 @@
+{
+  "case": "rich-68bcd049",
+  "strategy": "full",
+  "intent": "Skip version-specific inspect tests on Python 3.13 consistently.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1187155,
+    "completion_tokens": 3530,
+    "seconds": 83.15
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_inspect.py",
+      "quote": "@skip_py312\n@skip_py311\n@skip_pypy3\ndef test_inspect_builtin_function_except_python311():",
+      "reason": "This sibling inspect test is already skipped on Python 3.11 and 3.12 because the builtin print signature renders differently. Python 3.13 is another version-specific rendering, so it needs the new @skip_py313 marker just like the other updated tests.",
+      "suggested_change": "Add @skip_py313 alongside @skip_py312 and @skip_py311.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 148,
+      "line_end": 151
+    }
+  ]
+}

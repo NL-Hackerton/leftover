@@ -1,0 +1,31 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "full",
+  "intent": "fix tab size issue",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1182984,
+    "completion_tokens": 15737,
+    "seconds": 245.23
+  },
+  "locations": [
+    {
+      "confidence": 0.72,
+      "kind": "other",
+      "path": "rich/text.py",
+      "quote": "assert tab_size is not None",
+      "reason": "The changelog claims the Text.expand_tab assertion error is fixed, but expand_tabs still asserts when neither an explicit tab_size nor Text.tab_size is available. The change is incomplete unless this fallback handles the default/console tab size instead of raising.",
+      "suggested_change": "Replace the assertion with a fallback to the console/default tab size (for example 8) so expand_tabs cannot raise AssertionError.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 822,
+      "line_end": 822
+    }
+  ]
+}

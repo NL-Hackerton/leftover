@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leftover · pytest-fu-3a479db1</title><style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}.filters{margin:8px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filters button.on{border-color:var(--acc);color:var(--acc)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.f h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-right:6px;border:1px solid var(--line)}
+.verified{color:var(--ok);border-color:var(--ok)}.partial{color:var(--warn);border-color:var(--warn)}.unverified{color:var(--bad);border-color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:8px;overflow:hidden}.side .h{background:#1f2630;padding:6px 10px;font-size:13px;color:var(--muted)}
+.side pre{margin:0;padding:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+p.why{margin:6px 0}p.fix{margin:6px 0;color:var(--muted)}
+</style></head><body><main>
+<h1>Leftover · pytest-fu-3a479db1</h1><div class="sub">The change renames hook parameters fspath/startpath to collection_path/file_path/module_path/start_path across hookspec, compat proxy, and internal callers. Remaining locations still using the old names break hook validation or documentation consistency.</div>
+<div class="stats"><div class="stat"><b>974,865</b><span>prompt tokens, one request</span></div>
+<div class="stat"><b>2</b><span>verified leftovers</span></div><div class="stat"><b>287s</b><span>wall time</span></div></div>
+<section class="f"><h2>doc/en/example/nonpython/conftest.py:5</h2>
+<span class="tag verified">docs</span>
+<div class="side"><div class="h">Current text</div><pre>def pytest_collect_file(parent, fspath):
+    if fspath.suffix == &quot;.yaml&quot; and fspath.name.startswith(&quot;test&quot;):
+        return YamlFile.from_parent(parent, path=fspath)</pre></div>
+<p class="why">Implements pytest_collect_file with the removed fspath parameter; must use file_path (and update its body) to remain valid after the rename.</p><p class="fix">Suggested: Rename the parameter to file_path and update body references.</p></section><section class="f"><h2>src/_pytest/hookspec.py:357</h2>
+<span class="tag verified">docs</span>
+<div class="side"><div class="h">Current text</div><pre>The ``path`` parameter has been deprecated in favor of ``fspath``.</pre></div>
+<p class="why">Stale hook documentation: after this change the new parameter is module_path, not fspath; the docstring now refers to a parameter that no longer exists.</p><p class="fix">Suggested: Refer to module_path instead of fspath.</p></section></main></body></html>

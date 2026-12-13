@@ -1,0 +1,38 @@
+{
+  "id": "pytest-fu-57bbf5a0",
+  "repo": "pytest",
+  "kind": "follow_up",
+  "commit": "57bbf5a0",
+  "parent": "aa01adceb7d52294d7a78f68939bf6862e0ce846",
+  "original": "f976bb67",
+  "title": "Fix Code.getargs() treating co_flags bitmask values as counts (#14493)",
+  "follow_up_subject": "Use inspect module in Code class instead of direct co_* attribute access (#14536)",
+  "held_out": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "line_start": 8,
+      "line_end": 15,
+      "hunk": "@@ -8,8 +8,6 @@ from collections.abc import Mapping\n from collections.abc import Sequence\n import dataclasses\n import inspect\n-from inspect import CO_VARARGS\n-from inspect import CO_VARKEYWORDS\n from io import StringIO\n import os\n from pathlib import Path"
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "line_start": 87,
+      "line_end": 96,
+      "hunk": "@@ -87,10 +85,11 @@ class Code:\n     def path(self) -> Path | str:\n         \"\"\"Return a path object pointing to source code, or an ``str`` in\n         case of ``OSError`` / non-existing file.\"\"\"\n-        if not self.raw.co_filename:\n+        filename = inspect.getfile(self.raw)\n+        if not filename:\n             return \"\"\n         try:\n-            p = absolutepath(self.raw.co_filename)\n+            p = absolutepath(filename)\n             # maybe don't try this checking\n             if not p.exists():\n                 raise OSError(\"path check failed.\")"
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "line_start": 98,
+      "line_end": 104,
+      "hunk": "@@ -98,7 +97,7 @@ class Code:\n         except OSError:\n             # XXX maybe try harder like the weird logic\n             # in the standard lib [linecache.updatecache] does?\n-            return self.raw.co_filename\n+            return filename\n \n     @property\n     def fullsource(self) -> Source | None:"
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "line_start": 117,
+      "line_end": 130,
+      "hunk": "@@ -117,14 +116,17 @@ class Code:\n         If 'var' is set True also return the names of the variable and\n         keyword arguments when present.\n         \"\"\"\n-        # Handy shortcut for getting args.\n-        raw = self.raw\n-        argcount = raw.co_argcount\n-        if var:\n-            argcount += raw.co_kwonlyargcount\n-            argcount += bool(raw.co_flags & CO_VARARGS)\n-            argcount += bool(raw.co_flags & CO_VARKEYWORDS)\n-        return raw.co_varnames[:argcount]\n+        # inspect.getargs merges positional and kwonly into a single list;\n+        # co_argcount is needed to exclude kwonly when var=False.\n+        args, varargs, varkw = inspect.getargs(self.raw)\n+        if not var:\n+            return tuple(args[: self.raw.co_argcount])\n+        result = list(args)\n+        if varargs is not None:\n+            result.append(varargs)\n+        if varkw is not None:\n+            result.append(varkw)\n+        return tuple(result)\n \n \n class Frame:"
+    }
+  ],
+  "diff": "diff --git a/changelog/14492.bugfix.rst b/changelog/14492.bugfix.rst\nnew file mode 100644\nindex 000000000..1e5c6b778\n--- /dev/null\n+++ b/changelog/14492.bugfix.rst\n@@ -0,0 +1 @@\n+Fixed ``Code.getargs()`` incorrectly including local variable names in the returned argument tuple for functions with ``*args`` and/or ``**kwargs``. The method was using ``co_flags`` bitmask values (``4`` and ``8``) directly as counts instead of converting them to ``1`` via ``bool()``, and was not accounting for ``co_kwonlyargcount`` when ``var=True``.\ndiff --git a/src/_pytest/_code/code.py b/src/_pytest/_code/code.py\nindex 4cf99a773..4fcce0427 100644\n--- a/src/_pytest/_code/code.py\n+++ b/src/_pytest/_code/code.py\n@@ -119,12 +119,13 @@ class Code:\n         \"\"\"\n         # Handy shortcut for getting args.\n         raw = self.raw\n         argcount = raw.co_argcount\n         if var:\n-            argcount += raw.co_flags & CO_VARARGS\n-            argcount += raw.co_flags & CO_VARKEYWORDS\n+            argcount += raw.co_kwonlyargcount\n+            argcount += bool(raw.co_flags & CO_VARARGS)\n+            argcount += bool(raw.co_flags & CO_VARKEYWORDS)\n         return raw.co_varnames[:argcount]\n \n \n class Frame:\n     \"\"\"Wrapper around a Python frame holding f_locals and f_globals\ndiff --git a/testing/code/test_code.py b/testing/code/test_code.py\nindex e10139dee..6947320a9 100644\n--- a/testing/code/test_code.py\n+++ b/testing/code/test_code.py\n@@ -113,10 +113,24 @@ def test_code_getargs() -> None:\n         raise NotImplementedError()\n \n     c4 = Code.from_function(f4)\n     assert c4.getargs(var=True) == (\"x\", \"y\", \"z\")\n \n+    def f5(x, *y, **z):\n+        a1 = a2 = a3 = a4 = a5 = a6 = 1  # noqa: F841\n+\n+    c5 = Code.from_function(f5)\n+    f5(1, 2, 3, z=4)  # cover function body\n+    assert c5.getargs(var=True) == (\"x\", \"y\", \"z\")\n+\n+    def f6(x, *y, kw=1, **z):\n+        a1 = a2 = a3 = a4 = a5 = a6 = 1  # noqa: F841\n+\n+    c6 = Code.from_function(f6)\n+    f6(1, 2, kw=3, z=4)  # cover function body\n+    assert c6.getargs(var=True) == (\"x\", \"kw\", \"y\", \"z\")\n+\n \n def test_frame_getargs() -> None:\n     def f1(x) -> FrameType:\n         return sys._getframe(0)\n \n",
+  "exclude": []
+}

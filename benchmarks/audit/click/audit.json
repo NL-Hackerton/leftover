@@ -1,0 +1,237 @@
+{
+  "repository": "click",
+  "files": 169,
+  "doc_files": 55,
+  "estimated_tokens": 380388,
+  "usage": {
+    "completion_tokens": 78567,
+    "prompt_tokens": 349282,
+    "total_tokens": 427849,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 76915,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 850.02,
+  "request_id": "chatcmpl-mxm8q88x_94p5hx",
+  "model": "subq-savant-1.4",
+  "findings": [
+    {
+      "title": "Click's argument parser is described as optparse-based",
+      "category": "renamed_or_removed",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/why.md",
+        "quote": "Click is internally based on `optparse` instead of `argparse`.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 37,
+        "line_end": 37
+      },
+      "code": {
+        "path": "src/click/core.py",
+        "quote": "        # Treat tokens as a stack, with the first token at the top.\n        tokens = list(reversed(args))\n\n        while tokens:\n            token = tokens.pop()",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 1593,
+        "line_end": 1597
+      },
+      "related_paths": [],
+      "explanation": "The documentation says Click's parser is internally based on optparse, but the shipped implementation has its own token scanner and no longer uses the old optparse-derived parser.",
+      "suggested_fix": "Replace the optparse-based explanation with a description of Click's own parser.",
+      "confidence": 0.86,
+      "id": "D001",
+      "status": "verified"
+    },
+    {
+      "title": "Locale documentation promises a RuntimeError that the implementation no longer raises",
+      "category": "behavior",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/unicode-support.md",
+        "quote": "If Click encounters such an environment it will prevent further execution to force you to set a locale.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 60,
+        "line_end": 60
+      },
+      "code": {
+        "path": "src/click/_compat.py",
+        "quote": "    rv = getattr(stream, \"encoding\", None) or sys.getdefaultencoding()\n    if is_ascii_encoding(rv):\n        return \"utf-8\"",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 53,
+        "line_end": 55
+      },
+      "related_paths": [],
+      "explanation": "The docs say Click aborts on an ASCII-configured environment, but the implementation handles an ASCII stream encoding by falling back to UTF-8 instead of preventing execution.",
+      "suggested_fix": "Remove the RuntimeError description and document the UTF-8 fallback behavior.",
+      "confidence": 0.9,
+      "id": "D002",
+      "status": "verified"
+    },
+    {
+      "title": "FileError documentation names the removed FileType class",
+      "category": "renamed_or_removed",
+      "severity": "low",
+      "doc": {
+        "path": "docs/exceptions.md",
+        "quote": "{exc}`FileError` this is an error that is raised by the\n  {class}`FileType` if Click encounters issues opening the file.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 109,
+        "line_end": 110
+      },
+      "code": {
+        "path": "src/click/types.py",
+        "quote": "class File(ParamType[t.IO[t.Any]]):",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 886,
+        "line_end": 886
+      },
+      "related_paths": [],
+      "explanation": "The documented class name FileType does not exist; the file-opening parameter type is implemented as File.",
+      "suggested_fix": "Change {class}`FileType` to {class}`File`.",
+      "confidence": 0.95,
+      "id": "D003",
+      "status": "verified"
+    },
+    {
+      "title": "Shell completion source variable is documented as foo_bar but implemented as prog_name",
+      "category": "renamed_or_removed",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/shell-completion.md",
+        "quote": "`foo_bar` - The name of the executable being completed.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 212,
+        "line_end": 212
+      },
+      "code": {
+        "path": "src/click/shell_completion.py",
+        "quote": "\"prog_name\": self.prog_name,",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 335,
+        "line_end": 335
+      },
+      "related_paths": [],
+      "explanation": "The source template documentation lists foo_bar, but ShellComplete.source_vars provides prog_name; custom templates using foo_bar would fail formatting.",
+      "suggested_fix": "Rename the documented template variable to prog_name, or add a foo_bar key to source_vars.",
+      "confidence": 0.95,
+      "id": "D004",
+      "status": "verified"
+    },
+    {
+      "title": "Multi-character short option names are documented as unsupported although the parser accepts them",
+      "category": "behavior",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/options.md",
+        "quote": "Multi-character short option names are not supported. An argument like `-dbg` is interpreted as the combination of `-d`, `-b`, and `-g`, so Click reports `No such option: -d` if `-d` is not declared.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 272,
+        "line_end": 272
+      },
+      "code": {
+        "path": "src/click/core.py",
+        "quote": "                        # --a is a long opt, -ab is a long opt with a short prefix\n                        opt_prefixes.add(prefix)\n                        long_opts[name] = param",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 1522,
+        "line_end": 1524
+      },
+      "related_paths": [],
+      "explanation": "The parser explicitly treats a declared token like -ab as a long option with a short prefix, so a declared multi-character short option is matched as a whole before short-option bundling is attempted.",
+      "suggested_fix": "Document that declared multi-character short options are supported, and describe bundling only for undeclared combinations.",
+      "confidence": 0.9,
+      "id": "D005",
+      "status": "verified"
+    },
+    {
+      "title": "Boolean environment variables are documented as deactivating on unrecognized values, but they fail conversion",
+      "category": "behavior",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/options.md",
+        "quote": "Any other value is interpreted as deactivating the flag",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 707,
+        "line_end": 707
+      },
+      "code": {
+        "path": "src/click/types.py",
+        "quote": "        normalized = self.str_to_bool(value)\n        if normalized is None:\n            self.fail(",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 844,
+        "line_end": 846
+      },
+      "related_paths": [
+        "src/click/core.py"
+      ],
+      "explanation": "For boolean flags, the environment-variable value is passed through to BoolParamType.convert; an unrecognized value is not treated as false, it raises a BadParameter instead.",
+      "suggested_fix": "Document that unrecognized boolean environment values are rejected, or change the implementation to deactivate the flag.",
+      "confidence": 0.82,
+      "id": "D006",
+      "status": "verified"
+    },
+    {
+      "title": "default_map is documented as suppressing prompting, but it still prompts",
+      "category": "behavior",
+      "severity": "medium",
+      "doc": {
+        "path": "docs/prompts.md",
+        "quote": "However, this overrides the prompting mechanism, so that the user does not get the\noption to change the value interactively.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 130,
+        "line_end": 131
+      },
+      "code": {
+        "path": "src/click/core.py",
+        "quote": "        elif (\n            (value is UNSET or source >= ParameterSource.DEFAULT_MAP)\n            and self.prompt is not None\n            and (self.required or self.prompt_required)\n            and not ctx.resilient_parsing\n        ):\n            value = self.prompt_for_value(ctx)",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 4218,
+        "line_end": 4224
+      },
+      "related_paths": [],
+      "explanation": "A value from default_map has ParameterSource.DEFAULT_MAP, which satisfies the prompt condition; the user is still prompted, with the mapped value as the default. Only environment-sourced values suppress the prompt.",
+      "suggested_fix": "Clarify that environment variables suppress prompting while default_map still prompts, or change the source check.",
+      "confidence": 0.84,
+      "id": "D007",
+      "status": "verified"
+    }
+  ],
+  "doc_files_reviewed": 0,
+  "raw": "{\n  \"doc_files_reviewed\": 0,\n  \"findings\": [\n    {\n      \"title\": \"Click's argument parser is described as optparse-based\",\n      \"category\": \"renamed_or_removed\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/why.md\",\n        \"quote\": \"Click is internally based on `optparse` instead of `argparse`.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/core.py\",\n        \"quote\": \"        # Treat tokens as a stack, with the first token at the top.\\n        tokens = list(reversed(args))\\n\\n        while tokens:\\n            token = tokens.pop()\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"The documentation says Click's parser is internally based on optparse, but the shipped implementation has its own token scanner and no longer uses the old optparse-derived parser.\"\n    ,\n      \"suggested_fix\": \"Replace the optparse-based explanation with a description of Click's own parser.\"\n    ,\n      \"confidence\": 0.86\n    },\n    {\n      \"title\": \"Locale documentation promises a RuntimeError that the implementation no longer raises\",\n      \"category\": \"behavior\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/unicode-support.md\",\n        \"quote\": \"If Click encounters such an environment it will prevent further execution to force you to set a locale.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/_compat.py\",\n        \"quote\": \"    rv = getattr(stream, \\\"encoding\\\", None) or sys.getdefaultencoding()\\n    if is_ascii_encoding(rv):\\n        return \\\"utf-8\\\"\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"The docs say Click aborts on an ASCII-configured environment, but the implementation handles an ASCII stream encoding by falling back to UTF-8 instead of preventing execution.\"\n    ,\n      \"suggested_fix\": \"Remove the RuntimeError description and document the UTF-8 fallback behavior.\"\n    ,\n      \"confidence\": 0.9\n    },\n    {\n      \"title\": \"FileError documentation names the removed FileType class\",\n      \"category\": \"renamed_or_removed\",\n      \"severity\": \"low\",\n      \"doc\": {\n        \"path\": \"docs/exceptions.md\",\n        \"quote\": \"{exc}`FileError` this is an error that is raised by the\\n  {class}`FileType` if Click encounters issues opening the file.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/types.py\",\n        \"quote\": \"class File(ParamType[t.IO[t.Any]]):\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"The documented class name FileType does not exist; the file-opening parameter type is implemented as File.\"\n    ,\n      \"suggested_fix\": \"Change {class}`FileType` to {class}`File`.\"\n    ,\n      \"confidence\": 0.95\n    },\n    {\n      \"title\": \"Shell completion source variable is documented as foo_bar but implemented as prog_name\",\n      \"category\": \"renamed_or_removed\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/shell-completion.md\",\n        \"quote\": \"`foo_bar` - The name of the executable being completed.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/shell_completion.py\",\n        \"quote\": \"\\\"prog_name\\\": self.prog_name,\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"The source template documentation lists foo_bar, but ShellComplete.source_vars provides prog_name; custom templates using foo_bar would fail formatting.\"\n    ,\n      \"suggested_fix\": \"Rename the documented template variable to prog_name, or add a foo_bar key to source_vars.\"\n    ,\n      \"confidence\": 0.95\n    },\n    {\n      \"title\": \"Multi-character short option names are documented as unsupported although the parser accepts them\",\n      \"category\": \"behavior\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/options.md\",\n        \"quote\": \"Multi-character short option names are not supported. An argument like `-dbg` is interpreted as the combination of `-d`, `-b`, and `-g`, so Click reports `No such option: -d` if `-d` is not declared.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/core.py\",\n        \"quote\": \"                        # --a is a long opt, -ab is a long opt with a short prefix\\n                        opt_prefixes.add(prefix)\\n                        long_opts[name] = param\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"The parser explicitly treats a declared token like -ab as a long option with a short prefix, so a declared multi-character short option is matched as a whole before short-option bundling is attempted.\"\n    ,\n      \"suggested_fix\": \"Document that declared multi-character short options are supported, and describe bundling only for undeclared combinations.\"\n    ,\n      \"confidence\": 0.9\n    },\n    {\n      \"title\": \"Boolean environment variables are documented as deactivating on unrecognized values, but they fail conversion\",\n      \"category\": \"behavior\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/options.md\",\n        \"quote\": \"Any other value is interpreted as deactivating the flag\"\n      },\n      \"code\": {\n        \"path\": \"src/click/types.py\",\n        \"quote\": \"        normalized = self.str_to_bool(value)\\n        if normalized is None:\\n            self.fail(\"\n      },\n      \"related_paths\": [\n        \"src/click/core.py\"\n      ],\n      \"explanation\": \"For boolean flags, the environment-variable value is passed through to BoolParamType.convert; an unrecognized value is not treated as false, it raises a BadParameter instead.\"\n    ,\n      \"suggested_fix\": \"Document that unrecognized boolean environment values are rejected, or change the implementation to deactivate the flag.\"\n    ,\n      \"confidence\": 0.82\n    },\n    {\n      \"title\": \"default_map is documented as suppressing prompting, but it still prompts\",\n      \"category\": \"behavior\",\n      \"severity\": \"medium\",\n      \"doc\": {\n        \"path\": \"docs/prompts.md\",\n        \"quote\": \"However, this overrides the prompting mechanism, so that the user does not get the\\noption to change the value interactively.\"\n      },\n      \"code\": {\n        \"path\": \"src/click/core.py\",\n        \"quote\": \"        elif (\\n            (value is UNSET or source >= ParameterSource.DEFAULT_MAP)\\n            and self.prompt is not None\\n            and (self.required or self.prompt_required)\\n            and not ctx.resilient_parsing\\n        ):\\n            value = self.prompt_for_value(ctx)\"\n      },\n      \"related_paths\": [],\n      \"explanation\": \"A value from default_map has ParameterSource.DEFAULT_MAP, which satisfies the prompt condition; the user is still prompted, with the mapped value as the default. Only environment-sourced values suppress the prompt.\"\n    ,\n      \"suggested_fix\": \"Clarify that environment variables suppress prompting while default_map still prompts, or change the source check.\"\n    ,\n      \"confidence\": 0.84\n    }\n  ]\n}"
+}

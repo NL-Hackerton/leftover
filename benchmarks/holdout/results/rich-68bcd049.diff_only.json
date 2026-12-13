@@ -1,0 +1,31 @@
+{
+  "case": "rich-68bcd049",
+  "strategy": "diff_only",
+  "intent": "Skip tests that render differently on Python 3.13",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 11401,
+    "completion_tokens": 3466,
+    "seconds": 35.35
+  },
+  "locations": [
+    {
+      "path": "tests/test_inspect.py",
+      "quote": "@skip_py312\n@skip_py311\n@skip_pypy3\ndef test_inspect_builtin_function_except_python311():",
+      "kind": "tests",
+      "reason": "This test is already skipped on Python 3.11 and 3.12 because the print builtin exposes a signature from 3.11 onward, invalidating the expected pre-3.11 output. Python 3.13 has the same behavior, so it will fail there too and needs the new skip_py313 marker.",
+      "suggested_change": "Add @skip_py313 to the decorators of test_inspect_builtin_function_except_python311.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 148,
+      "line_end": 151
+    }
+  ]
+}

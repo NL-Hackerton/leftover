@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "diff_only",
+  "intent": "The truncation limit options now accept int values, but the test double still types them as str.",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 60863,
+    "completion_tokens": 16500,
+    "seconds": 126.14
+  },
+  "locations": [
+    {
+      "path": "testing/test_assertion.py",
+      "quote": "    truncation_limit_lines: str = \"0\",\n    truncation_limit_chars: str = \"0\",",
+      "kind": "types",
+      "reason": "These parameters mock the truncation ini values, which are now int | str; keeping them as str hides int inputs from the dispatcher tests.",
+      "suggested_change": "Annotate both parameters as int | str.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 40,
+      "line_end": 41
+    },
+    {
+      "path": "testing/test_assertion.py",
+      "quote": "        def getini(self, name: str) -> str:",
+      "kind": "types",
+      "reason": "Config.getini can now return an int for truncation_limit_lines/chars, so the mock's return annotation is stale.",
+      "suggested_change": "Change the return annotation to int | str.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 74,
+      "line_end": 74
+    }
+  ]
+}

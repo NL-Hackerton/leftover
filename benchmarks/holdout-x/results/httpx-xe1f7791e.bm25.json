@@ -1,0 +1,31 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "bm25",
+  "intent": "The change makes `httpx.Request` constructible from the raw transport API values (`method: bytes`, `url: RawURL`). The test transport still manually decodes/reconstructs those values instead of using the new constructor, so the new path is not exercised and the conversion logic is duplicated.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24010,
+    "completion_tokens": 12538,
+    "seconds": 121.55
+  },
+  "locations": [
+    {
+      "path": "tests/utils.py",
+      "quote": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\",\n            headers=request_headers,\n            content=content,\n        )",
+      "kind": "tests",
+      "reason": "MockTransport receives exactly the transport-level `method: bytes` and `url: RawURL` that Request now accepts. It should pass them directly; the preceding `raw_scheme`/`raw_host`/`port_str`/`path` decoding then becomes dead and should be removed.",
+      "suggested_change": "request = httpx.Request(\n            method=method,\n            url=url,\n            headers=request_headers,\n            content=content,\n        )",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 56,
+      "line_end": 61
+    }
+  ]
+}

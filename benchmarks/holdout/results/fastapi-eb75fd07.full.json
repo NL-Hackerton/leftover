@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-eb75fd07",
+  "strategy": "full",
+  "intent": "Fix frontend fallback for dotted paths like `/users/jane.doe`",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1066534,
+    "completion_tokens": 9426,
+    "seconds": 136.3
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/tutorial/frontend.md",
+      "quote": "**FastAPI** uses this fallback only for `GET` and `HEAD` requests that look like browser navigation. Missing files like JavaScript, CSS, and images still return `404`.",
+      "kind": "docs",
+      "reason": "The fallback no longer decides based on file extensions and no longer accepts a bare `*/*`; it now requires an explicit `text/html` or `application/xhtml+xml` Accept value. The docs still describe the old extension/wildcard behavior and should explain the Accept-header requirement instead.",
+      "suggested_change": "Explain that the `index.html` fallback is used for `GET`/`HEAD` requests whose `Accept` header explicitly includes `text/html` or `application/xhtml+xml`, regardless of whether the path looks like a file, and that assets requested without an HTML Accept value still return `404`.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 55,
+      "line_end": 55
+    }
+  ]
+}

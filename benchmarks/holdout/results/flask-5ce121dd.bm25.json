@@ -1,0 +1,31 @@
+{
+  "case": "flask-5ce121dd",
+  "strategy": "bm25",
+  "intent": "Replace private monkeypatch API usage",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24171,
+    "completion_tokens": 820,
+    "seconds": 5.06
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "monkeypatch._setitem.append((os.environ, item, notset))",
+      "kind": "tests",
+      "reason": "This still uses the private monkeypatch._setitem API and the removed `notset` import. After the diff it would raise NameError; replace it with monkeypatch.delenv(item, False) like the other converted tests.",
+      "suggested_change": "monkeypatch.delenv(item, False)",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 560,
+      "line_end": 560
+    }
+  ]
+}

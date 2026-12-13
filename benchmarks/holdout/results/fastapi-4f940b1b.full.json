@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4f940b1b",
+  "strategy": "full",
+  "intent": "update URL path documentation",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1116898,
+    "completion_tokens": 4740,
+    "seconds": 95.3
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "You can also use `url_for()` inside of the template, it takes as arguments the same arguments that would be used by your *path operation function*.",
+      "kind": "docs",
+      "reason": "The new example `tutorial002_py310.py` demonstrates using `.path` on the URL returned by `url_for()` (for both the static mount and the path operation), but the Templates page still documents `url_for()` as rendering a full URL and never references the new example. This section must be updated to explain `.path` and include the new source file, otherwise the added example is orphaned.",
+      "suggested_change": "Explain that `url_for()` returns a URL object and that `.path` yields the path portion (e.g. `/items/42` and `/static/styles.css`), and add an include such as `{* ../../docs_src/templates/tutorial002_py310.py hl[...] *}` for the new example.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 92,
+      "line_end": 92
+    }
+  ]
+}

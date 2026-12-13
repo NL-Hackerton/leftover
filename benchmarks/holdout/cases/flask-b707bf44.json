@@ -1,0 +1,19 @@
+{
+  "id": "flask-b707bf44",
+  "repo": "flask",
+  "commit": "b707bf443afe856b77e09b7a41592f10d46e02df",
+  "parent": "b655a9db30d8e78d2fe1044d6301a432f214a16b",
+  "title": "Preserve HttpOnly flag when deleting session cookie",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "src/flask/sessions.py",
+      "line_start": 383,
+      "line_end": 395,
+      "hunk": "@@ -383,13 +383,19 @@ class SecureCookieSessionInterface(SessionInterface):\n         path = self.get_cookie_path(app)\n         secure = self.get_cookie_secure(app)\n         samesite = self.get_cookie_samesite(app)\n+        httponly = self.get_cookie_httponly(app)\n \n         # If the session is modified to be empty, remove the cookie.\n         # If the session is empty, return without setting the cookie.\n         if not session:\n             if session.modified:\n                 response.delete_cookie(\n-                    name, domain=domain, path=path, secure=secure, samesite=samesite\n+                    name,\n+                    domain=domain,\n+                    path=path,\n+                    secure=secure,\n+                    samesite=samesite,\n+                    httponly=httponly,\n                 )\n \n             return"
+    }
+  ],
+  "diff": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 4b962e58..fd46c84c 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -43,10 +43,12 @@ Unreleased\n     command to specify patterns that will be ignored by the reloader.\n     :issue:`4188`\n -   When using lazy loading (the default with the debugger), the Click\n     context from the ``flask run`` command remains available in the\n     loader thread. :issue:`4460`\n+-   Deleting the session cookie uses the ``httponly`` flag.\n+    :issue:`4485`\n \n \n Version 2.0.3\n -------------\n \ndiff --git a/src/flask/sessions.py b/src/flask/sessions.py\nindex 20648dea..dcc55841 100644\n--- a/src/flask/sessions.py\n+++ b/src/flask/sessions.py\n@@ -399,11 +399,10 @@ class SecureCookieSessionInterface(SessionInterface):\n             response.vary.add(\"Cookie\")\n \n         if not self.should_set_cookie(app, session):\n             return\n \n-        httponly = self.get_cookie_httponly(app)\n         expires = self.get_expiration_time(app, session)\n         val = self.get_signing_serializer(app).dumps(dict(session))  # type: ignore\n         response.set_cookie(\n             name,\n             val,  # type: ignore\n",
+  "exclude": []
+}

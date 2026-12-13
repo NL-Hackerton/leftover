@@ -1,0 +1,31 @@
+{
+  "case": "click-a3321c9c",
+  "strategy": "bm25",
+  "intent": "Locate the missing test that would use the newly added imports.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24786,
+    "completion_tokens": 16738,
+    "seconds": 227.53
+  },
+  "locations": [
+    {
+      "path": "tests/test_shell_completion.py",
+      "quote": "def test_full_source(runner, shell):\n    cli = Group(\"cli\", commands=[Command(\"a\"), Command(\"b\")])\n    result = runner.invoke(cli, env={\"_CLI_COMPLETE\": f\"{shell}_source\"})\n    assert f\"_CLI_COMPLETE={shell}_complete\" in result.output",
+      "kind": "tests",
+      "reason": "The change adds `io` and `shell_complete` imports to this test module, but no test uses them. A regression test for the new byte-oriented completion output (especially the source path, where `nl=False` is used to avoid Windows CRLF translation) should be added next to the existing source-output test. Without it the imports are unused and the Windows line-ending behavior is untested.",
+      "suggested_change": "Add a test after `test_full_source` that calls `click.shell_completion.shell_complete` with a byte-capturing stream (e.g. via `io.BytesIO`) and asserts the emitted completion/source output uses LF rather than CRLF.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 349,
+      "line_end": 352
+    }
+  ]
+}

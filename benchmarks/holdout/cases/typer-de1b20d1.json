@@ -1,0 +1,19 @@
+{
+  "id": "typer-de1b20d1",
+  "repo": "typer",
+  "commit": "de1b20d10d9689cadcc931825c74464a7f36cd8f",
+  "parent": "f2183bffb2bae9a79b56e69561cbae32969451a3",
+  "title": "\ud83d\udc1b Ensure that the default option name is not changed by setting a metavar (#1957)",
+  "hunks_total": 4,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "typer/main.py",
+      "line_start": 1361,
+      "line_end": 1373,
+      "hunk": "@@ -1361,13 +1361,8 @@ def get_command_name(name: str) -> str:\n     return name.lower().replace(\"_\", \"-\")\n \n \n-def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n-    flag_name = name.replace(\"_\", \"-\")\n-    if metavar is not None:\n-        meta_flag = metavar.replace(\"_\", \"-\")\n-        if meta_flag.lower() == flag_name.lower():\n-            return meta_flag\n-    return flag_name\n+def get_default_option_flag_name(name: str) -> str:\n+    return name.replace(\"_\", \"-\")\n \n \n def get_params_convertors_ctx_param_name_from_function("
+    }
+  ],
+  "diff": "diff --git a/tests/test_core.py b/tests/test_core.py\nindex 32a9aea..d3df119 100644\n--- a/tests/test_core.py\n+++ b/tests/test_core.py\n@@ -411,29 +411,29 @@ def test_parameter_name_casing():\n             \"2\",\n             \"--ARG5\",\n             \"5\",\n             \"--arg6\",\n             \"6\",\n-            \"--ARG9\",\n+            \"--arg9\",\n             \"9\",\n         ],\n     )\n     assert result.exit_code == 0\n     assert (\n         \"arg1=1 arg2=2 arg3=3 ARG4=4 ARG5=5 arg6=6 arg7=7 arg8=8 arg9=9\"\n         in result.output\n     )\n \n-    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--ARG5\", \"5\", \"--ARG9\", \"9\"])\n+    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--ARG5\", \"5\", \"--arg9\", \"9\"])\n     assert result.exit_code == 0\n     assert (\n         \"arg1=1 arg2=42 arg3=3 ARG4=4 ARG5=5 arg6=42 arg7=7 arg8=8 arg9=9\"\n         in result.output\n     )\n \n-    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--arg5\", \"5\", \"--ARG9\", \"9\"])\n+    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--arg5\", \"5\", \"--arg9\", \"9\"])\n     assert result.exit_code != 0\n     assert \"No such option: --arg5\" in result.output\n \n-    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--ARG5\", \"5\", \"--arg9\", \"9\"])\n+    result = runner.invoke(app, [\"1\", \"3\", \"4\", \"7\", \"8\", \"--ARG5\", \"5\", \"--ARG9\", \"9\"])\n     assert result.exit_code != 0\n-    assert \"No such option: --arg9\" in result.output\n+    assert \"No such option: --ARG9\" in result.output\ndiff --git a/typer/main.py b/typer/main.py\nindex 700648d..ffc5a0c 100644\n--- a/typer/main.py\n+++ b/typer/main.py\n@@ -1706,13 +1706,11 @@ def get_click_param(\n         if main_type is bool:\n             is_flag = True\n             # Click doesn't accept a flag of type bool, only None, and then it sets it\n             # to bool internally\n             parameter_type = None\n-        default_option_name = get_default_option_flag_name(\n-            param.name, parameter_info.metavar\n-        )\n+        default_option_name = get_default_option_flag_name(param.name)\n         if is_flag:\n             default_option_declaration = (\n                 f\"--{default_option_name}/--no-{default_option_name}\"\n             )\n         else:\n",
+  "exclude": []
+}

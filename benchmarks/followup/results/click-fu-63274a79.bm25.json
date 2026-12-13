@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "bm25",
+  "intent": "The diff changes `_compat.should_strip_ansi` so streams that expose a `.color` attribute (the new `MaybeStripAnsi`) handle ANSI stripping themselves. `CliRunner` replaces `_compat.should_strip_ansi` with its own shadow implementation, which still uses the old semantics and would strip ANSI before the pager stream can honor its color. That sibling implementation must be kept in sync.",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 29375,
+    "completion_tokens": 50734,
+    "seconds": 789.08
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        def should_strip_ansi(\n            stream: t.IO[t.Any] | None = None, color: bool | None = None\n        ) -> bool:\n            if color is None:\n                return not default_color\n            return not color",
+      "kind": "sibling_implementation",
+      "reason": "The diff teaches `_compat.should_strip_ansi` to return False for streams with a `.color` attribute, because `MaybeStripAnsi` handles stripping itself. `CliRunner.isolation` saves and replaces `_compat.should_strip_ansi` with this local copy, so under tests the new behavior is bypassed and `click.echo` would strip ANSI before the pager stream can decide. Mirror the `.color` check here (or delegate to the original for such streams) so the test runner matches runtime behavior.",
+      "suggested_change": "            if color is None:\n                if stream is not None and hasattr(stream, \"color\"):\n                    return False\n                return not default_color\n            return not color",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 470,
+      "line_end": 475
+    }
+  ]
+}

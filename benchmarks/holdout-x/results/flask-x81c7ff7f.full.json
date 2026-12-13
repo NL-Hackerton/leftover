@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "full",
+  "intent": "The change makes redirect Location headers relative by default (Response.autocorrect_location_header = False), so tests asserting absolute redirect URLs must be updated to expect relative paths.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 275113,
+    "completion_tokens": 926,
+    "seconds": 19.83
+  },
+  "locations": [
+    {
+      "confidence": 0.99,
+      "kind": "tests",
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "reason": "The register view redirects to auth.login. With relative Location headers, this assertion must expect '/auth/login', matching the same update made in examples/tutorial/tests/test_blog.py and docs/tutorial/tests.rst.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "confidence": 0.99,
+      "kind": "tests",
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "reason": "The login view redirects to the index. With relative Location headers, this assertion must expect '/', matching the corresponding tutorial docs update.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

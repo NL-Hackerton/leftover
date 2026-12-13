@@ -1,0 +1,19 @@
+{
+  "id": "starlette-5d98cd52",
+  "repo": "starlette",
+  "commit": "5d98cd52ef1e2b8e486baac1f7c48e69581fc4ff",
+  "parent": "eb6cebbeecbbc44f87acb310330b37813d06598d",
+  "title": "Include Python 3.14 to the pipeline (#2919)",
+  "hunks_total": 5,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "docs/index.md",
+      "line_start": 48,
+      "line_end": 54,
+      "hunk": "@@ -48,7 +48,7 @@ It is production-ready, and gives you the following:\n \n ## Sponsorship\n \n-Starlette is an open-source project that relies on community support. You can help us maintain and improve the framework by [becoming a sponsor](/sponsorship).\n+Starlette is an open-source project that relies on community support. You can help us maintain and improve the framework by [becoming a sponsor](sponsorship.md).\n \n <div style=\"text-align: center; margin: 2rem 0;\">\n     <h4 style=\"color: #ffd700; margin-bottom: 1rem;\">\ud83c\udfc6 Our Gold Sponsor</h4>"
+    }
+  ],
+  "diff": "diff --git a/.github/workflows/test-suite.yml b/.github/workflows/test-suite.yml\nindex 14567a2..17d6b3e 100644\n--- a/.github/workflows/test-suite.yml\n+++ b/.github/workflows/test-suite.yml\n@@ -12,11 +12,11 @@ jobs:\n     name: \"Python ${{ matrix.python-version }}\"\n     runs-on: \"ubuntu-latest\"\n \n     strategy:\n       matrix:\n-        python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\"]\n+        python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\", \"3.13\", \"3.14\"]\n \n     steps:\n       - uses: \"actions/checkout@v4\"\n       - uses: \"actions/setup-python@v5\"\n         with:\n@@ -30,5 +30,16 @@ jobs:\n         run: \"scripts/build\"\n       - name: \"Run tests\"\n         run: \"scripts/test\"\n       - name: \"Enforce coverage\"\n         run: \"scripts/coverage\"\n+\n+  # https://github.com/marketplace/actions/alls-green#why\n+  check:\n+    if: always()\n+    needs: [tests]\n+    runs-on: ubuntu-latest\n+    steps:\n+      - name: Decide whether the needed jobs succeeded or failed\n+        uses: re-actors/alls-green@release/v1\n+        with:\n+          jobs: ${{ toJSON(needs) }}\ndiff --git a/mkdocs.yml b/mkdocs.yml\nindex b89b356..4e5ae9d 100644\n--- a/mkdocs.yml\n+++ b/mkdocs.yml\n@@ -1,9 +1,15 @@\n site_name: Starlette\n site_description: The little ASGI library that shines.\n site_url: https://www.starlette.io\n \n+repo_name: encode/starlette\n+repo_url: https://github.com/encode/starlette\n+edit_uri: edit/master/docs/\n+\n+strict: true\n+\n theme:\n   name: \"material\"\n   custom_dir: docs/overrides\n   palette:\n     - scheme: \"default\"\n@@ -21,14 +27,10 @@ theme:\n     repo: fontawesome/brands/github\n   features:\n     - content.code.copy\n     - toc.follow\n \n-repo_name: encode/starlette\n-repo_url: https://github.com/encode/starlette\n-edit_uri: edit/master/docs/\n-\n nav:\n   - Introduction: \"index.md\"\n   - Features:\n       - Applications: \"applications.md\"\n       - Requests: \"requests.md\"\n",
+  "exclude": []
+}

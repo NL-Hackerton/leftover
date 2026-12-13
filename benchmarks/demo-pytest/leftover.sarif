@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Leftover"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "leftover/docs",
+          "level": "warning",
+          "message": {
+            "text": "Implements pytest_collect_file with the removed fspath parameter; must use file_path (and update its body) to remain valid after the rename. Suggested: Rename the parameter to file_path and update body references."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "doc/en/example/nonpython/conftest.py"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "leftover/docs",
+          "level": "warning",
+          "message": {
+            "text": "Stale hook documentation: after this change the new parameter is module_path, not fspath; the docstring now refers to a parameter that no longer exists. Suggested: Refer to module_path instead of fspath."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/_pytest/hookspec.py"
+                },
+                "region": {
+                  "startLine": 357,
+                  "endLine": 357
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

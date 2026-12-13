@@ -1,0 +1,31 @@
+{
+  "case": "starlette-fd662b17",
+  "strategy": "diff_only",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 4810,
+    "completion_tokens": 2284,
+    "seconds": 44.84
+  },
+  "locations": [
+    {
+      "path": "tests/test_authentication.py",
+      "quote": "def homepage(request: Request) -> JSONResponse:\n    return JSONResponse(\n        {\n            \"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,\n        }\n    )",
+      "kind": "tests",
+      "reason": "The diff updated test_user_interface to expect an \"identity\" key, but homepage, which produces that response, still returns only \"authenticated\" and \"user\", so the updated assertions would fail unless the endpoint also includes request.user.identity.",
+      "suggested_change": "Add \"identity\": request.user.identity to the JSON payload.",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 51
+    }
+  ]
+}

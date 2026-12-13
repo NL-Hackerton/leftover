@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "full",
+  "intent": "finding missing locations",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 1059410,
+    "completion_tokens": 15645,
+    "seconds": 198.46
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "doc/en/how-to/skipping.rst",
+      "quote": "Then the test will be reported as a regular failure if it fails with an\nexception not mentioned in ``raises``.",
+      "reason": "The diff now documents that xfail's ``raises`` matches subclasses in the API reference. This how-to still says an exception not mentioned in ``raises`` is a regular failure, but a subclass of a mentioned exception would actually xfail, so the statement is now incorrect.",
+      "suggested_change": "Replace with wording such as: \"Then the test will be reported as a regular failure if it fails with an exception that is not an instance of any exception class mentioned in ``raises`` (subclasses match, like ``except``).\"",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 309
+    },
+    {
+      "confidence": 0.8,
+      "kind": "docs",
+      "path": "src/_pytest/_code/code.py",
+      "quote": "        \"\"\"Check whether the regular expression `regexp` matches the string\n        representation of the exception using :func:`python:re.search`.\n\n        If it matches `True` is returned, otherwise an `AssertionError` is raised.\n        \"\"\"",
+      "reason": "The updated pytest.raises docs explicitly note that ``match`` also checks PEP-678 ``__notes__``. `ExceptionInfo.match` is the method implementing that matching, and its docstring (shown in the API reference) still omits ``__notes__``, unlike the adjacent `group_contains` docstring.",
+      "suggested_change": "Mention that the regexp is tested against the string representation of the exception and its PEP-678 ``__notes__``.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 709,
+      "line_end": 713
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "diff_only",
+  "intent": "Find missing locations for RawURL support",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 11398,
+    "completion_tokens": 17994,
+    "seconds": 335.15
+  },
+  "locations": [
+    {
+      "path": "httpx/_types.py",
+      "quote": "URLTypes = Union[\"URL\", str]",
+      "kind": "types",
+      "reason": "URL.__init__ and Request.__init__ now accept RawURL, but the shared URLTypes alias still excludes it. APIs typed with URLTypes (for example URL.join and client/proxy URL parameters) therefore reject the raw transport URL form that the models now accept.",
+      "suggested_change": "URLTypes = Union[\"URL\", str, RawURL]}",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 32,
+      "line_end": 32
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "full",
+  "intent": "test",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1043298,
+    "completion_tokens": 9006,
+    "seconds": 152.43
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "scripts/docs.py",
+      "quote": "{% for sponsor in sponsors.keystone -%}\n<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>\n{% endfor %}",
+      "reason": "README sponsor images are generated from sponsors.yml through this template. After the diff, sponsor.img is root-relative (/img/...), so regenerating README would emit broken image URLs for GitHub/PyPI. Normalize the image URL for README output (e.g. prefix https://fastapi.tiangolo.com) while keeping the docs-relative path for the docs site; the gold and silver loops need the same handling.",
+      "suggested_change": "Prefix relative sponsor.img values with https://fastapi.tiangolo.com when rendering README sponsor links.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 313,
+      "line_end": 315
+    }
+  ]
+}

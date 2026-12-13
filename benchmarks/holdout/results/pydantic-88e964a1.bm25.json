@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-88e964a1",
+  "strategy": "bm25",
+  "intent": "GC tracking completeness for pyclasses holding Python references",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 25705,
+    "completion_tokens": 36242,
+    "seconds": 833.91
+  },
+  "locations": [
+    {
+      "path": "pydantic-core/src/validators/function.rs",
+      "quote": "    fn __repr__(&self) -> String {\n        format!(\"AssignmentValidatorCallable({:?})\", self.validator)\n    }\n\n    fn __str__(&self) -> String {\n        self.__repr__()\n    }",
+      "kind": "types",
+      "reason": "AssignmentValidatorCallable is a pyclass holding strong Python references (updated_field_value and the InternalValidator's data/context/self_instance), but unlike its sibling ValidatorCallable it has no __traverse__/__clear__ hooks, so the GC cannot see through it and cycles through these objects leak or corrupt refcounts. Add the GC hooks (traversing updated_field_value and self.validator) in this #[pymethods] block.",
+      "suggested_change": "Add a #[pymethods] __traverse__ visiting updated_field_value and the InternalValidator's Python fields, plus a matching __clear__.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 474,
+      "line_end": 480
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "case": "httpx-049afe5b",
+  "strategy": "bm25",
+  "intent": "x",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 1,
+    "prompt_tokens": 22754,
+    "completion_tokens": 7876,
+    "seconds": 58.58
+  },
+  "locations": [
+    {
+      "path": "httpx/_content.py",
+      "quote": "    def __init__(self, stream: Iterable[bytes]):",
+      "kind": "types",
+      "reason": "Partially annotated definition: parameter has a type but the return type is missing. With disallow_incomplete_defs enabled this must be annotated as -> None.",
+      "suggested_change": "def __init__(self, stream: Iterable[bytes]) -> None:",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    },
+    {
+      "path": "httpx/_content.py",
+      "quote": "    def __init__(self, stream: AsyncIterable[bytes]):",
+      "kind": "types",
+      "reason": "Partially annotated definition: parameter has a type but the return type is missing. With disallow_incomplete_defs enabled this must be annotated as -> None.",
+      "suggested_change": "def __init__(self, stream: AsyncIterable[bytes]) -> None:",
+      "confidence": 0.99,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 70,
+      "line_end": 70
+    },
+    {
+      "path": "httpx/_transports/default.py",
+      "quote": "    def __init__(self, httpcore_stream: typing.Iterable[bytes]):",
+      "kind": "types",
+      "reason": "Partially annotated definition: parameter has a type but the return type is missing. With disallow_incomplete_defs enabled this must be annotated as -> None.",
+      "suggested_change": "def __init__(self, httpcore_stream: typing.Iterable[bytes]) -> None:",
+      "confidence": 0.99,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 99,
+      "line_end": 99
+    },
+    {
+      "path": "tests/conftest.py",
+      "quote": "def serve_in_thread(server: Server):",
+      "kind": "types",
+      "reason": "Partially annotated definition: the server parameter is typed but the generator return type is missing. With disallow_incomplete_defs enabled this must be annotated, e.g. -> typing.Iterator[TestServer].",
+      "suggested_change": "def serve_in_thread(server: Server) -> typing.Iterator[TestServer]:",
+      "confidence": 0.99,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 293,
+      "line_end": 293
+    }
+  ]
+}

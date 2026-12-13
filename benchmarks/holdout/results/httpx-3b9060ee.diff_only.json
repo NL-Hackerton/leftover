@@ -1,0 +1,31 @@
+{
+  "case": "httpx-3b9060ee",
+  "strategy": "diff_only",
+  "intent": "The change adds support for fully qualified URLs in NO_PROXY, but the explanatory comment still lists only domains, IPv6, IPv4 addresses and localhost.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 18318,
+    "completion_tokens": 3454,
+    "seconds": 33.08
+  },
+  "locations": [
+    {
+      "path": "httpx/_utils.py",
+      "quote": "            # NO_PROXY can include domains, IPv6, IPv4 addresses and \"localhost\"",
+      "kind": "docs",
+      "reason": "The comment documents the accepted NO_PROXY forms. Since this change makes fully qualified URLs a supported form, the comment should mention URLs too; otherwise it contradicts the new behavior.",
+      "suggested_change": "            # NO_PROXY can include domains, IPv6, IPv4 addresses, \"localhost\" and fully qualified URLs",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 228,
+      "line_end": 228
+    }
+  ]
+}

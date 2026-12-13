@@ -1,0 +1,31 @@
+{
+  "case": "typer-a74010f8",
+  "strategy": "diff_only",
+  "intent": "n/a",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22637,
+    "completion_tokens": 6806,
+    "seconds": 72.67
+  },
+  "locations": [
+    {
+      "path": "typer/_click/core.py",
+      "quote": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")",
+      "kind": "call_site",
+      "reason": "User-provided leftover arguments are interpolated raw into the usage error. This is exactly why `_escape_control_characters` was imported into this module, but the import is unused and the value is never escaped, so terminal control sequences from the command line still reach stderr (the new extra-argument test case would fail).",
+      "suggested_change": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(_escape_control_characters(str(a)) for a in args)})\")",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 722,
+      "line_end": 722
+    }
+  ]
+}

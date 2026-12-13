@@ -1,0 +1,25 @@
+{
+  "id": "typer-x06fce7dc",
+  "repo": "typer",
+  "commit": "06fce7dc851de662792c840320abe990ddd3566e",
+  "parent": "7f888b24c867458ab9547702720b71dc920c8925",
+  "title": "\ud83d\udc1b Ensure that the default of a list argument is used correctly (#1821)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_types.py",
+      "line_start": 31,
+      "line_end": 36,
+      "hunk": "@@ -31,7 +31,21 @@ def hello_no_choices(\n \n \n @app.command()\n-def hello_all(names: list[str] = typer.Argument([\"World\"], envvar=\"NAMES\")) -> None:\n+def hello_all_options(name: list[str] = typer.Option([\"World\"])) -> None:\n+    for n in name:\n+        print(f\"Hello {n}!\")\n+\n+\n+@app.command()\n+def hello_all_args(names: list[str] = typer.Argument([\"World\"])) -> None:\n+    for name in names:\n+        print(f\"Hello {name}!\")\n+\n+\n+@app.command()\n+def hello_all_envvar(\n+    names: list[str] = typer.Argument([\"World\"], envvar=\"NAMES\"),\n+) -> None:\n     for name in names:\n         print(f\"Hello {name}!\")"
+    },
+    {
+      "path": "tests/test_types.py",
+      "line_start": 100,
+      "line_end": 109,
+      "hunk": "@@ -100,10 +114,40 @@ def test_enum_choice_missing_message() -> None:\n     assert \"morty\" in result.output\n \n \n+def test_list() -> None:\n+    result = runner.invoke(\n+        app, [\"hello-all-options\", \"--name\", \"Rick\", \"--name\", \"Morty\"]\n+    )\n+    assert result.exit_code == 0\n+    assert \"Hello World!\" not in result.output\n+    assert \"Hello Rick!\" in result.output\n+    assert \"Hello Morty!\" in result.output\n+\n+    result = runner.invoke(app, [\"hello-all-args\", \"Rick\", \"Morty\"])\n+    assert result.exit_code == 0\n+    assert \"Hello World!\" not in result.output\n+    assert \"Hello Rick!\" in result.output\n+    assert \"Hello Morty!\" in result.output\n+\n+\n+def test_list_empty() -> None:\n+    result = runner.invoke(app, [\"hello-all-args\"])\n+    assert result.exit_code == 0\n+    assert \"Hello World!\" in result.output\n+\n+    result = runner.invoke(app, [\"hello-all-options\"])\n+    assert result.exit_code == 0\n+    assert \"Hello World!\" in result.output\n+\n+    result = runner.invoke(app, [\"hello-all-envvar\"])\n+    assert result.exit_code == 0\n+    assert \"Hello World!\" in result.output\n+\n+\n def test_split_envvar_value(monkeypatch) -> None:\n     # This will use split_envvar_value to produce two strings from the envvar\n     monkeypatch.setenv(\"NAMES\", \"Rick   Morty\")\n-    result = runner.invoke(app, [\"hello-all\"])\n+    result = runner.invoke(app, [\"hello-all-envvar\"])\n     assert result.exit_code == 0\n     assert \"Hello Rick!\" in result.output\n     assert \"Hello Morty!\" in result.output"
+    }
+  ],
+  "diff": "diff --git a/typer/_click/parser.py b/typer/_click/parser.py\nindex 71eb300..3eb5acd 100644\n--- a/typer/_click/parser.py\n+++ b/typer/_click/parser.py\n@@ -185,13 +185,13 @@ class _Argument:\n             elif holes != 0:\n                 raise BadArgumentUsage(\n                     f\"Argument {self.dest!r} takes {self.nargs} values.\"\n                 )\n \n-        if self.nargs == -1 and self.obj.envvar is not None and value == ():\n-            # Replace empty tuple with None so that a value from the\n-            # environment may be tried.\n+        if self.nargs == -1 and value == ():\n+            # Replace empty tuple with None so regular default resolution\n+            # (env var, default map, and parameter default) can be tried.\n             value = None\n \n         state.opts[self.dest] = value  # type: ignore\n         state.order.append(self.obj)\n \n",
+  "exclude": []
+}

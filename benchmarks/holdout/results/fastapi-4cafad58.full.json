@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4cafad58",
+  "strategy": "full",
+  "intent": "The diff adds the new silver sponsor TutorCruncher to `docs/en/data/sponsors.yml` and its GitHub login to `docs/en/data/sponsors_badge.yml`. The generated, committed README is not updated, so the sponsor is missing from the README's Silver Sponsors section.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1065087,
+    "completion_tokens": 1280,
+    "seconds": 44.27
+  },
+  "locations": [
+    {
+      "confidence": 90,
+      "kind": "docs",
+      "path": "README.md",
+      "quote": "<a href=\"https://www.bairesdev.com/\" target=\"_blank\" title=\"BairesDev | Nearshore Software Development & Staff Augmentation Company\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/bairesdev.svg\"></a>",
+      "reason": "README.md is generated from docs/en/docs/index.md and docs/en/data/sponsors.yml (via `scripts/docs.py generate-readme`), and it lists the silver sponsors explicitly. Adding TutorCruncher to sponsors.yml requires regenerating/updating this Silver Sponsors list to include the new sponsor.",
+      "suggested_change": "Add the TutorCruncher sponsor entry after the BairesDev entry: `<a href=\"https://tutorcruncher.com/?utm_source=fastapi\" target=\"_blank\" title=\"TutorCruncher\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/tutorcruncher.png\"></a>` (or regenerate README.md).",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 69,
+      "line_end": 69
+    }
+  ]
+}

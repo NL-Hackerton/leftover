@@ -1,0 +1,19 @@
+{
+  "id": "httpx-3b9060ee",
+  "repo": "httpx",
+  "commit": "3b9060ee1121b48669e0b30045c9344065f4f2ae",
+  "parent": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4",
+  "title": "Fix environment proxies (#2741)",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_utils.py",
+      "line_start": 197,
+      "line_end": 202,
+      "hunk": "@@ -197,6 +197,7 @@ def test_get_ssl_cert_file():\n         ({\"no_proxy\": \"localhost\"}, {\"all://localhost\": None}),\n         ({\"no_proxy\": \"github.com\"}, {\"all://*github.com\": None}),\n         ({\"no_proxy\": \".github.com\"}, {\"all://*.github.com\": None}),\n+        ({\"no_proxy\": \"http://github.com\"}, {\"http://github.com\": None}),\n     ],\n )\n def test_get_environment_proxies(environment, proxies):"
+    }
+  ],
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 18d0e84..950d389 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -10,10 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).\n \n * The `proxies` argument is now deprecated. You should use the `proxy` argument instead, or use `mounts=` for more complex configurations. (#2879)\n \n ### Fixed\n \n+* Handle `NO_PROXY` envvar cases when a fully qualified URL is supplied as the value. (#2741)\n * Allow URLs where username or password contains unescaped '@'. (#2986)\n * Ensure ASGI `raw_path` does not include URL query component. (#2999)\n * Ensure `Response.iter_text()` cannot yield empty strings. (#2998)\n \n ## 0.25.2 (24th November, 2023)\ndiff --git a/httpx/_utils.py b/httpx/_utils.py\nindex a0bc2c5..2124196 100644\n--- a/httpx/_utils.py\n+++ b/httpx/_utils.py\n@@ -225,11 +225,13 @@ def get_environment_proxies() -> typing.Dict[str, typing.Optional[str]]:\n             # NO_PROXY=google.com is marked as \"all://*google.com,\n             #   which disables \"www.google.com\" and \"google.com\".\n             #   (But not \"wwwgoogle.com\")\n             # NO_PROXY can include domains, IPv6, IPv4 addresses and \"localhost\"\n             #   NO_PROXY=example.com,::1,localhost,192.168.0.0/16\n-            if is_ipv4_hostname(hostname):\n+            if \"://\" in hostname:\n+                mounts[hostname] = None\n+            elif is_ipv4_hostname(hostname):\n                 mounts[f\"all://{hostname}\"] = None\n             elif is_ipv6_hostname(hostname):\n                 mounts[f\"all://[{hostname}]\"] = None\n             elif hostname.lower() == \"localhost\":\n                 mounts[f\"all://{hostname}\"] = None\n",
+  "exclude": []
+}

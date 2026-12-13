@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-eb75fd07",
+  "strategy": "bm25",
+  "intent": "The diff removes the extension-based asset check from `_is_frontend_navigation_request`, so a missing asset-like path (e.g. `/assets/missing.js`) now falls back to `index.html` whenever the request explicitly accepts HTML. The docs still state unconditionally that JS/CSS/image misses return 404, which is no longer accurate; they should describe the new Accept-header-based behavior.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24743,
+    "completion_tokens": 10656,
+    "seconds": 148.76
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/tutorial/frontend.md",
+      "quote": "Missing files like JavaScript, CSS, and images still return `404`.",
+      "kind": "docs",
+      "reason": "With the extension check removed, a request for a missing JS/CSS/image path that explicitly accepts `text/html` or `application/xhtml+xml` will now be served the `index.html` fallback, so this absolute claim is wrong. The paragraph should be reworded to explain that the fallback depends on the Accept header rather than on the file extension.",
+      "suggested_change": "Requests that don't explicitly accept HTML, such as those for JavaScript, CSS, and images, still return `404`.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 55,
+      "line_end": 55
+    }
+  ]
+}

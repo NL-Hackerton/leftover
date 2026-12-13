@@ -1,0 +1,31 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "bm25",
+  "intent": "Fix the zero-argument `super()` call used inside the list comprehension in `SeparatedPathType.convert`, which the new `test_run_exclude_patterns` test exercises (and which also affects `--extra-files`).",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23786,
+    "completion_tokens": 2875,
+    "seconds": 19.28
+  },
+  "locations": [
+    {
+      "path": "src/flask/cli.py",
+      "quote": "        return [super().convert(item, param, ctx) for item in items]",
+      "kind": "call_site",
+      "reason": "The new test invokes `run_command` with `--exclude-patterns`, whose value is converted by `SeparatedPathType.convert`. In a list comprehension, zero-argument `super()` has no `__class__` cell and raises `RuntimeError: super(): no arguments`. The diff adds the test and changelog entry but does not fix this code; bind the method first, e.g. `super_convert = super().convert`, then use it in the comprehension. The same type is used by `--extra-files`, so both options are affected.",
+      "suggested_change": "        super_convert = super().convert\n        return [super_convert(item, param, ctx) for item in items]",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 861,
+      "line_end": 861
+    }
+  ]
+}

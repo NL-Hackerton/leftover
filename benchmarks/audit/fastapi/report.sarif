@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Leftover audit"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "drift/version",
+          "level": "warning",
+          "message": {
+            "text": "Pydantic v1 is documented as supported although Pydantic v2.9+ is required: The versions guide tells users that any Pydantic version above 1.0.0 is compatible with FastAPI and can be pinned, and it shows `pydantic>=2.7.0,<3.0.0` as an example pin. The project metadata requires Pydantic v2 with a minimum of 2.9.0, so neither a Pydantic v1 pin nor the 2.7.0 example is supported."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/en/docs/deployment/versions.md"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 85
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "drift/example",
+          "level": "note",
+          "message": {
+            "text": "Docs claim `response_model=PlaneItem | CarItem` raises an error, but `|` unions are supported: The tutorial says that using a PEP 604 union as a value, `response_model=PlaneItem | CarItem`, would raise an error. FastAPI requires Python >= 3.11, where `A | B` on classes produces `types.UnionType`, FastAPI handles that type (see `fastapi/types.py` and `fastapi/_compat/shared.py`), and the test suite passes `response_model=User | Item`. A similar statement appears in docs/en/docs/advanced/advanced-python-types.md."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/en/docs/tutorial/extra-models.md"
+                },
+                "region": {
+                  "startLine": 187,
+                  "endLine": 187
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "contradicting implementation"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_response_model_as_return_annotation.py"
+                },
+                "region": {
+                  "startLine": 216,
+                  "endLine": 217
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

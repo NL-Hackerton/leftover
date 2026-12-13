@@ -1,0 +1,31 @@
+{
+  "case": "flask-714ccefe",
+  "strategy": "diff_only",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 59251,
+    "completion_tokens": 6517,
+    "seconds": 123.27
+  },
+  "locations": [
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "import os\nimport typing as t",
+      "kind": "types",
+      "reason": "`json` is used in the new `json_encoder`/`json_decoder` annotations, but `blueprints.py` never imports it. Add `import json` to the module imports.",
+      "suggested_change": "Add `import json` alongside the other standard-library imports.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

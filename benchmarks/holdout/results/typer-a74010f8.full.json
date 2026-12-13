@@ -1,0 +1,45 @@
+{
+  "case": "typer-a74010f8",
+  "strategy": "full",
+  "intent": "Escape terminal control characters in error messages",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 434990,
+    "completion_tokens": 25088,
+    "seconds": 308.54
+  },
+  "locations": [
+    {
+      "confidence": 0.8,
+      "kind": "call_site",
+      "path": "typer/_click/core.py",
+      "quote": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")",
+      "reason": "The vendored parser interpolates raw argv values into this usage error without escaping. The change's new `extra-argument` test requires C0/C1 control characters from the extra argument to appear escaped in stderr, but this message still contains them verbatim. The diff adds `_escape_control_characters` to this module's imports without using it, which is exactly where this value should be escaped.",
+      "suggested_change": "Escaping the joined extra arguments with `_escape_control_characters(...)` before passing them to `ctx.fail()`. (Escaping centrally in `Context.fail` would cover it too, but that line is unchanged as well.)",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 722,
+      "line_end": 722
+    },
+    {
+      "confidence": 0.6,
+      "kind": "sibling_implementation",
+      "path": "typer/_click/utils.py",
+      "quote": "def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:",
+      "reason": "`_click/core.py`, `_click/exceptions.py` and `_click/types.py` all import `_escape_control_characters` from this module, but no such function exists here in the repository, so the change cannot even be imported. The helper that escapes C0/C1 control characters while keeping printable Unicode (as the new tests expect) needs to be added next to the other display helpers in this module.",
+      "suggested_change": "Add `_escape_control_characters(s: str) -> str` that replaces every C0/C1 control character (including newline, tab and carriage return) with a `\\xNN` sequence and leaves all other characters untouched.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 333,
+      "line_end": 333
+    }
+  ]
+}

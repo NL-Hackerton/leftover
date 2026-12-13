@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "bm25",
+  "intent": "Fix Segment.split_cells for mixed single and double cell widths (documented as 13.0.1).",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24390,
+    "completion_tokens": 4413,
+    "seconds": 40.67
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "kind": "docs",
+      "reason": "A new [13.0.1] release heading was added at the top of the changelog, so the link-reference list at the bottom needs a matching [13.0.1] entry (placed before the [13.0.0] entry).",
+      "suggested_change": "[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

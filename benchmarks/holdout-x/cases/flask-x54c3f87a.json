@@ -1,0 +1,25 @@
+{
+  "id": "flask-x54c3f87a",
+  "repo": "flask",
+  "commit": "54c3f87af9f6c0d6622cec2c3d9695b0229fb8fa",
+  "parent": "ea08f155d8d37d515559534bbe0f80ef5185466c",
+  "title": "fix type hint for `cli_runner.invoke`",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "src/flask/testing.py",
+      "line_start": 10,
+      "line_end": 14,
+      "hunk": "@@ -10,6 +10,7 @@ from urllib.parse import urlsplit\n \n import werkzeug.test\n from click.testing import CliRunner\n+from click.testing import Result\n from werkzeug.test import Client\n from werkzeug.wrappers import Request as BaseRequest"
+    },
+    {
+      "path": "src/flask/testing.py",
+      "line_start": 273,
+      "line_end": 279,
+      "hunk": "@@ -273,7 +274,7 @@ class FlaskCliRunner(CliRunner):\n \n     def invoke(  # type: ignore\n         self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n-    ) -> t.Any:\n+    ) -> Result:\n         \"\"\"Invokes a CLI command in an isolated environment. See\n         :meth:`CliRunner.invoke <click.testing.CliRunner.invoke>` for\n         full method documentation. See :ref:`testing-cli` for examples."
+    }
+  ],
+  "diff": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 139a343c..14c6a6ac 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -1,10 +1,12 @@\n Version 3.1.1\n -------------\n \n Unreleased\n \n+-   Fix type hint for `cli_runner.invoke`. :issue:`5645`\n+\n \n Version 3.1.0\n -------------\n \n Released 2024-11-13\n",
+  "exclude": []
+}

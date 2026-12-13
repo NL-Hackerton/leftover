@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-0890e2a3",
+  "strategy": "diff_only",
+  "intent": "Unselected browser file inputs (empty filename and empty content) must be treated as missing everywhere form values are read, not just in _get_multidict_value.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 14569,
+    "completion_tokens": 95410,
+    "seconds": 1478.58
+  },
+  "locations": [
+    {
+      "path": "fastapi/dependencies/utils.py",
+      "quote": "    for key in received_body.keys():\n        if key not in field_aliases:\n            param_values = received_body.getlist(key)\n            if len(param_values) == 1:\n                values[key] = param_values[0]\n            else:\n                values[key] = param_values",
+      "kind": "sibling_implementation",
+      "reason": "This extra-fields loop reads the FormData directly instead of going through _get_multidict_value, so an unselected file input is still inserted as an UploadFile here (for example into a form model with extra='allow'). The new rule that empty-filename/empty-content file inputs are missing is not applied on this path. The same empty-file filtering used in _get_multidict_value needs to be applied to param_values (and to the single-value branch) before the values are stored.",
+      "suggested_change": "Filter out values for which _is_empty_file_input(value) is true when building param_values, and skip the key entirely if nothing remains.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 990,
+      "line_end": 996
+    }
+  ]
+}

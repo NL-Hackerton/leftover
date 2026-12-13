@@ -1,0 +1,45 @@
+{
+  "case": "starlette-3734e85c",
+  "strategy": "diff_only",
+  "intent": "Remove the deprecated `method` argument passed from `StaticFiles` to `FileResponse` (the diff only drops the warning filter and adds a test).",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 6002,
+    "completion_tokens": 7421,
+    "seconds": 58.33
+  },
+  "locations": [
+    {
+      "path": "starlette/staticfiles.py",
+      "quote": "full_path, status_code=status_code, stat_result=stat_result, method=method",
+      "kind": "call_site",
+      "reason": "`StaticFiles.file_response()` still passes the deprecated `method` parameter into `FileResponse`. With the ignore filter now removed from pyproject.toml, serving any static file emits a DeprecationWarning that the test suite turns into an error. This is the exact call the change is supposed to clean up.",
+      "suggested_change": "Drop `method=method` from the `FileResponse(...)` call.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 191,
+      "line_end": 191
+    },
+    {
+      "path": "starlette/staticfiles.py",
+      "quote": "method = scope[\"method\"]",
+      "kind": "call_site",
+      "reason": "This local variable exists only to feed the deprecated `method` argument removed from the `FileResponse` call above; once the argument is dropped it becomes unused and ruff's F841 check fails. It must be removed together with the argument.",
+      "suggested_change": "Delete the `method = scope[\"method\"]` line.",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 187,
+      "line_end": 187
+    }
+  ]
+}

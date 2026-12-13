@@ -1,0 +1,59 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "full",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 1303287,
+    "completion_tokens": 15656,
+    "seconds": 247.69
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "CHANGELOG.md",
+      "quote": "## [Unreleased]\n\n### Fixed",
+      "reason": "The behaviour fix should be documented under the existing Unreleased/Fixed section, as required by CONTRIBUTING.md.",
+      "suggested_change": "Add a Fixed entry describing that soft-wrapped text no longer has trailing whitespace stripped.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 10
+    },
+    {
+      "confidence": 0.85,
+      "kind": "tests",
+      "path": "tests/test_text.py",
+      "quote": "def test_no_wrap_no_crop():",
+      "reason": "There is no regression test for the intended soft-wrap whitespace behaviour, and this existing no-wrap test is the natural place to add one.",
+      "suggested_change": "Add cases asserting that overflow=\"ignore\" preserves trailing whitespace, while no_wrap with a non-ignore overflow still truncates/ellipsizes as before.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 652,
+      "line_end": 652
+    },
+    {
+      "confidence": 0.95,
+      "kind": "sibling_implementation",
+      "path": "rich/text.py",
+      "quote": "no_wrap = pick_bool(no_wrap, self.no_wrap, False) or overflow == \"ignore\"",
+      "reason": "The new fast path keys off no_wrap, which is also set by Table columns and explicit Text/no_wrap callers that use crop, fold, or ellipsis overflow. Those paths previously got rstrip_end/truncate and will now silently stop ellipsizing or truncating. The soft-wrap case needs to be distinguished from no_wrap generally.",
+      "suggested_change": "Track soft wrapping separately (e.g. overflow == \"ignore\") and only skip rstrip_end/truncate for that case; retain the old post-processing for other no_wrap renderables.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1227,
+      "line_end": 1227
+    }
+  ]
+}

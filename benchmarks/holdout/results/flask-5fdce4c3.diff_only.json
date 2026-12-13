@@ -1,0 +1,31 @@
+{
+  "case": "flask-5fdce4c3",
+  "strategy": "diff_only",
+  "intent": "The `cli` attribute was moved out of `Scaffold`, but the new class annotation references `Group`, which is no longer imported after `import click` was removed.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 48653,
+    "completion_tokens": 5517,
+    "seconds": 39.94
+  },
+  "locations": [
+    {
+      "path": "src/flask/sansio/scaffold.py",
+      "quote": "    cli: Group\n    name: str",
+      "kind": "types",
+      "reason": "`Group` is not imported or defined in this module after `import click` was removed. The annotation must use `AppGroup` (already imported from `..cli`) or import the Click `Group` type.",
+      "suggested_change": "    cli: AppGroup",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 68,
+      "line_end": 69
+    }
+  ]
+}

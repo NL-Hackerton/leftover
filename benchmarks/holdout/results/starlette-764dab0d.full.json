@@ -1,0 +1,31 @@
+{
+  "case": "starlette-764dab0d",
+  "strategy": "full",
+  "intent": "The diff adds a `_HOST_RE.fullmatch(host_header)` check in `URL.__init__`, but `_HOST_RE` is never defined anywhere in the repository, so `URL(scope=...)` would raise `NameError` (and the newly added `import re` is otherwise unused).",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 210761,
+    "completion_tokens": 2383,
+    "seconds": 27.07
+  },
+  "locations": [
+    {
+      "confidence": 0.99,
+      "kind": "other",
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.types import Scope",
+      "reason": "`_HOST_RE` is referenced by the new host-header validation but has no definition. Add a module-level `_HOST_RE = re.compile(...)` (matching valid Host header values) after the imports so the new check works.",
+      "suggested_change": "Define the compiled regex used by the new check, e.g. `_HOST_RE = re.compile(r\"^[a-zA-Z0-9!#$%&'*+\\-.^_`|~]+(:[0-9]+)?$\")`, at module level after the imports.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 10
+    }
+  ]
+}

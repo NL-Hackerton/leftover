@@ -1,0 +1,87 @@
+{
+  "case": "flask-28d5a4d7",
+  "strategy": "diff_only",
+  "intent": "Add an encoding parameter to resource opening",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 5,
+    "verified": 4,
+    "matching": 4,
+    "prompt_tokens": 36899,
+    "completion_tokens": 2392,
+    "seconds": 16.61
+  },
+  "locations": [
+    {
+      "path": "src/flask/app.py",
+      "quote": "        if mode not in {\"r\", \"rt\", \"rb\"}:\n            raise ValueError(\"Resources can only be opened for reading.\")\n\n        return open(os.path.join(self.root_path, resource), mode)",
+      "kind": "other",
+      "reason": "Flask.open_resource accepts encoding but never passes it to open; text mode still uses the platform default instead of the documented utf-8 encoding, unlike Blueprint.open_resource which was updated.",
+      "suggested_change": "Return open(path, mode) for binary mode and open(path, mode, encoding=encoding) for text mode, mirroring Blueprint.open_resource.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 346,
+      "line_end": 349
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "    def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:",
+      "kind": "other",
+      "reason": "CHANGES.rst states that Flask.open_instance_resource also takes an encoding parameter, but the method was not updated at all.",
+      "suggested_change": "Add an encoding parameter (default utf-8) and document it.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 351
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        return open(os.path.join(self.instance_path, resource), mode)",
+      "kind": "other",
+      "reason": "Once open_instance_resource gains an encoding parameter, it must be forwarded to open for text modes, as was done for the blueprint.",
+      "suggested_change": "Split on mode and pass encoding when opening in text mode.",
+      "confidence": 0.9,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 361,
+      "line_end": 361
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        self, resource: str, mode: str = \"rb\", encoding: str | None = None",
+      "kind": "other",
+      "reason": "The changelog and the Blueprint implementation both say the encoding defaults to utf-8, but the Flask method defaults to None (locale-dependent). The two entry points should behave consistently.",
+      "suggested_change": "Use encoding: str | None = \"utf-8\" to match Blueprint.open_resource and CHANGES.rst.",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 324,
+      "line_end": 324
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        :param mode: Open the file in this mode. Only reading is\n            supported, valid values are \"r\" (or \"rt\") and \"rb\".",
+      "kind": "docs",
+      "reason": "The Flask.open_resource docstring was not updated to document the new encoding parameter or add a versionchanged note, while the Blueprint method's docstring was.",
+      "suggested_change": "Add a :param encoding: entry and a .. versionchanged:: 3.1 note.",
+      "confidence": 0.85,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 339,
+      "line_end": 340
+    }
+  ]
+}

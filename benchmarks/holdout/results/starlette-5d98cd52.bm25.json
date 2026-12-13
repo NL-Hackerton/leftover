@@ -1,0 +1,31 @@
+{
+  "case": "starlette-5d98cd52",
+  "strategy": "bm25",
+  "intent": "Report every location that must change for the Python 3.14 CI addition.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 21334,
+    "completion_tokens": 1186,
+    "seconds": 24.55
+  },
+  "locations": [
+    {
+      "path": "pyproject.toml",
+      "quote": "    \"Programming Language :: Python :: 3.13\",",
+      "kind": "config",
+      "reason": "The classifiers still stop at Python 3.13; since the test matrix now includes 3.14, the project metadata should advertise 3.14 support as well.",
+      "suggested_change": "Add \"Programming Language :: Python :: 3.14\", after the 3.13 classifier.",
+      "confidence": 0.93,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 25,
+      "line_end": 25
+    }
+  ]
+}

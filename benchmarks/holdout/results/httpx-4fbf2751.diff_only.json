@@ -1,0 +1,59 @@
+{
+  "case": "httpx-4fbf2751",
+  "strategy": "diff_only",
+  "intent": "incomplete Stream tweak (#1607) change",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 29980,
+    "completion_tokens": 32658,
+    "seconds": 606.32
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_request(content, data, files, json)\n            self._prepare(headers)\n            self.stream = stream\n            # Load the request body, except for streaming content.\n            if isinstance(stream, ByteStream):",
+      "kind": "sibling_implementation",
+      "reason": "The diff turns Request.__init__'s branch into `if stream is None: <content path>` plus a new `else:` for the stream path, but the old else branch that builds the content stream was left in place. The file now has two `else:` clauses for the same `if` (a syntax error), and the content encoding would run twice. This stale branch must be deleted.",
+      "suggested_change": "delete the second else branch that calls encode_request and self.read()",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1115,
+      "line_end": 1120
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "            self._prepare({})",
+      "kind": "sibling_implementation",
+      "reason": "The updated comment promises that `stream=...` 'will not automatically include *any* auto-populated headers', and _redirect_headers was changed to set Host explicitly precisely because stream requests no longer get an auto-populated Host. `self._prepare({})` still adds Host (and Content-Length: 0 for POST/PUT/PATCH), contradicting both changes; it should be removed so the stream branch only assigns self.stream.",
+      "suggested_change": "remove self._prepare({}) from the stream branch",
+      "confidence": 0.65,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1114,
+      "line_end": 1114
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_response(content, text, html, json)\n            self._prepare(headers)\n            self.stream = stream\n            if isinstance(stream, ByteStream):",
+      "kind": "sibling_implementation",
+      "reason": "Same leftover in Response.__init__: the diff adds the `if stream is None:` content branch and a new else for the stream path, but the previous else branch encoding the response content is still present. It produces a duplicate `else:` clause and must be removed.",
+      "suggested_change": "delete the second else branch that calls encode_response and self.read()",
+      "confidence": 0.98,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1246,
+      "line_end": 1250
+    }
+  ]
+}

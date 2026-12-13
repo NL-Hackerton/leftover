@@ -1,0 +1,31 @@
+{
+  "case": "flask-5ce121dd",
+  "strategy": "diff_only",
+  "intent": "Replace private pytest monkeypatch internals with public API",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 7441,
+    "completion_tokens": 620,
+    "seconds": 12.26
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "        monkeypatch._setitem.append((os.environ, item, notset))",
+      "kind": "tests",
+      "reason": "test_dotenv_path still uses the private monkeypatch._setitem list and the notset sentinel, but the import `from _pytest.monkeypatch import notset` was removed in this change, so this test now raises NameError. It must be converted to the public API (e.g. monkeypatch.delenv(item, False)) like test_load_dotenv was.",
+      "suggested_change": "for item in (\"FOO\", \"BAR\", \"EGGS\"):\n        monkeypatch.delenv(item, False)",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 560,
+      "line_end": 560
+    }
+  ]
+}

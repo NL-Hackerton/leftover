@@ -1,0 +1,27 @@
+{
+  "id": "rich-68bcd049",
+  "repo": "rich",
+  "commit": "68bcd049ee07133269845ba9fdaa773329571dae",
+  "parent": "fd981823644ccf50d685ac9c0cfe8e1e56c9dd35",
+  "title": "Skip tests failing with Python 3.13",
+  "hunks_total": 8,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_inspect.py",
+      "line_start": 145,
+      "line_end": 150,
+      "hunk": "@@ -140,6 +145,7 @@ def test_inspect_empty_dict():\n     assert render({}).startswith(expected)\n \n \n+@skip_py313\n @skip_py312\n @skip_py311\n @skip_pypy3"
+    },
+    {
+      "path": "CONTRIBUTORS.md",
+      "line_start": 60,
+      "line_end": 65,
+      "hunk": "@@ -60,6 +60,7 @@ The following people have contributed to the development of Rich:\n - [Anthony Shaw](https://github.com/tonybaloney)\n - [Nicolas Simonds](https://github.com/0xDEC0DE)\n - [Aaron Stephens](https://github.com/aaronst)\n+- [Karolina Surma](https://github.com/befeleme)\n - [Gabriele N. Tornetta](https://github.com/p403n1x87)\n - [Nils Vu](https://github.com/nilsvu)\n - [Arian Mollik Wasi](https://github.com/wasi-master)"
+    }
+  ],
+  "diff": "diff --git a/tests/test_inspect.py b/tests/test_inspect.py\nindex a9d55393..5f6f02a8 100644\n--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -41,10 +41,15 @@ skip_py311 = pytest.mark.skipif(\n skip_py312 = pytest.mark.skipif(\n     sys.version_info.minor == 12 and sys.version_info.major == 3,\n     reason=\"rendered differently on py3.12\",\n )\n \n+skip_py313 = pytest.mark.skipif(\n+    sys.version_info.minor == 13 and sys.version_info.major == 3,\n+    reason=\"rendered differently on py3.13\",\n+)\n+\n skip_pypy3 = pytest.mark.skipif(\n     hasattr(sys, \"pypy_version_info\"),\n     reason=\"rendered differently on pypy3\",\n )\n \n@@ -217,10 +222,11 @@ def test_inspect_integer_with_value():\n \n @skip_py37\n @skip_py310\n @skip_py311\n @skip_py312\n+@skip_py313\n def test_inspect_integer_with_methods_python38_and_python39():\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <class 'int'> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\n         \"\u2502 int([x]) -> integer                            \u2502\\n\"\n         \"\u2502 int(x, base=10) -> integer                     \u2502\\n\"\n@@ -255,10 +261,11 @@ def test_inspect_integer_with_methods_python38_and_python39():\n @skip_py37\n @skip_py38\n @skip_py39\n @skip_py311\n @skip_py312\n+@skip_py313\n def test_inspect_integer_with_methods_python310only():\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <class 'int'> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\n         \"\u2502 int([x]) -> integer                            \u2502\\n\"\n         \"\u2502 int(x, base=10) -> integer                     \u2502\\n\"\n@@ -297,10 +304,11 @@ def test_inspect_integer_with_methods_python310only():\n @skip_py37\n @skip_py38\n @skip_py39\n @skip_py310\n @skip_py312\n+@skip_py313\n def test_inspect_integer_with_methods_python311():\n     # to_bytes and from_bytes methods on int had minor signature change -\n     # they now, as of 3.11, have default values for all of their parameters\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <class 'int'> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\ndiff --git a/tests/test_pretty.py b/tests/test_pretty.py\nindex e505ed4d..40fae2dc 100644\n--- a/tests/test_pretty.py\n+++ b/tests/test_pretty.py\n@@ -36,10 +36,14 @@ skip_py311 = pytest.mark.skipif(\n )\n skip_py312 = pytest.mark.skipif(\n     sys.version_info.minor == 12 and sys.version_info.major == 3,\n     reason=\"rendered differently on py3.12\",\n )\n+skip_py313 = pytest.mark.skipif(\n+    sys.version_info.minor == 13 and sys.version_info.major == 3,\n+    reason=\"rendered differently on py3.13\",\n+)\n \n \n def test_install():\n     console = Console(file=io.StringIO())\n     dh = sys.displayhook\n@@ -609,10 +613,11 @@ def test_attrs_empty():\n \n \n @skip_py310\n @skip_py311\n @skip_py312\n+@skip_py313\n def test_attrs_broken():\n     @attr.define\n     class Foo:\n         bar: int\n \n",
+  "exclude": [
+    "README.*.md"
+  ]
+}

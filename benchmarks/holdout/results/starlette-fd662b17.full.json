@@ -1,0 +1,45 @@
+{
+  "case": "starlette-fd662b17",
+  "strategy": "full",
+  "intent": "Implement identity property on SimpleUser and UnauthenticatedUser",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 254799,
+    "completion_tokens": 2310,
+    "seconds": 42.46
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_authentication.py",
+      "quote": "            \"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,",
+      "reason": "The updated test now asserts an `identity` key in the response, but the `homepage` endpoint that builds this JSON still only includes `authenticated` and `user`. It must also emit `\"identity\": request.user.identity`.",
+      "suggested_change": "\"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,\n            \"identity\": request.user.identity,",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 49
+    },
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "docs/authentication.md",
+      "quote": "which provides two properties,\nas well as whatever other information your user model includes.\n\n* `.is_authenticated`\n* `.display_name`",
+      "reason": "`BaseUser` now exposes a third property, `identity`, and the built-in users implement it. The authentication docs still say there are two properties and omit `.identity`.",
+      "suggested_change": "which provides three properties,\nas well as whatever other information your user model includes.\n\n* `.is_authenticated`\n* `.display_name`\n* `.identity`",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 60,
+      "line_end": 64
+    }
+  ]
+}

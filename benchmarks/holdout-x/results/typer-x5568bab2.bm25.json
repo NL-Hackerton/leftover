@@ -1,0 +1,31 @@
+{
+  "case": "typer-x5568bab2",
+  "strategy": "bm25",
+  "intent": "Ensure envvar values for multi-value Typer options are split on whitespace.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23254,
+    "completion_tokens": 12858,
+    "seconds": 119.76
+  },
+  "locations": [
+    {
+      "path": "tests/test_core.py",
+      "quote": "    assert option.resolve_envvar_value(ctx) is None",
+      "kind": "tests",
+      "reason": "The fix changes value_from_envvar for multiple/nargs options, but the only envvar-list test stops at resolve_envvar_value returning None. It should be extended (or followed by a sibling regression test) that sets a whitespace-separated envvar on a multiple TyperOption and asserts value_from_envvar splits it.",
+      "suggested_change": "After this assertion, set APP_NAME_1 to a whitespace-separated value and assert option.value_from_envvar(ctx) returns the split list (using a multiple=True option).",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 208,
+      "line_end": 208
+    }
+  ]
+}

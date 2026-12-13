@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-cba41585",
+  "strategy": "full",
+  "intent": "Refactor sponsor banner data handling so the banner partial is generated from sponsors.yml instead of being hardcoded in main.html.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 1062539,
+    "completion_tokens": 22808,
+    "seconds": 318.01
+  },
+  "locations": [
+    {
+      "confidence": 2,
+      "kind": "config",
+      "path": ".github/labeler.yml",
+      "quote": "        - docs/en/overrides/main.html",
+      "reason": "The change introduces a new generated file under docs/en/overrides/partials/, but the `internal` label rule only lists docs/en/overrides/main.html. PRs that only regenerate the banner partial would receive no label and fail the required label check, so this rule should be extended to cover the new override file (e.g. docs/en/overrides/**).",
+      "suggested_change": "        - docs/en/overrides/**",
+      "id": "L001",
+      "status": "verified",
+      "corrected_from": "github/labeler.yml",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 34,
+      "line_end": 34
+    }
+  ]
+}

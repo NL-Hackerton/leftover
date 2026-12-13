@@ -1,0 +1,19 @@
+{
+  "id": "starlette-764dab0d",
+  "repo": "starlette",
+  "commit": "764dab0dcfb9033d75442d7a359645c9f94648c6",
+  "parent": "19d08115ce56da8d4da2838ecdd9c5882cb2b365",
+  "title": "Ignore malformed `Host` header when constructing `request.url` (#3279)",
+  "hunks_total": 4,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "starlette/datastructures.py",
+      "line_start": 21,
+      "line_end": 26,
+      "hunk": "@@ -26,6 +21,9 @@ _KeyType = TypeVar(\"_KeyType\")\n # that is, you can't do `Mapping[str, Animal]()[\"fido\"] = Dog()`\n _CovariantValueType = TypeVar(\"_CovariantValueType\", covariant=True)\n \n+# Rejects Host header chars (/, ?, #, @, ...) that would let urlsplit produce a path differing from scope[\"path\"].\n+_HOST_RE = re.compile(r\"^([a-z0-9.-]+|\\[[a-f0-9]*:[a-f0-9.:]+\\])(?::[0-9]+)?$\", re.IGNORECASE)\n+\n \n class URL:\n     def __init__("
+    }
+  ],
+  "diff": "diff --git a/starlette/datastructures.py b/starlette/datastructures.py\nindex 615874c..123bcae 100644\n--- a/starlette/datastructures.py\n+++ b/starlette/datastructures.py\n@@ -1,16 +1,11 @@\n from __future__ import annotations\n \n+import re\n from collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView\n from shlex import shlex\n-from typing import (\n-    Any,\n-    BinaryIO,\n-    NamedTuple,\n-    TypeVar,\n-    cast,\n-)\n+from typing import Any, BinaryIO, NamedTuple, TypeVar, cast\n from urllib.parse import SplitResult, parse_qsl, urlencode, urlsplit\n \n from starlette.concurrency import run_in_threadpool\n from starlette.types import Scope\n \n@@ -46,11 +41,11 @@ class URL:\n             for key, value in scope[\"headers\"]:\n                 if key == b\"host\":\n                     host_header = value.decode(\"latin-1\")\n                     break\n \n-            if host_header is not None:\n+            if host_header is not None and _HOST_RE.fullmatch(host_header):\n                 url = f\"{scheme}://{host_header}{path}\"\n             elif server is None:\n                 url = path\n             else:\n                 host, port = server\ndiff --git a/tests/test_datastructures.py b/tests/test_datastructures.py\nindex 0e7d35c..2e435c4 100644\n--- a/tests/test_datastructures.py\n+++ b/tests/test_datastructures.py\n@@ -157,10 +157,36 @@ def test_url_from_scope() -> None:\n     )\n     assert u == \"http://example.com:8000/some/path?query=string\"\n     assert repr(u) == \"URL('http://example.com:8000/some/path?query=string')\"\n \n \n+@pytest.mark.parametrize(\n+    \"host\",\n+    [\n+        pytest.param(b\"foo/?x=\", id=\"question-mark\"),\n+        pytest.param(b\"foo/#\", id=\"hash\"),\n+        pytest.param(b\"foo/bar\", id=\"slash\"),\n+        pytest.param(b\"user@foo\", id=\"at-sign\"),\n+        pytest.param(b\"foo\\\\bar\", id=\"backslash\"),\n+        pytest.param(b\"foo bar\", id=\"space\"),\n+    ],\n+)\n+def test_url_from_scope_with_invalid_host(host: bytes) -> None:\n+    \"\"\"An invalid Host header should be ignored, falling back to the server tuple.\"\"\"\n+    u = URL(\n+        scope={\n+            \"scheme\": \"http\",\n+            \"server\": (\"example.com\", 80),\n+            \"path\": \"/admin\",\n+            \"query_string\": b\"\",\n+            \"headers\": [(b\"host\", host)],\n+        }\n+    )\n+    assert u.path == \"/admin\"\n+    assert u.netloc == \"example.com\"\n+\n+\n def test_headers() -> None:\n     h = Headers(raw=[(b\"a\", b\"123\"), (b\"a\", b\"456\"), (b\"b\", b\"789\")])\n     assert \"a\" in h\n     assert \"A\" in h\n     assert \"b\" in h\n",
+  "exclude": []
+}

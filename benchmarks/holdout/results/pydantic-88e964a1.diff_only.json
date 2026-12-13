@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-88e964a1",
+  "strategy": "diff_only",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23538,
+    "completion_tokens": 32303,
+    "seconds": 557.39
+  },
+  "locations": [
+    {
+      "path": "pydantic-core/tests/test_garbage_collection.py",
+      "quote": "    assert_gc(lambda: len(cache) == 0)",
+      "kind": "tests",
+      "reason": "The change adds `import gc` at the top of this module, but no test in the file uses `gc`: the regression test that exercises the GC fixes (e.g. a cycle through the function serializer/validator wrapper objects or ValidationInfo) was not added. A new gc-using test belongs after the last test in the file.",
+      "suggested_change": "Add the missing gc-using regression test(s) for the GC-tracking fixes (for example a test that creates a cycle through SerializationCallable/SerializationIterator/InternalValidator/ValidationInfo and verifies it is collected with gc.collect()).",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 49,
+      "line_end": 49
+    }
+  ]
+}

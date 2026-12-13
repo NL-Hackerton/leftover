@@ -1,0 +1,45 @@
+{
+  "case": "click-2d1ceffe",
+  "strategy": "full",
+  "intent": "Find locations that must change because the diff now always processes parameter values through the parameter type and documents that behavior.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 235069,
+    "completion_tokens": 54309,
+    "seconds": 832.19
+  },
+  "locations": [
+    {
+      "confidence": 0.7,
+      "kind": "docs",
+      "path": "CHANGES.rst",
+      "quote": "-   Custom ``callback`` function are now allowed to receive the ``UNSET`` sentinel\n    value.  :pr:`3030`",
+      "reason": "This change alters observable behavior: defaults and default_map values are now type-cast (and callbacks run for them) instead of being passed through untouched. The unreleased 8.2.x changelog documents related default/callback changes but has no entry for this one. Add a bullet describing that default values are processed through the parameter type, like command-line values.",
+      "suggested_change": "Add an entry under Version 8.2.x, e.g. '-   Default and default_map values are now processed through the parameter type, so callbacks run for them as for command-line values. :pr:`3030`'.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 15,
+      "line_end": 16
+    },
+    {
+      "confidence": 0.4,
+      "kind": "example",
+      "path": "examples/naval/naval.py",
+      "quote": "    flag_value=\"moored\",\n    default=True,",
+      "reason": "CHANGES.rst documents the new flag_value convention: defaults for flag_value options must be the desired value, not True. With this option's inferred STRING type, default=True resolves to the string 'True', so the default mine is echoed as 'True' rather than 'moored'. Use default=\"moored\" so the documented default (moored) is actually selected.",
+      "suggested_change": "Change default=True to default=\"moored\".",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 57,
+      "line_end": 58
+    }
+  ]
+}

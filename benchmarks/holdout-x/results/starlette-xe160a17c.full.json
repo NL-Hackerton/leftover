@@ -1,0 +1,31 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "full",
+  "intent": "Add a TestClient test asserting duplicated request headers are forwarded as separate entries.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 182895,
+    "completion_tokens": 1747,
+    "seconds": 22.2
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "starlette/testclient.py",
+      "quote": "        headers += [\n            (key.lower().encode(), value.encode())\n            for key, value in request.headers.items()\n        ]",
+      "reason": "The new test sends two `x-token` headers and expects both to reach the ASGI scope. `httpx.Headers.items()` collapses duplicate headers into a single comma-joined value, so the transport must iterate over `request.headers.multi_items()` instead to keep each duplicated header separate.",
+      "suggested_change": "iterate over request.headers.multi_items() instead of request.headers.items()",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 226,
+      "line_end": 229
+    }
+  ]
+}

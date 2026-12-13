@@ -1,0 +1,45 @@
+{
+  "case": "starlette-fd662b17",
+  "strategy": "bm25",
+  "intent": "Find locations not yet updated for the new BaseUser.identity property.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 21517,
+    "completion_tokens": 1984,
+    "seconds": 19.26
+  },
+  "locations": [
+    {
+      "path": "docs/authentication.md",
+      "quote": "This interface should subclass `BaseUser`, which provides two properties,\nas well as whatever other information your user model includes.\n\n* `.is_authenticated`\n* `.display_name`",
+      "kind": "docs",
+      "reason": "The docs enumerate the properties BaseUser provides; identity was added to BaseUser and its built-in implementations, so it must be listed here too.",
+      "suggested_change": "Change 'two properties' to 'three properties' and add `* `.identity`` to the list.",
+      "confidence": 0.93,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 60,
+      "line_end": 64
+    },
+    {
+      "path": "tests/test_authentication.py",
+      "quote": "def homepage(request: Request) -> JSONResponse:\n    return JSONResponse(\n        {\n            \"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,\n        }\n    )",
+      "kind": "tests",
+      "reason": "test_user_interface now asserts an 'identity' key in the homepage JSON response, but homepage only returns 'authenticated' and 'user', so the endpoint must also return request.user.identity for the updated assertions to pass.",
+      "suggested_change": "Add `\"identity\": request.user.identity,` to the JSONResponse payload.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 51
+    }
+  ]
+}

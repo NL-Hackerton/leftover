@@ -1,0 +1,25 @@
+{
+  "id": "typer-xa2215ebd",
+  "repo": "typer",
+  "commit": "a2215ebdcd50d2010576d492ee0ef89321e8eab3",
+  "parent": "8fe2b8e16e098e1922ec4e12787f53581c90df30",
+  "title": "\ud83d\udc1b Fix highlighting of optional variadic argument metavars (#1508)",
+  "hunks_total": 6,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_rich_utils.py",
+      "line_start": 1,
+      "line_end": 7,
+      "hunk": "@@ -1,9 +1,12 @@\n import sys\n \n+import pytest\n import typer\n import typer.completion\n from typer.testing import CliRunner\n \n+from tests.utils import needs_rich\n+\n runner = CliRunner()"
+    },
+    {
+      "path": "tests/test_rich_utils.py",
+      "line_start": 101,
+      "line_end": 105,
+      "hunk": "@@ -101,6 +104,37 @@ def test_rich_markup_import_regression():\n     assert \"BAR\" in result.stdout\n \n \n+@needs_rich\n+@pytest.mark.parametrize(\"input_text\", [\"[ARGS]\", \"[ARGS]...\"])\n+def test_metavar_highlighter(input_text: str):\n+    \"\"\"\n+    Test that the MetavarHighlighter works correctly.\n+    cf PR 1508\n+    \"\"\"\n+    from typer.rich_utils import (\n+        STYLE_METAVAR_SEPARATOR,\n+        Text,\n+        _get_rich_console,\n+        metavar_highlighter,\n+    )\n+\n+    console = _get_rich_console()\n+\n+    text = Text(input_text)\n+    highlighted = metavar_highlighter(text)\n+    console.print(highlighted)\n+\n+    # Get the style for each bracket\n+    opening_bracket_style = highlighted.get_style_at_offset(console, 0)\n+    closing_bracket_style = highlighted.get_style_at_offset(console, 5)\n+\n+    # The opening bracket should have metavar_sep style\n+    assert str(opening_bracket_style) == STYLE_METAVAR_SEPARATOR\n+\n+    # The closing bracket should have metavar_sep style (fails before PR 1508 when there are 3 dots)\n+    assert str(closing_bracket_style) == STYLE_METAVAR_SEPARATOR\n+\n+\n def test_make_rich_text_with_ansi_escape_sequences():\n     from typer.rich_utils import Text, _make_rich_text"
+    }
+  ],
+  "diff": "diff --git a/tests/utils.py b/tests/utils.py\nindex 786e570..7eafc6b 100644\n--- a/tests/utils.py\n+++ b/tests/utils.py\n@@ -2,19 +2,22 @@ import re\n import sys\n from os import getenv\n \n import pytest\n from typer._completion_shared import _get_shell_name\n+from typer.core import HAS_RICH\n \n needs_py310 = pytest.mark.skipif(\n     sys.version_info < (3, 10), reason=\"requires python3.10+\"\n )\n \n needs_linux = pytest.mark.skipif(\n     not sys.platform.startswith(\"linux\"), reason=\"Test requires Linux\"\n )\n \n+needs_rich = pytest.mark.skipif(not HAS_RICH, reason=\"Test requires Rich\")\n+\n shell = _get_shell_name()\n needs_bash = pytest.mark.skipif(\n     shell is None or \"bash\" not in shell, reason=\"Test requires Bash\"\n )\n \ndiff --git a/typer/rich_utils.py b/typer/rich_utils.py\nindex e0d4deb..baf71d2 100644\n--- a/typer/rich_utils.py\n+++ b/typer/rich_utils.py\n@@ -119,12 +119,22 @@ class NegativeOptionHighlighter(RegexHighlighter):\n         r\"(^|\\W)(?P<negative_switch>\\-\\w+)(?![a-zA-Z0-9])\",\n         r\"(^|\\W)(?P<negative_option>\\-\\-[\\w\\-]+)(?![a-zA-Z0-9])\",\n     ]\n \n \n+# Highlighter to make [ | ] and <> dim\n+class MetavarHighlighter(RegexHighlighter):\n+    highlights = [\n+        r\"^(?P<metavar_sep>(\\[|<))\",\n+        r\"(?P<metavar_sep>\\|)\",\n+        r\"(?P<metavar_sep>(\\]|>))(\\.\\.\\.)?$\",\n+    ]\n+\n+\n highlighter = OptionHighlighter()\n negative_highlighter = NegativeOptionHighlighter()\n+metavar_highlighter = MetavarHighlighter()\n \n \n def _has_ansi_character(text: str) -> bool:\n     return ANSI_PREFIX in text\n \n@@ -399,20 +409,10 @@ def _print_options_panel(\n         # Required asterisk\n         required: Union[str, Text] = \"\"\n         if param.required:\n             required = Text(REQUIRED_SHORT_STRING, style=STYLE_REQUIRED_SHORT)\n \n-        # Highlighter to make [ | ] and <> dim\n-        class MetavarHighlighter(RegexHighlighter):\n-            highlights = [\n-                r\"^(?P<metavar_sep>(\\[|<))\",\n-                r\"(?P<metavar_sep>\\|)\",\n-                r\"(?P<metavar_sep>(\\]|>)$)\",\n-            ]\n-\n-        metavar_highlighter = MetavarHighlighter()\n-\n         required_rows.append(required)\n         options_rows.append(\n             [\n                 highlighter(\",\".join(opt_long_strs)),\n                 highlighter(\",\".join(opt_short_strs)),\n",
+  "exclude": []
+}

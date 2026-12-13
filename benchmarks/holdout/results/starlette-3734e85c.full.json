@@ -1,0 +1,31 @@
+{
+  "case": "starlette-3734e85c",
+  "strategy": "full",
+  "intent": "Remove usage of the deprecated FileResponse(method=...) parameter; the diff only removes the warning filter and adds a test, leaving the actual caller unchanged.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 181684,
+    "completion_tokens": 1042,
+    "seconds": 15.16
+  },
+  "locations": [
+    {
+      "confidence": 0.97,
+      "kind": "call_site",
+      "path": "starlette/staticfiles.py",
+      "quote": "        method = scope[\"method\"]\n        request_headers = Headers(scope=scope)\n\n        response = FileResponse(\n            full_path, status_code=status_code, stat_result=stat_result, method=method\n        )",
+      "reason": "StaticFiles still forwards the request method into the deprecated FileResponse(method=...) parameter. With the pytest warning filter removed from pyproject.toml, HEAD requests through StaticFiles (e.g. test_staticfiles_head_with_middleware, test_staticfiles_never_read_file_for_head_method) will now raise the DeprecationWarning as an error unless this call stops passing method.",
+      "suggested_change": "Drop the method argument (and the now-unused method variable) from the FileResponse construction; FileResponse already handles HEAD via the ASGI scope in __call__.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 187,
+      "line_end": 192
+    }
+  ]
+}

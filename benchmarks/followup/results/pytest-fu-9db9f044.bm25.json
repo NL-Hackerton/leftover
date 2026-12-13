@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-9db9f044",
+  "strategy": "bm25",
+  "intent": "Remove the legacy Source/compile helpers from _pytest._code and update all callers, tests, and exports to use the simplified Source API.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 31817,
+    "completion_tokens": 20060,
+    "seconds": 216.69
+  },
+  "locations": []
+}

@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-9db9f044",
+  "strategy": "diff_only",
+  "intent": "clean up the internal Source API and update its callers/tests",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 31352,
+    "completion_tokens": 19803,
+    "seconds": 362.5
+  },
+  "locations": [
+    {
+      "path": "testing/code/test_source.py",
+      "quote": "import ast\nimport inspect\nimport linecache\nimport sys\nimport textwrap\nfrom types import CodeType\nfrom typing import Any\nfrom typing import Dict\nfrom typing import Optional",
+      "kind": "tests",
+      "reason": "After the compile/parse-based tests and helpers were removed, `ast`, `CodeType`, and `Optional` are no longer referenced in this file. Remove those imports; `inspect`, `linecache`, `sys`, `textwrap`, `Any`, and `Dict` are still used.",
+      "suggested_change": "Drop `import ast`, `from types import CodeType`, and `from typing import Optional`.",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 4,
+      "line_end": 12
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "case": "flask-28d5a4d7",
+  "strategy": "full",
+  "intent": "JSON",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 4,
+    "prompt_tokens": 279986,
+    "completion_tokens": 4578,
+    "seconds": 77.94
+  },
+  "locations": [
+    {
+      "path": "src/flask/app.py",
+      "quote": "return open(os.path.join(self.root_path, resource), mode)",
+      "kind": "sibling_implementation",
+      "reason": "Flask.open_resource now accepts an `encoding` argument, but the implementation never passes it to `open()`, so text-mode reads ignore the requested encoding. It must forward `encoding` when mode is text (and align the default with the documented utf-8 behavior).",
+      "suggested_change": "return open(os.path.join(self.root_path, resource), mode, encoding=encoding)",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 349,
+      "line_end": 349
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": ":param mode: Open the file in this mode. Only reading is\n            supported, valid values are \"r\" (or \"rt\") and \"rb\".",
+      "kind": "docs",
+      "reason": "The new `encoding` parameter is undocumented on Flask.open_resource; add a `:param encoding:` entry and a `.. versionchanged:: 3.1` note, as done for Blueprint.open_resource.",
+      "suggested_change": "Add `:param encoding:` documentation and a 3.1 versionchanged note.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 339,
+      "line_end": 340
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:",
+      "kind": "sibling_implementation",
+      "reason": "CHANGES.rst says `Flask.open_instance_resource` also takes the new `encoding` parameter, but its signature and docstring were not updated. It needs an `encoding` parameter (text-mode default utf-8) documented alongside `mode`.",
+      "suggested_change": "def open_instance_resource(self, resource: str, mode: str = \"rb\", encoding: str | None = None) -> t.IO[t.AnyStr]:",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 351
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "return open(os.path.join(self.instance_path, resource), mode)",
+      "kind": "sibling_implementation",
+      "reason": "After adding `encoding` to open_instance_resource, the value must be forwarded to `open()` in text mode, mirroring Blueprint.open_resource.",
+      "suggested_change": "if mode == \"rb\": return open(path, mode)\nreturn open(path, mode, encoding=encoding)",
+      "confidence": 0.92,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 361,
+      "line_end": 361
+    }
+  ]
+}

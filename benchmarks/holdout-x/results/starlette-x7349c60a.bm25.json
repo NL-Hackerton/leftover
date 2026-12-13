@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "bm25",
+  "intent": "The change routes exception-group collapsing through starlette._utils.collapse_excgroups, but that helper is never added to _utils.py; it must be defined there (with a guarded BaseExceptionGroup import for Python < 3.11) or both middleware/base.py and tests/middleware/test_wsgi.py will fail to import.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21681,
+    "completion_tokens": 8387,
+    "seconds": 137.79
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "    async def __aexit__(self, *args: typing.Any) -> typing.Union[None, bool]:\n        await self.entered.close()\n        return None",
+      "kind": "tests",
+      "reason": "Both starlette/middleware/base.py and tests/middleware/test_wsgi.py now import collapse_excgroups from starlette._utils, but _utils.py does not define it. Add the collapse_excgroups context manager here, including a guarded import of BaseExceptionGroup for Python < 3.11 so the module keeps working when the exceptiongroup backport is not installed.",
+      "suggested_change": "@contextlib.contextmanager\ndef collapse_excgroups() -> typing.Generator[None, None, None]:\n    try:\n        yield\n    except BaseException as exc:\n        while isinstance(exc, BaseExceptionGroup) and len(exc.exceptions) == 1:\n            exc = exc.exceptions[0]\n        raise exc\n\nwith a guarded BaseExceptionGroup import for Python < 3.11.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 66,
+      "line_end": 68
+    }
+  ]
+}

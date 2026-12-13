@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-8436d695",
+  "strategy": "bm25",
+  "intent": "Introduce PytestRemovedIn7Warning/PytestRemovedIn8Warning and turn PytestRemovedIn7Warning into errors by default.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 27488,
+    "completion_tokens": 25336,
+    "seconds": 233.79
+  },
+  "locations": [
+    {
+      "path": "testing/deprecated_test.py",
+      "quote": "    result = pytester.runpytest(\"-k=-test_two\", threepass)",
+      "kind": "tests",
+      "reason": "MINUS_K_DASH is now a PytestRemovedIn7Warning, and PytestRemovedIn7Warning is turned into an error during collection. The equivalent -k test in test_mark.py was updated to pass -Wignore::pytest.PytestRemovedIn7Warning; this test needs the same treatment, otherwise the run ends in INTERNALERROR instead of exercising the deprecation.",
+      "suggested_change": "    result = pytester.runpytest(\"-Wignore::pytest.PytestRemovedIn7Warning\", \"-k=-test_two\", threepass)",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 63,
+      "line_end": 63
+    },
+    {
+      "path": "testing/deprecated_test.py",
+      "quote": "    result = pytester.runpytest(\"-k\", \"test_two:\", threepass)",
+      "kind": "tests",
+      "reason": "MINUS_K_COLON is now a PytestRemovedIn7Warning, which is an error by default during collection. The same -k expression test in test_mark.py and test_terminal.py was given -Wignore::pytest.PytestRemovedIn7Warning; this one was missed.",
+      "suggested_change": "    result = pytester.runpytest(\"-Wignore::pytest.PytestRemovedIn7Warning\", \"-k\", \"test_two:\", threepass)",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 75,
+      "line_end": 75
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "bm25",
+  "intent": "sponsor images switched to site-relative paths",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21663,
+    "completion_tokens": 1688,
+    "seconds": 21.11
+  },
+  "locations": [
+    {
+      "path": "scripts/docs.py",
+      "quote": "{% for sponsor in sponsors.keystone -%}\n<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>",
+      "kind": "docs",
+      "reason": "sponsors.yml is also rendered into README.md through index_sponsors_template, and README is displayed on GitHub where root-relative paths like /img/sponsors/x.png resolve to github.com/img/... instead of the FastAPI site. The README generation must prefix the site base URL (or otherwise keep absolute URLs) now that sponsor.img values are relative. The docs site templates (docs/en/docs/index.md, fastapi-people.md) are fine because they render at the site root.",
+      "suggested_change": "Convert sponsor.img to an absolute https://fastapi.tiangolo.com URL when rendering the README template.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 313,
+      "line_end": 314
+    }
+  ]
+}

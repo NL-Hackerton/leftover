@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "diff_only",
+  "intent": "",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 44272,
+    "completion_tokens": 32704,
+    "seconds": 488.71
+  },
+  "locations": [
+    {
+      "path": "black.py",
+      "quote": "        if self.leaves[0].lineno == self.leaves[-1].lineno:\n            for comment in self.comments.get(id(self.leaves[-1]), []):",
+      "kind": "tests",
+      "reason": "The new check assumes the type: ignore comment hangs off the very last leaf. Black can append synthetic leaves after the real one (an invisible RPAR with lineno 0, or a trailing comma inserted for imports/definitions), in which case the comment is attached to the preceding real leaf and this check misses it, so the long line is still split. contains_uncollapsable_type_comments already normalizes away trailing commas and invisible RPARs before looking for type comments; contains_unsplittable_type_ignore needs the same normalization and should compare against that real leaf's lineno.",
+      "suggested_change": "Last real leaf normalization",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1343,
+      "line_end": 1344
+    }
+  ]
+}

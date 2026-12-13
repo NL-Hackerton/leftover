@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "full",
+  "intent": "check",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 974997,
+    "completion_tokens": 25674,
+    "seconds": 354.95
+  },
+  "locations": []
+}

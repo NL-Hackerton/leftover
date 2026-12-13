@@ -1,0 +1,31 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "bm25",
+  "intent": "The new test expects duplicate request headers to reach the ASGI scope as separate entries, but the transport builds scope headers from httpx Headers.items(), which collapses duplicates through __getitem__ (comma-joined).",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21706,
+    "completion_tokens": 18487,
+    "seconds": 140.62
+  },
+  "locations": [
+    {
+      "path": "starlette/testclient.py",
+      "quote": "request.headers.items()",
+      "kind": "call_site",
+      "reason": "The ASGI scope headers are built from httpx Headers.items(), which groups repeated header names into one comma-separated value via __getitem__. To satisfy test_with_duplicate_headers, this must preserve each duplicate pair (e.g. request.headers.multi_items() or request.headers.raw).",
+      "suggested_change": "request.headers.multi_items()",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 228,
+      "line_end": 228
+    }
+  ]
+}

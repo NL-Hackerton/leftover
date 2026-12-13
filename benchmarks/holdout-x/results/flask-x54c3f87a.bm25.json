@@ -1,0 +1,31 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "bm25",
+  "intent": "The diff only records a changelog entry claiming the `FlaskCliRunner.invoke` type hint was fixed, but the actual signature still uses `Any` and suppresses typing.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22343,
+    "completion_tokens": 1176,
+    "seconds": 26.67
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:",
+      "kind": "types",
+      "reason": "This is the `cli_runner.invoke` type hint the changelog entry says was fixed. It still types `cli` and `args` as `Any` and suppresses checking with `# type: ignore`; it should be updated to match Click's `CliRunner.invoke` signature (e.g. `cli: BaseCommand`, `args: str | Sequence[str] | None`) and the ignore removed.",
+      "suggested_change": "    def invoke(\n        self,\n        cli: BaseCommand,\n        args: str | cabc.Sequence[str] | None = None,\n        **kwargs: t.Any,\n    ) -> t.Any:",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 274,
+      "line_end": 276
+    }
+  ]
+}

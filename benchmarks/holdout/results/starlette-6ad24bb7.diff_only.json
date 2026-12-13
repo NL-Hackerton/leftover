@@ -1,0 +1,59 @@
+{
+  "case": "starlette-6ad24bb7",
+  "strategy": "diff_only",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 31783,
+    "completion_tokens": 5588,
+    "seconds": 50.12
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "_HOST_RE = re.compile(r\"^([a-z0-9._~%!$&'()*+,;=-]+|\\[[a-f0-9]*:[a-f0-9.:]+\\])(?::[0-9]+)?$\", re.IGNORECASE)",
+      "kind": "call_site",
+      "reason": "The change introduces `_HOST_RE` here and both `trustedhost.py` and `datastructures.py` now import and call `parse_host_header` from `starlette._utils`, but that function is never defined. It must be added here, using `_HOST_RE` to validate the Host header and returning the host portion (bracketed IPv6 literal kept, port stripped) or `None`.",
+      "suggested_change": "def parse_host_header(value: str) -> str | None:\n    match = _HOST_RE.fullmatch(value)\n    return match.group(1) if match else None",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 35,
+      "line_end": 35
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool",
+      "kind": "call_site",
+      "reason": "`URL.__init__` now calls `parse_host_header(host_header)`, but this module never imports it. Add `from starlette._utils import parse_host_header` (alphabetically before the `starlette.concurrency` import).",
+      "suggested_change": "from starlette._utils import parse_host_header",
+      "confidence": 0.99,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 9
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "import re\nfrom collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "kind": "call_site",
+      "reason": "`_HOST_RE` was moved to `starlette/_utils.py`, so `re` is no longer used anywhere in this module; the import should be removed.",
+      "suggested_change": "from collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 4
+    }
+  ]
+}

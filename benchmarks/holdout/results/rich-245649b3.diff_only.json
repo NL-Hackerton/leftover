@@ -1,0 +1,31 @@
+{
+  "case": "rich-245649b3",
+  "strategy": "diff_only",
+  "intent": "Add missing period to the final FAQ sentence, matching the punctuation cleanup applied to the heading.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2074,
+    "completion_tokens": 11717,
+    "seconds": 288.37
+  },
+  "locations": [
+    {
+      "path": "FAQ.md",
+      "quote": "You will get good results if you stick to emoji released on or before version 9 of the Unicode database,",
+      "kind": "sibling_implementation",
+      "reason": "The punctuation change fixes a heading that lacked a terminal period; the last paragraph of the same FAQ still ends with a comma instead of a period, leaving the punctuation cleanup incomplete.",
+      "suggested_change": "Replace the trailing comma with a period.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 77,
+      "line_end": 77
+    }
+  ]
+}

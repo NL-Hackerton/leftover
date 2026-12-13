@@ -1,0 +1,23 @@
+{
+  "id": "fastapi-4cafad58",
+  "repo": "fastapi",
+  "commit": "4cafad584d5eb4cff0ace66f25b6b9a461d6fa6f",
+  "parent": "dd17e4f723a23854cfe4b9b6258e31efd86ea523",
+  "title": "\ud83d\udd27 Update sponsors: add TutorCruncher (#15947)",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "README.md",
+      "line_start": 67,
+      "line_end": 71,
+      "hunk": "@@ -67,6 +67,7 @@ The key features are:\n <a href=\"https://www.permit.io/blog/implement-authorization-in-fastapi?utm_source=github&utm_medium=referral&utm_campaign=fastapi\" target=\"_blank\" title=\"Fine-Grained Authorization for FastAPI\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/permit.png\"></a>\n <a href=\"https://dribia.com/en/\" target=\"_blank\" title=\"Dribia - Data Science within your reach\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/dribia.png\"></a>\n <a href=\"https://www.bairesdev.com/\" target=\"_blank\" title=\"BairesDev | Nearshore Software Development & Staff Augmentation Company\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/bairesdev.svg\"></a>\n+<a href=\"https://tutorcruncher.com/?utm_source=fastapi\" target=\"_blank\" title=\"TutorCruncher\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/tutorcruncher.png\"></a>\n \n <!-- /sponsors -->"
+    }
+  ],
+  "diff": "diff --git a/docs/en/data/sponsors.yml b/docs/en/data/sponsors.yml\nindex 12b812c2..f2e5df57 100644\n--- a/docs/en/data/sponsors.yml\n+++ b/docs/en/data/sponsors.yml\n@@ -52,10 +52,13 @@ silver:\n     title: Dribia - Data Science within your reach\n     img: /img/sponsors/dribia.png\n   - url: https://www.bairesdev.com/\n     title: \"BairesDev | Nearshore Software Development & Staff Augmentation Company\"\n     img: /img/sponsors/bairesdev.svg\n+  - url: https://tutorcruncher.com/?utm_source=fastapi\n+    title: TutorCruncher\n+    img: /img/sponsors/tutorcruncher.png\n bronze:\n   # - url: https://testdriven.io/courses/tdd-fastapi/\n   #   title: Learn to build high-quality web apps with best practices\n   #   img: /img/sponsors/testdriven.svg\n   - url: https://www.testmu.ai/?utm_source=fastapi&utm_medium=partner&utm_campaign=sponsor&utm_term=opensource&utm_content=webpage\ndiff --git a/docs/en/data/sponsors_badge.yml b/docs/en/data/sponsors_badge.yml\nindex d35a4b19..d2fd7029 100644\n--- a/docs/en/data/sponsors_badge.yml\n+++ b/docs/en/data/sponsors_badge.yml\n@@ -47,5 +47,6 @@ logins:\n   - railwayapp\n   - subtotal\n   - requestly\n   - greptileai\n   - talorelowen\n+  - tutorcruncher\n",
+  "exclude": [
+    "docs/[a-df-z]*/**",
+    "docs/e[a-mo-z]*/**",
+    "docs_src/**"
+  ]
+}

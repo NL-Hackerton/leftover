@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leftover audit · click</title><style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}.filters{margin:8px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filters button.on{border-color:var(--acc);color:var(--acc)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.f h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-right:6px;border:1px solid var(--line)}
+.verified{color:var(--ok);border-color:var(--ok)}.partial{color:var(--warn);border-color:var(--warn)}.unverified{color:var(--bad);border-color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:8px;overflow:hidden}.side .h{background:#1f2630;padding:6px 10px;font-size:13px;color:var(--muted)}
+.side pre{margin:0;padding:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+p.why{margin:6px 0}p.fix{margin:6px 0;color:var(--muted)}
+</style></head><body><main>
+<h1>Leftover audit · click</h1>
+<div class="sub">Documentation that contradicts the code, found by reading the whole repository in one SubQ Savant request.</div>
+<div class="stats">
+<div class="stat"><b>349,282</b><span>prompt tokens, one request</span></div>
+<div class="stat"><b>169</b><span>files in context (55 docs)</span></div>
+<div class="stat"><b>7</b><span>verified drifts (both quotes found)</span></div>
+<div class="stat"><b>850s</b><span>wall time · subq-savant-1.4</span></div>
+</div>
+<div class="filters"><button class="on" data-s="all">All 7</button><button data-s="verified">Verified 7</button><button data-s="partial">Partial 0</button><button data-s="unverified">Unverified 0</button></div>
+<section class="f" data-s="verified">
+<h2>D001 · Click&#x27;s argument parser is described as optparse-based</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/why.md#L37-L37">docs/why.md:37</a></div><pre>Click is internally based on `optparse` instead of `argparse`.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/core.py#L1593-L1597">src/click/core.py:1593</a></div><pre># Treat tokens as a stack, with the first token at the top.
+        tokens = list(reversed(args))
+
+        while tokens:
+            token = tokens.pop()</pre></div></div>
+<p class="why">The documentation says Click&#x27;s parser is internally based on optparse, but the shipped implementation has its own token scanner and no longer uses the old optparse-derived parser.</p><p class="fix">Fix: Replace the optparse-based explanation with a description of Click&#x27;s own parser.</p></section><section class="f" data-s="verified">
+<h2>D002 · Locale documentation promises a RuntimeError that the implementation no longer raises</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/unicode-support.md#L60-L60">docs/unicode-support.md:60</a></div><pre>If Click encounters such an environment it will prevent further execution to force you to set a locale.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/_compat.py#L53-L55">src/click/_compat.py:53</a></div><pre>rv = getattr(stream, &quot;encoding&quot;, None) or sys.getdefaultencoding()
+    if is_ascii_encoding(rv):
+        return &quot;utf-8&quot;</pre></div></div>
+<p class="why">The docs say Click aborts on an ASCII-configured environment, but the implementation handles an ASCII stream encoding by falling back to UTF-8 instead of preventing execution.</p><p class="fix">Fix: Remove the RuntimeError description and document the UTF-8 fallback behavior.</p></section><section class="f" data-s="verified">
+<h2>D004 · Shell completion source variable is documented as foo_bar but implemented as prog_name</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/shell-completion.md#L212-L212">docs/shell-completion.md:212</a></div><pre>`foo_bar` - The name of the executable being completed.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/shell_completion.py#L335-L335">src/click/shell_completion.py:335</a></div><pre>&quot;prog_name&quot;: self.prog_name,</pre></div></div>
+<p class="why">The source template documentation lists foo_bar, but ShellComplete.source_vars provides prog_name; custom templates using foo_bar would fail formatting.</p><p class="fix">Fix: Rename the documented template variable to prog_name, or add a foo_bar key to source_vars.</p></section><section class="f" data-s="verified">
+<h2>D005 · Multi-character short option names are documented as unsupported although the parser accepts them</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/options.md#L272-L272">docs/options.md:272</a></div><pre>Multi-character short option names are not supported. An argument like `-dbg` is interpreted as the combination of `-d`, `-b`, and `-g`, so Click reports `No such option: -d` if `-d` is not declared.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/core.py#L1522-L1524">src/click/core.py:1522</a></div><pre># --a is a long opt, -ab is a long opt with a short prefix
+                        opt_prefixes.add(prefix)
+                        long_opts[name] = param</pre></div></div>
+<p class="why">The parser explicitly treats a declared token like -ab as a long option with a short prefix, so a declared multi-character short option is matched as a whole before short-option bundling is attempted.</p><p class="fix">Fix: Document that declared multi-character short options are supported, and describe bundling only for undeclared combinations.</p></section><section class="f" data-s="verified">
+<h2>D006 · Boolean environment variables are documented as deactivating on unrecognized values, but they fail conversion</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/options.md#L707-L707">docs/options.md:707</a></div><pre>Any other value is interpreted as deactivating the flag</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/types.py#L844-L846">src/click/types.py:844</a></div><pre>normalized = self.str_to_bool(value)
+        if normalized is None:
+            self.fail(</pre></div></div>
+<p class="why">For boolean flags, the environment-variable value is passed through to BoolParamType.convert; an unrecognized value is not treated as false, it raises a BadParameter instead.</p><p class="fix">Fix: Document that unrecognized boolean environment values are rejected, or change the implementation to deactivate the flag.</p></section><section class="f" data-s="verified">
+<h2>D007 · default_map is documented as suppressing prompting, but it still prompts</h2>
+<span class="tag verified">verified</span><span class="tag">behavior</span><span class="tag">medium</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/prompts.md#L130-L131">docs/prompts.md:130</a></div><pre>However, this overrides the prompting mechanism, so that the user does not get the
+option to change the value interactively.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/core.py#L4218-L4224">src/click/core.py:4218</a></div><pre>elif (
+            (value is UNSET or source &gt;= ParameterSource.DEFAULT_MAP)
+            and self.prompt is not None
+            and (self.required or self.prompt_required)
+            and not ctx.resilient_parsing
+        ):
+            value = self.prompt_for_value(ctx)</pre></div></div>
+<p class="why">A value from default_map has ParameterSource.DEFAULT_MAP, which satisfies the prompt condition; the user is still prompted, with the mapped value as the default. Only environment-sourced values suppress the prompt.</p><p class="fix">Fix: Clarify that environment variables suppress prompting while default_map still prompts, or change the source check.</p></section><section class="f" data-s="verified">
+<h2>D003 · FileError documentation names the removed FileType class</h2>
+<span class="tag verified">verified</span><span class="tag">renamed_or_removed</span><span class="tag">low</span>
+<div class="pair"><div class="side"><div class="h">Documentation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/exceptions.md#L109-L110">docs/exceptions.md:109</a></div><pre>{exc}`FileError` this is an error that is raised by the
+  {class}`FileType` if Click encounters issues opening the file.</pre></div>
+<div class="side"><div class="h">Implementation · <a href="https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/types.py#L886-L886">src/click/types.py:886</a></div><pre>class File(ParamType[t.IO[t.Any]]):</pre></div></div>
+<p class="why">The documented class name FileType does not exist; the file-opening parameter type is implemented as File.</p><p class="fix">Fix: Change {class}`FileType` to {class}`File`.</p></section>
+</main><script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+const s=b.dataset.s;document.querySelectorAll('.f').forEach(f=>f.style.display=(s==='all'||f.dataset.s===s)?'':'none');});
+</script></body></html>

@@ -1,0 +1,21 @@
+{
+  "id": "rich-x720800e6",
+  "repo": "rich",
+  "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+  "parent": "4037906f2be2d07f864687ef324da2abdf2028b9",
+  "title": "fix tab size issue",
+  "hunks_total": 4,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "rich/text.py",
+      "line_start": 819,
+      "line_end": 825,
+      "hunk": "@@ -819,7 +819,9 @@ class Text(JupyterMixin):\n             return\n         if tab_size is None:\n             tab_size = self.tab_size\n-        assert tab_size is not None\n+        if tab_size is None:\n+            tab_size = 8\n+\n         result = self.blank_copy()\n \n         new_text: List[Text] = []"
+    }
+  ],
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 58a01845..89843c0a 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -3,10 +3,16 @@\n All notable changes to this project will be documented in this file.\n \n The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\n and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n \n+## [13.5.2] - 2023-08-01\n+\n+### Fixed\n+\n+- Fixed Text.expand_tab assertion error\n+\n ## [13.5.1] - 2023-07-31\n \n ### Fixed\n \n - Fix tilde character (`~`) not included in link regex when printing to console https://github.com/Textualize/rich/issues/3057\n@@ -1986,10 +1992,11 @@ Major version bump for a breaking change to `Text.stylize signature`, which corr\n \n ### Added\n \n - First official release, API still to be stabilized\n \n+[13.5.2]: https://github.com/textualize/rich/compare/v13.5.1...v13.5.2\n [13.5.1]: https://github.com/textualize/rich/compare/v13.5.0...v13.5.1\n [13.5.0]: https://github.com/textualize/rich/compare/v13.4.2...v13.5.0 \n [13.4.2]: https://github.com/textualize/rich/compare/v13.4.1...v13.4.2  \n [13.4.1]: https://github.com/textualize/rich/compare/v13.4.0...v13.4.1  \n [13.4.0]: https://github.com/textualize/rich/compare/v13.3.5...v13.4.0  \ndiff --git a/pyproject.toml b/pyproject.toml\nindex 4b75a7e8..53664661 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -1,10 +1,10 @@\n [tool.poetry]\n name = \"rich\"\n homepage = \"https://github.com/Textualize/rich\"\n documentation = \"https://rich.readthedocs.io/en/latest/\"\n-version = \"13.5.1\"\n+version = \"13.5.2\"\n description = \"Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal\"\n authors = [\"Will McGugan <willmcgugan@gmail.com>\"]\n license = \"MIT\"\n readme = \"README.md\"\n classifiers = [\n",
+  "exclude": [
+    "README.*.md"
+  ]
+}

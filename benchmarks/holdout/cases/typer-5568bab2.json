@@ -1,0 +1,19 @@
+{
+  "id": "typer-5568bab2",
+  "repo": "typer",
+  "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+  "parent": "8c70d4987284a37ca6c418297af0210dc01ed5ac",
+  "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "typer/core.py",
+      "line_start": 667,
+      "line_end": 677,
+      "hunk": "@@ -667,11 +667,16 @@ class TyperOption(_click.Parameter):\n         )\n \n     def value_from_envvar(self, ctx: _click.Context) -> Any:\n+        # TODO: clean up\n         rv = self.resolve_envvar_value(ctx)\n \n         # Absent environment variable or an empty string is interpreted as unset.\n         if rv is None:\n             return None\n+\n+        if self.nargs != 1 or self.multiple:\n+            return self.type.split_envvar_value(rv)\n+\n         return rv\n \n     def resolve_envvar_value(self, ctx: _click.Context) -> str | None:"
+    }
+  ],
+  "diff": "diff --git a/tests/test_others.py b/tests/test_others.py\nindex b1ca840..d2cc869 100644\n--- a/tests/test_others.py\n+++ b/tests/test_others.py\n@@ -323,11 +323,11 @@ def test_empty_list_default_generator():\n \n     result = runner.invoke(app)\n     assert \"[]\" in result.output\n \n \n-def test_option_uses_envvar_when_required():\n+def test_option_envvar():\n     app = typer.Typer()\n \n     @app.command()\n     def main(user: Annotated[str, typer.Option(envvar=\"ME\")]):\n         print(f\"Hello {user}\")\n@@ -335,10 +335,24 @@ def test_option_uses_envvar_when_required():\n     result = runner.invoke(app, env={\"ME\": \"rick\"})\n     assert result.exit_code == 0\n     assert \"Hello rick\" in result.output\n \n \n+def test_option_envvar_list():\n+    app = typer.Typer()\n+\n+    @app.command()\n+    def main(users: Annotated[list[str], typer.Option(envvar=\"ME\")]):\n+        for u in users:\n+            print(f\"Hello {u}\")\n+\n+    result = runner.invoke(app, env={\"ME\": \"rick morty\"})\n+    assert result.exit_code == 0\n+    assert \"Hello rick\" in result.output\n+    assert \"Hello morty\" in result.output\n+\n+\n def test_completion_argument():\n     file_path = Path(__file__).parent / \"assets/completion_argument.py\"\n     result = subprocess.run(\n         [sys.executable, \"-m\", \"coverage\", \"run\", str(file_path), \"E\"],\n         capture_output=True,\n",
+  "exclude": []
+}

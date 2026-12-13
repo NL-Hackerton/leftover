@@ -1,0 +1,59 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "full",
+  "intent": "The new test requires ServerSentEvent to reject newline characters in the `event` and `id` fields with the message `SSE '<field>' must be a single line`, but the current implementation in fastapi/sse.py only validates that `id` has no null characters and doesn't validate `event` at all.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 1021643,
+    "completion_tokens": 1893,
+    "seconds": 43.22
+  },
+  "locations": [
+    {
+      "confidence": 5,
+      "kind": "other",
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "reason": "The test expects newline rejection for both `event` and `id` with the message \"SSE '<field>' must be a single line\". This validator only rejects nulls in `id`; it must be generalized into a single-line validator (rejecting \\n, \\r) applied to both fields with the expected message.",
+      "suggested_change": "Replace `_check_id_no_null` with a shared validator, e.g. `def _check_single_line(field: str, v: str | None) -> str | None:` that raises `ValueError(f\"SSE '{field}' must be a single line\")` when the value contains newline characters, still rejecting nulls for `id`, and apply it to both `event` and `id`.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "confidence": 5,
+      "kind": "other",
+      "path": "fastapi/sse.py",
+      "quote": "    event: Annotated[\n        str | None,\n        Doc(",
+      "reason": "The `event` field has no validator, so `ServerSentEvent(data=\"test\", event=\"first\\nsecond\")` won't raise, failing the new parametrized test for `event`.",
+      "suggested_change": "Add the single-line `AfterValidator` to the `event` field annotation, and document the single-line constraint in its Doc.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 87,
+      "line_end": 89
+    },
+    {
+      "confidence": 5,
+      "kind": "other",
+      "path": "fastapi/sse.py",
+      "quote": "    id: Annotated[\n        str | None,\n        AfterValidator(_check_id_no_null),",
+      "reason": "`id` currently only rejects null characters; a value like \"first\\nsecond\" is accepted, failing the new test for `id`.",
+      "suggested_change": "Use the generalized single-line validator here (keeping the null rejection) and update the Doc to mention that it must be a single line.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 98,
+      "line_end": 100
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "click-becbde5c",
+  "strategy": "full",
+  "intent": "The tests added by this change assert that echo_via_pager and get_pager_file leave the underlying stream open, but no source change implements that. MaybeStripAnsi is a TextIOWrapper that takes ownership of the buffer it wraps; when it is closed or finalized it closes the real pager/std stream.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 292424,
+    "completion_tokens": 7341,
+    "seconds": 92.94
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "    def write(self, text: str) -> int:\n        if not self.color:\n            text = strip_ansi(text)\n        return super().write(text)",
+      "kind": "types",
+      "reason": "MaybeStripAnsi must stop owning the wrapped stream: add a close/__del__ override that flushes (or detaches) instead of closing, otherwise the TextIOWrapper's finalizer closes the std stream and the new tests/test_testing.py::test_with_echo_via_pager and the updated test_termui.py nullpager test fail with the closed-file error from #3449.",
+      "suggested_change": "Override close() (and rely on it from __del__) to only flush, or detach the buffer in get_pager_file's finally, so the wrapped stream is left open.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 396
+    }
+  ]
+}

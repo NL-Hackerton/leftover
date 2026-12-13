@@ -1,0 +1,31 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "bm25",
+  "intent": "The HEAD default changed to True, so the docstring must no longer say it defaults to False.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22499,
+    "completion_tokens": 1381,
+    "seconds": 24.61
+  },
+  "locations": [
+    {
+      "path": "httpx/_api.py",
+      "quote": "The\n    `HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "kind": "docs",
+      "reason": "The HEAD default changed to True, so the docstring must no longer say it defaults to False.",
+      "suggested_change": "Remove the note that HEAD differs by defaulting `allow_redirects` to False, or update it to reflect the new True default.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 238,
+      "line_end": 240
+    }
+  ]
+}

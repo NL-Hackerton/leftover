@@ -1,0 +1,16 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "full",
+  "intent": "Find locations that must also change for the socket-closing fix",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 825851,
+    "completion_tokens": 44815,
+    "seconds": 622.75
+  },
+  "locations": []
+}

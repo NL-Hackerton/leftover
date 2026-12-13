@@ -1,0 +1,101 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "bm25",
+  "intent": "Migrate HTTPX's internal dispatch layer to httpcore transports and the httpcore byte-stream/exception interfaces, removing the old _dispatch abstractions.",
+  "score": {
+    "held_out": 70,
+    "found": 1,
+    "predictions": 6,
+    "verified": 6,
+    "matching": 1,
+    "prompt_tokens": 63249,
+    "completion_tokens": 24491,
+    "seconds": 346.03
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "kind": "other",
+      "reason": "`_dispatch.base` is deleted by this change, so this TYPE_CHECKING import must be removed or repointed.",
+      "suggested_change": "Remove this import; no AsyncDispatcher type is needed after the httpcore transport migration.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 58,
+      "line_end": 58
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "        except HTTPError as exc:\n            # Add the original request to any HTTPError unless\n            # there'a already a request attached in the case of\n            # a ProxyError.\n            if exc._request is None:\n                exc._request = request\n            raise",
+      "kind": "other",
+      "reason": "httpcore exceptions are now exposed directly (ConnectTimeout, NetworkError, ProxyError, etc.) and are not subclasses of httpx.HTTPError; this handler in both Client and AsyncClient will not catch transport errors and expects an `_request` attribute that httpcore exceptions may not have.",
+      "suggested_change": "Catch the relevant httpcore exception types and attach the request in a way that works for them, or wrap them in HTTPError consistently.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 721,
+      "line_end": 727
+    },
+    {
+      "path": "httpx/_transports/urllib3.py",
+      "quote": "        default_port = {b\"http\": 80, \"https\": 443}.get(scheme)",
+      "kind": "other",
+      "reason": "`scheme` is bytes from URL.raw; the dict mixes bytes and str keys, so https never matches its default port.",
+      "suggested_change": "Use byte keys consistently, e.g. `{b\"http\": 80, b\"https\": 443}.get(scheme)`.",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 72,
+      "line_end": 72
+    },
+    {
+      "path": "httpx/_transports/urllib3.py",
+      "quote": "        headers = list(conn.headers.items())\n        response_stream = IteratorStream(\n            iterator=response_bytes(), close_func=conn.release_conn\n        )\n        return (b\"HTTP/1.1\", status_code, conn.reason, headers, response_stream)",
+      "kind": "other",
+      "reason": "The httpcore transport interface returns byte header pairs and a byte reason phrase; urllib3 yields str header names/values and conn.reason is str.",
+      "suggested_change": "Encode header names/values and the reason phrase to bytes before returning the transport response tuple.",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 113,
+      "line_end": 117
+    },
+    {
+      "path": "docs/advanced.md",
+      "quote": "The default behavior is to raise a `TimeoutException` after 5 seconds of\nnetwork inactivity.",
+      "kind": "docs",
+      "reason": "`TimeoutException` was removed from httpx in this change; the docs still reference it as the default timeout error.",
+      "suggested_change": "Refer to one of the remaining timeout exceptions (e.g. `ConnectTimeout`, `ReadTimeout`) or a generic timeout error.",
+      "confidence": 0.9,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 332,
+      "line_end": 333
+    },
+    {
+      "path": "docs/environment_variables.md",
+      "quote": "TRACE [2019-11-06 19:18:56] httpx._dispatch.connection_pool - acquire_connection origin=Origin(scheme='https' host='google.com' port=443)",
+      "kind": "docs",
+      "reason": "This trace example, and the other `_dispatch` lines in the same block, reference modules deleted by the change.",
+      "suggested_change": "Update the trace example to the current httpcore/httpx internals, or remove the stale internal module names.",
+      "confidence": 0.75,
+      "id": "L006",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 43,
+      "line_end": 43
+    }
+  ]
+}

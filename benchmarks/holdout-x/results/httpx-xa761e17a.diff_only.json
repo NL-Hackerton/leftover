@@ -1,0 +1,27 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "diff_only",
+  "intent": "The diff broadens `codes.is_redirect` to all 3xx codes and adds `is_informational`/`is_success`, but `Response.raise_for_status()` in `_models.py` still early-returns for anything that is not an error (1xx/3xx would not raise, contradicting the new tests).",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 24591,
+    "completion_tokens": 29393,
+    "seconds": 535.0
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "        if not self.is_error:",
+      "kind": "types",
+      "reason": "It must become `if self.is_success:` so that informational and redirect responses raise `HTTPStatusError` as the added tests expect.",
+      "suggested_change": "        if self.is_success:",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

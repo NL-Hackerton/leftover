@@ -1,0 +1,27 @@
+{
+  "case": "click-5fc3423a",
+  "strategy": "bm25",
+  "intent": "Find files needing changes to complete the diff",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 27001,
+    "completion_tokens": 20516,
+    "seconds": 379.42
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "            if kwargs:\n                ctx.params.update(kwargs)\n\n            with ctx:\n                return ctx.invoke(callback, **ctx.params)",
+      "kind": "call_site",
+      "reason": "Context.invoke forwards the invoked command's parameter map directly to the callback. That map can still contain the UNSET sentinel for options that were not supplied and have no default (e.g. a plain optional option), which is exactly what the newly added test asserts must become None. The sentinel must be normalized to None before the callback is invoked.",
+      "suggested_change": "Normalize UNSET values in ctx.params to None before passing them to ctx.invoke(callback, ...).",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

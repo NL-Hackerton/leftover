@@ -1,0 +1,31 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "bm25",
+  "intent": "The change introduces the reference target `exception-handling-exit-codes` in docs/command-line-reference.md, but no matching label exists anywhere in the documentation, so the `{ref}` will fail to resolve.",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 20299,
+    "completion_tokens": 3064,
+    "seconds": 33.44
+  },
+  "locations": [
+    {
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?",
+      "kind": "docs",
+      "reason": "This is the section that documents Click's exit-code behavior (exit codes from ClickException.exit_code, Abort, and success), so the `(exception-handling-exit-codes)=` label referenced by the new cross-link must be added immediately before this heading. Without it the `{ref}` in command-line-reference.md has no target.",
+      "suggested_change": "(exception-handling-exit-codes)=\nWhere are Errors Handled?",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 10
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "diff_only",
+  "intent": "Add validation tests ensuring ServerSentEvent rejects newlines in single-line SSE fields (event, id).",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 3404,
+    "completion_tokens": 4542,
+    "seconds": 38.79
+  },
+  "locations": []
+}

@@ -1,0 +1,55 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "diff_only",
+  "intent": "add file-like pager API",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 3,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 48232,
+    "completion_tokens": 34920,
+    "seconds": 654.69
+  },
+  "locations": [
+    {
+      "path": "src/click/termui.py",
+      "quote": ".. versionadded:: 8.2\n\n    :param color: controls if the pager supports ANSI colors or not.  The\n                  default is autodetection.",
+      "kind": "docs",
+      "reason": "CHANGES.rst already lists get_pager_file under the unreleased 8.4.0 section, so the versionadded marker must be 8.4, not the released 8.2.",
+      "suggested_change": "Change the versionadded marker to 8.4.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 311
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": ".. versionadded:: 8.2\n    :param color: controls if the pager supports ANSI colors or not.  The\n                  default is autodetection.",
+      "kind": "docs",
+      "reason": "Same stale versionadded marker: the public feature is recorded under 8.4.0 in CHANGES.rst.",
+      "suggested_change": "Change the versionadded marker to 8.4.",
+      "confidence": 0.75,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 423
+    },
+    {
+      "path": "CHANGES.rst",
+      "quote": "using less and then aborting the program using ctrl-c.\n\n-   Add ``click.get_pager_file`` for file-like access to an output\n    pager. :pr:`1572`\n-   ``deprecated: bool | str`` can now be used on options and arguments. This",
+      "kind": "docs",
+      "reason": "The identical changelog entry already exists in the unreleased 8.4.0 section; adding it to the released 8.2.0 section duplicates it and misstates when the feature shipped.",
+      "suggested_change": "Drop the new 8.2.0 entry, keeping the existing 8.4.0 entry.",
+      "confidence": 0.7,
+      "id": "L003",
+      "status": "unverified"
+    }
+  ]
+}

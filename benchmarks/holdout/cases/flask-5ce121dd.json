@@ -1,0 +1,25 @@
+{
+  "id": "flask-5ce121dd",
+  "repo": "flask",
+  "commit": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+  "parent": "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+  "title": "Replace the use of private `monkeypatch` fixture API",
+  "hunks_total": 6,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_cli.py",
+      "line_start": 565,
+      "line_end": 570,
+      "hunk": "@@ -567,6 +565,7 @@ def test_dotenv_path(monkeypatch):\n \n \n def test_dotenv_optional(monkeypatch):\n+    monkeypatch.delenv(\"FOO\", False)\n     monkeypatch.setitem(sys.modules, \"dotenv\", None)\n     monkeypatch.chdir(test_path)\n     load_dotenv()"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "line_start": 557,
+      "line_end": 563,
+      "hunk": "@@ -559,7 +557,7 @@ def test_load_dotenv(monkeypatch):\n @need_dotenv\n def test_dotenv_path(monkeypatch):\n     for item in (\"FOO\", \"BAR\", \"EGGS\"):\n-        monkeypatch._setitem.append((os.environ, item, notset))\n+        monkeypatch.delenv(item, False)\n \n     load_dotenv(test_path / \".flaskenv\")\n     assert Path.cwd() == cwd"
+    }
+  ],
+  "diff": "diff --git a/tests/conftest.py b/tests/conftest.py\nindex 214f5203..60bf5f4b 100644\n--- a/tests/conftest.py\n+++ b/tests/conftest.py\n@@ -1,46 +1,29 @@\n import os\n import sys\n \n import pytest\n-from _pytest import monkeypatch\n \n from flask import Flask\n from flask.globals import request_ctx\n \n \n-@pytest.fixture(scope=\"session\", autouse=True)\n-def _standard_os_environ():\n-    \"\"\"Set up ``os.environ`` at the start of the test session to have\n-    standard values. Returns a list of operations that is used by\n-    :func:`._reset_os_environ` after each test.\n-    \"\"\"\n-    mp = monkeypatch.MonkeyPatch()\n-    out = (\n-        (os.environ, \"FLASK_ENV_FILE\", monkeypatch.notset),\n-        (os.environ, \"FLASK_APP\", monkeypatch.notset),\n-        (os.environ, \"FLASK_DEBUG\", monkeypatch.notset),\n-        (os.environ, \"FLASK_RUN_FROM_CLI\", monkeypatch.notset),\n-        (os.environ, \"WERKZEUG_RUN_MAIN\", monkeypatch.notset),\n-    )\n-\n-    for _, key, value in out:\n-        if value is monkeypatch.notset:\n-            mp.delenv(key, False)\n-        else:\n-            mp.setenv(key, value)\n-\n-    yield out\n-    mp.undo()\n-\n-\n @pytest.fixture(autouse=True)\n-def _reset_os_environ(monkeypatch, _standard_os_environ):\n-    \"\"\"Reset ``os.environ`` to the standard environ after each test,\n-    in case a test changed something without cleaning up.\n+def _standard_os_environ(monkeypatch):\n+    \"\"\"Set up ``os.environ`` at the start of every test to have\n+    standard values.\n     \"\"\"\n-    monkeypatch._setitem.extend(_standard_os_environ)\n+    for key in (\n+        \"FLASK_ENV_FILE\",\n+        \"FLASK_APP\",\n+        \"FLASK_DEBUG\",\n+        \"FLASK_RUN_FROM_CLI\",\n+        \"WERKZEUG_RUN_MAIN\",\n+    ):\n+        monkeypatch.delenv(key, False)\n+\n+    yield\n \n \n @pytest.fixture\n def app():\n     app = Flask(\"flask_test\", root_path=os.path.dirname(__file__))\ndiff --git a/tests/test_cli.py b/tests/test_cli.py\nindex e254c1dd..ba33c4f0 100644\n--- a/tests/test_cli.py\n+++ b/tests/test_cli.py\n@@ -9,11 +9,10 @@ import types\n from functools import partial\n from pathlib import Path\n \n import click\n import pytest\n-from _pytest.monkeypatch import notset\n from click.testing import CliRunner\n \n from flask import Blueprint\n from flask import current_app\n from flask import Flask\n@@ -532,13 +531,12 @@ need_dotenv = pytest.mark.skipif(\n )\n \n \n @need_dotenv\n def test_load_dotenv(monkeypatch):\n-    # can't use monkeypatch.delitem since the keys don't exist yet\n     for item in (\"FOO\", \"BAR\", \"SPAM\", \"HAM\"):\n-        monkeypatch._setitem.append((os.environ, item, notset))\n+        monkeypatch.delenv(item, False)\n \n     monkeypatch.setenv(\"EGGS\", \"3\")\n     monkeypatch.chdir(test_path)\n     assert load_dotenv()\n     assert Path.cwd() == test_path\n@@ -573,10 +571,11 @@ def test_dotenv_optional(monkeypatch):\n     assert \"FOO\" not in os.environ\n \n \n @need_dotenv\n def test_disable_dotenv_from_env(monkeypatch, runner):\n+    monkeypatch.delenv(\"FOO\", False)\n     monkeypatch.chdir(test_path)\n     monkeypatch.setitem(os.environ, \"FLASK_SKIP_DOTENV\", \"1\")\n     runner.invoke(FlaskGroup())\n     assert \"FOO\" not in os.environ\n \n",
+  "exclude": []
+}

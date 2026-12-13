@@ -1,0 +1,16 @@
+{
+  "case": "click-a3321c9c",
+  "strategy": "diff_only",
+  "intent": "no",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 29198,
+    "completion_tokens": 13448,
+    "seconds": 122.49
+  },
+  "locations": []
+}

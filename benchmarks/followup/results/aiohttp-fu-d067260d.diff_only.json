@@ -1,0 +1,31 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "diff_only",
+  "intent": "The connector now closes the socket it obtained from start_connection when create_connection raises, and the new test verifies it. The proxy error-path test was given a spec'd socket return value but never verifies the new close behaviour.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 62073,
+    "completion_tokens": 46796,
+    "seconds": 817.8
+  },
+  "locations": [
+    {
+      "path": "tests/test_proxy.py",
+      "quote": "                with self.assertRaises(aiohttp.ClientProxyConnectionError):\n                    self.loop.run_until_complete(\n                        connector.connect(req, [], aiohttp.ClientTimeout())\n                    )",
+      "kind": "tests",
+      "reason": "test_proxy_connection_error now mocks start_connection with a socket, matching the error path where the socket is closed, but it lacks the assertion that the socket was actually closed; an assertion such as start_connection.return_value.close.assert_called_once() should follow this block, mirroring test_tcp_connector_closes_socket_on_error.",
+      "suggested_change": "Add the socket-close assertion after the ClientProxyConnectionError block in test_proxy_connection_error.",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 249,
+      "line_end": 252
+    }
+  ]
+}

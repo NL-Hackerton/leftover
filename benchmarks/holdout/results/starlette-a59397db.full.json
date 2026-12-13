@@ -1,0 +1,31 @@
+{
+  "case": "starlette-a59397db",
+  "strategy": "full",
+  "intent": "The diff starts passing an `encoding` argument to `Config._read_file`, but `Config.__init__` never declares that parameter, so every documented/tested call such as `Config('.env', encoding='latin-1')` fails with `TypeError: __init__() got an unexpected keyword argument 'encoding'`.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 213201,
+    "completion_tokens": 1689,
+    "seconds": 23.7
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "other",
+      "path": "starlette/config.py",
+      "quote": "        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",",
+      "reason": "Config.__init__'s signature must gain the `encoding` parameter (e.g. `encoding: str = \"utf-8\"`) that the changed call site `self._read_file(env_file, encoding)` and the new docs/test usage pass. The diff changes the call and `_read_file` but not the constructor signature, leaving `encoding` undefined in `__init__` and the public API broken.",
+      "suggested_change": "Add `encoding: str = \"utf-8\"` to the `Config.__init__` parameters (and ideally mention it in the docstring/config docs).",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 53,
+      "line_end": 54
+    }
+  ]
+}

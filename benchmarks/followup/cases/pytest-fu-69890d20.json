@@ -1,0 +1,224 @@
+{
+  "id": "pytest-fu-69890d20",
+  "repo": "pytest",
+  "kind": "follow_up",
+  "commit": "69890d20",
+  "parent": "adf183f4d3113b50e6eefa488c0e2a37a782d14a",
+  "original": "f306da74",
+  "title": "Allow int for ``truncation_limit_lines`` and ``truncation_limit_chars`` in TOML (#14692)",
+  "follow_up_subject": "Accept native TOML types for the remaining built-in ini options",
+  "held_out": [
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 1509,
+      "line_end": 1515,
+      "hunk": "@@ -1509,7 +1509,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: parametrize_long_str_id_strategy\n-   :type: ``str``\n+   :type: ``\"short\" | \"sha256\" | \"legacy\" | \"disallow\"``\n    :default: ``\"short\"``\n \n    .. versionadded:: 9.1"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 1868,
+      "line_end": 1876,
+      "hunk": "@@ -1868,9 +1868,12 @@ passed multiple times. The expected format is ``name=value``. For example::\n             junit_suite_name = my_suite\n \n .. confval:: log_auto_indent\n-    :type: ``str``\n+    :type: ``int | bool | str``\n     :default: ``\"false\"``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as a boolean or an integer in TOML configuration.\n+\n     Allow selective auto-indentation of multiline log messages.\n \n     Supports command line option :option:`--log-auto-indent=[value]`"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 1887,
+      "line_end": 1892,
+      "hunk": "@@ -1887,7 +1890,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n         .. code-block:: toml\n \n             [pytest]\n-            log_auto_indent = \"false\"\n+            log_auto_indent = false\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 1967,
+      "line_end": 1977,
+      "hunk": "@@ -1967,12 +1970,14 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: log_cli_level\n-    :type: ``str``\n+    :type: ``int | str``\n     :default: Fallback to ``log_level``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n+\n     Sets the minimum log message level that should be captured for live logging. The integer value or\n-    the names of the levels can be used. Note in TOML the integer must be quoted, as there is no support\n-    for config parameters of mixed type.\n+    the names of the levels can be used.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 1980,
+      "line_end": 1985,
+      "hunk": "@@ -1980,7 +1985,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n             [pytest]\n             log_cli_level = \"INFO\"\n-            log_cli_level = \"10\"\n+            log_cli_level = 10\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2084,
+      "line_end": 2093,
+      "hunk": "@@ -2084,11 +2089,14 @@ passed multiple times. The expected format is ``name=value``. For example::\n     For more information, see :ref:`logging`.\n \n .. confval:: log_file_level\n-    :type: ``str``\n+    :type: ``int | str``\n     :default: Fallback to ``log_level``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n+\n     Sets the minimum log message level that should be captured for the logging file.\n-    The integer value (in TOML, as a string) or the names of the levels can be used.\n+    The integer value or the names of the levels can be used.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2096,
+      "line_end": 2101,
+      "hunk": "@@ -2096,7 +2104,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n             [pytest]\n             log_file_level = \"INFO\"\n-            log_cli_level = \"10\"\n+            log_file_level = 10\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2104,
+      "line_end": 2116,
+      "hunk": "@@ -2104,13 +2112,13 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n             [pytest]\n             log_file_level = INFO\n-            log_cli_level = 10\n+            log_file_level = 10\n \n     For more information, see :ref:`logging`.\n \n \n .. confval:: log_file_mode\n-    :type: ``str``\n+    :type: ``\"w\" | \"a\"``\n     :default: ``\"w\"``\n \n     Sets the mode that the logging file is opened with."
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2157,
+      "line_end": 2167,
+      "hunk": "@@ -2157,12 +2165,15 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: log_level\n-    :type: ``str``\n+    :type: ``int | str``\n+\n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n \n     Sets the minimum log message level that should be captured for logging capture.\n     Not set by default, so it depends on the root/parent log handler's effective level,\n     where it is ``\"WARNING\"`` by default.\n-    The integer value (in TOML, as a string) or the names of the levels can be used.\n+    The integer value or the names of the levels can be used.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2170,
+      "line_end": 2175,
+      "hunk": "@@ -2170,7 +2181,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n             [pytest]\n             log_level = \"INFO\"\n-            log_cli_level = \"10\"\n+            log_level = 10\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2178,
+      "line_end": 2183,
+      "hunk": "@@ -2178,7 +2189,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n             [pytest]\n             log_level = INFO\n-            log_cli_level = 10\n+            log_level = 10\n \n     For more information, see :ref:`logging`."
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2222,
+      "line_end": 2227,
+      "hunk": "@@ -2222,7 +2233,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n        .. code-block:: toml\n \n             [pytest]\n-            minversion = 3.0  # will fail if we run with pytest-2.8\n+            minversion = \"3.0\"  # will fail if we run with pytest-2.8\n \n    .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2624,
+      "line_end": 2631,
+      "hunk": "@@ -2624,8 +2635,11 @@ passed multiple times. The expected format is ``name=value``. For example::\n        pytest testing doc\n \n .. confval:: tmp_path_retention_count\n-   :type: ``str``\n-   :default: ``\"3\"``\n+   :type: ``int | str``\n+   :default: ``3``\n+\n+   .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n \n    How many sessions should pytest keep the `tmp_path` directories,\n    according to :confval:`tmp_path_retention_policy`."
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2635,
+      "line_end": 2640,
+      "hunk": "@@ -2635,7 +2649,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n        .. code-block:: toml\n \n             [pytest]\n-            tmp_path_retention_count = \"3\"\n+            tmp_path_retention_count = 3\n \n    .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2753,
+      "line_end": 2761,
+      "hunk": "@@ -2753,9 +2767,12 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: verbosity_assertions\n-    :type: ``str``\n+    :type: ``int | \"auto\"``\n     :default: ``\"auto\"``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n+\n     Set a verbosity level specifically for assertion related output, overriding the application wide level.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2763,
+      "line_end": 2768,
+      "hunk": "@@ -2763,7 +2780,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n         .. code-block:: toml\n \n             [pytest]\n-            verbosity_assertions = \"2\"\n+            verbosity_assertions = 2\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2802,
+      "line_end": 2810,
+      "hunk": "@@ -2802,9 +2819,12 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: verbosity_subtests\n-    :type: ``str``\n+    :type: ``int | \"auto\"``\n     :default: ``\"auto\"``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n+\n     Set the verbosity level specifically for **passed** subtests.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2812,
+      "line_end": 2817,
+      "hunk": "@@ -2812,7 +2832,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n         .. code-block:: toml\n \n             [pytest]\n-            verbosity_subtests = \"1\"\n+            verbosity_subtests = 1\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2830,
+      "line_end": 2838,
+      "hunk": "@@ -2830,9 +2850,12 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n \n .. confval:: verbosity_test_cases\n-    :type: ``str``\n+    :type: ``int | \"auto\"``\n     :default: ``\"auto\"``\n \n+    .. versionchanged:: 9.2\n+        Added support for specifying the value as an integer in TOML configuration.\n+\n     Set a verbosity level specifically for test case execution related output, overriding the application wide level.\n \n     .. tab:: toml"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 2840,
+      "line_end": 2845,
+      "hunk": "@@ -2840,7 +2863,7 @@ passed multiple times. The expected format is ``name=value``. For example::\n         .. code-block:: toml\n \n             [pytest]\n-            verbosity_test_cases = \"2\"\n+            verbosity_test_cases = 2\n \n     .. tab:: ini"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 3717,
+      "line_end": 3723,
+      "hunk": "@@ -3717,7 +3740,7 @@ All the command-line flags can also be obtained by running ``pytest --help``::\n                             progress information (\"progress\" (percentage) |\n                             \"count\" | \"times\" | \"progress-even-when-capture-no\"\n                             (forces progress even when capture=no)\n-      verbosity_test_cases (string):\n+      verbosity_test_cases (int | 'auto'):\n                             Specify a verbosity level for test case execution,\n                             overriding the main level. Higher levels will\n                             provide more detailed information about each test"
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 3725,
+      "line_end": 3731,
+      "hunk": "@@ -3725,7 +3748,7 @@ All the command-line flags can also be obtained by running ``pytest --help``::\n       strict_xfail (bool):  Default for the strict parameter of xfail markers\n                             when not given explicitly (default: False) (alias:\n                             xfail_strict)\n-      tmp_path_retention_count (string):\n+      tmp_path_retention_count (int | string):\n                             How many sessions should we keep the `tmp_path`\n                             directories, according to\n                             `tmp_path_retention_policy`."
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 3744,
+      "line_end": 3750,
+      "hunk": "@@ -3744,7 +3767,7 @@ All the command-line flags can also be obtained by running ``pytest --help``::\n       assertion_text_diff_style ('ndiff' | 'block'):\n                             Choose how pytest renders diffs for string equality\n                             assertions\n-      verbosity_assertions (string):\n+      verbosity_assertions (int | 'auto'):\n                             Specify a verbosity level for assertions, overriding\n                             the main level. Higher levels will provide more\n                             detailed explanation when an assertion fails."
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "line_start": 3764,
+      "line_end": 3799,
+      "hunk": "@@ -3764,36 +3787,37 @@ All the command-line flags can also be obtained by running ``pytest --help``::\n       doctest_encoding (string):\n                             Encoding used for doctest files\n       cache_dir (string):   Cache directory path\n-      log_level (string):   Default value for --log-level\n+      log_level (int | string):\n+                            Default value for --log-level\n       log_format (string):  Default value for --log-format\n       log_date_format (string):\n                             Default value for --log-date-format\n       log_cli (bool):       Enable log display during test run (also known as\n                             \"live logging\")\n-      log_cli_level (string):\n+      log_cli_level (int | string):\n                             Default value for --log-cli-level\n       log_cli_format (string):\n                             Default value for --log-cli-format\n       log_cli_date_format (string):\n                             Default value for --log-cli-date-format\n       log_file (string):    Default value for --log-file\n-      log_file_mode (string):\n+      log_file_mode ('w' | 'a'):\n                             Default value for --log-file-mode\n-      log_file_level (string):\n+      log_file_level (int | string):\n                             Default value for --log-file-level\n       log_file_format (string):\n                             Default value for --log-file-format\n       log_file_date_format (string):\n                             Default value for --log-file-date-format\n-      log_auto_indent (string):\n+      log_auto_indent (int | bool | string):\n                             Default value for --log-auto-indent\n-      faulthandler_timeout (string):\n+      faulthandler_timeout (float | string):\n                             Dump the traceback of all threads if a test takes\n                             more than TIMEOUT seconds to finish\n       faulthandler_exit_on_timeout (bool):\n                             Exit the test process if a test takes more than\n                             faulthandler_timeout seconds to finish\n-      verbosity_subtests (string):\n+      verbosity_subtests (int | 'auto'):\n                             Specify verbosity level for subtests. Higher levels\n                             will generate output for passed subtests. Failed\n                             subtests are always reported."
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "line_start": 2236,
+      "line_end": 2241,
+      "hunk": "@@ -2236,7 +2236,7 @@ class Config:\n         parser.addini(\n             Config._verbosity_ini_name(verbosity_type),\n             help=help,\n-            type=\"string\",\n+            type=int | Literal[\"auto\"],\n             default=Config._VERBOSITY_INI_DEFAULT,\n         )"
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 245,
+      "line_end": 250,
+      "hunk": "@@ -245,6 +245,7 @@ def pytest_addoption(parser: Parser) -> None:\n         \"--log-level\",\n         dest=\"log_level\",\n         default=None,\n+        type=int | str,\n         metavar=\"LEVEL\",\n         help=(\n             \"Level of messages to catch/display.\""
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 271,
+      "line_end": 277,
+      "hunk": "@@ -271,7 +272,11 @@ def pytest_addoption(parser: Parser) -> None:\n         help='Enable log display during test run (also known as \"live logging\")',\n     )\n     add_option_ini(\n-        \"--log-cli-level\", dest=\"log_cli_level\", default=None, help=\"CLI logging level\"\n+        \"--log-cli-level\",\n+        dest=\"log_cli_level\",\n+        default=None,\n+        type=int | str,\n+        help=\"CLI logging level\",\n     )\n     add_option_ini(\n         \"--log-cli-format\","
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 295,
+      "line_end": 300,
+      "hunk": "@@ -295,6 +300,7 @@ def pytest_addoption(parser: Parser) -> None:\n         \"--log-file-mode\",\n         dest=\"log_file_mode\",\n         default=\"w\",\n+        type=Literal[\"w\", \"a\"],\n         choices=[\"w\", \"a\"],\n         help=\"Log file open mode\",\n     )"
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 302,
+      "line_end": 307,
+      "hunk": "@@ -302,6 +308,7 @@ def pytest_addoption(parser: Parser) -> None:\n         \"--log-file-level\",\n         dest=\"log_file_level\",\n         default=None,\n+        type=int | str,\n         help=\"Log file logging level\",\n     )\n     add_option_ini("
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 320,
+      "line_end": 325,
+      "hunk": "@@ -320,6 +327,7 @@ def pytest_addoption(parser: Parser) -> None:\n         \"--log-auto-indent\",\n         dest=\"log_auto_indent\",\n         default=None,\n+        type=int | bool | str,\n         help=\"Auto-indent multiline messages passed to the logging module. Accepts true|on, false|off or an integer.\",\n     )\n     group.addoption("
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "line_start": 632,
+      "line_end": 644,
+      "hunk": "@@ -632,13 +640,15 @@ def get_log_level_for_setting(config: Config, *setting_names: str) -> int | None\n         log_level = config.getoption(setting_name)\n         if log_level is None:\n             log_level = config.getini(setting_name)\n-        if log_level:\n+        # An int 0 (NOTSET) is a valid level, only None and \"\" mean unset.\n+        if log_level is not None and log_level != \"\":\n             break\n     else:\n         return None\n \n-    if isinstance(log_level, str):\n-        log_level = log_level.upper()\n+    if isinstance(log_level, int):\n+        return log_level\n+    log_level = log_level.upper()\n     try:\n         return int(getattr(logging, log_level, log_level))\n     except ValueError as e:"
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "line_start": 129,
+      "line_end": 135,
+      "hunk": "@@ -129,7 +129,7 @@ def pytest_addoption(parser: Parser) -> None:\n     )\n     parser.addini(\n         \"parametrize_long_str_id_strategy\",\n-        type=\"string\",\n+        type=LongStrIdStrategy,\n         default=\"short\",\n         help=\"strategy for long str/bytes parameter values in auto-generated ids\\n\"\n         \"- short (default): values over 100 chars fall back to argname+index\\n\""
+    },
+    {
+      "path": "src/_pytest/tmpdir.py",
+      "line_start": 254,
+      "line_end": 262,
+      "hunk": "@@ -254,9 +254,8 @@ def pytest_addoption(parser: Parser) -> None:\n     parser.addini(\n         \"tmp_path_retention_count\",\n         help=\"How many sessions should we keep the `tmp_path` directories, according to `tmp_path_retention_policy`.\",\n-        default=\"3\",\n-        # NOTE: Would have been better as an `int` but can't change it now.\n-        type=\"string\",\n+        default=3,\n+        type=int | str,\n     )\n \n     parser.addini("
+    },
+    {
+      "path": "testing/logging/test_reporting.py",
+      "line_start": 121,
+      "line_end": 126,
+      "hunk": "@@ -121,6 +121,53 @@ def test_log_cli_level_log_level_interaction(pytester: Pytester) -> None:\n     result.stdout.no_re_match_line(\"DEBUG\")\n \n \n+@pytest.mark.parametrize(\"level\", [\"20\", '\"20\"', '\"INFO\"'])\n+def test_log_cli_level_toml(pytester: Pytester, level: str) -> None:\n+    \"\"\"log_cli_level accepts a native TOML int as well as strings.\"\"\"\n+    pytester.maketoml(\n+        f\"\"\"\n+        [pytest]\n+        log_cli = true\n+        log_cli_level = {level}\n+        \"\"\"\n+    )\n+    pytester.makepyfile(\n+        \"\"\"\n+        import logging\n+\n+        def test_foo():\n+            logging.getLogger().debug(\"debug text\")\n+            logging.getLogger().info(\"info text\")\n+        \"\"\"\n+    )\n+    result = pytester.runpytest()\n+    assert result.ret == 0\n+    result.stdout.fnmatch_lines([\"*INFO*info text\"])\n+    result.stdout.no_fnmatch_line(\"*debug text*\")\n+\n+\n+def test_log_level_toml_zero(pytester: Pytester) -> None:\n+    \"\"\"A native TOML ``log_level = 0`` (NOTSET) counts as set, like ``\"0\"``.\"\"\"\n+    pytester.maketoml(\n+        \"\"\"\n+        [pytest]\n+        log_level = 0\n+        \"\"\"\n+    )\n+    pytester.makepyfile(\n+        \"\"\"\n+        import logging\n+\n+        def test_foo(caplog):\n+            assert caplog.handler.level == logging.NOTSET\n+            logging.getLogger().debug(\"debug text\")\n+            assert caplog.messages == [\"debug text\"]\n+        \"\"\"\n+    )\n+    result = pytester.runpytest()\n+    assert result.ret == 0\n+\n+\n def test_setup_logging(pytester: Pytester) -> None:\n     pytester.makepyfile(\n         \"\"\""
+    },
+    {
+      "path": "testing/test_config.py",
+      "line_start": 3506,
+      "line_end": 3508,
+      "hunk": "@@ -3506,3 +3506,58 @@ class TestProgName:\n             match=\"pytest.console_main.*is deprecated\",\n         ):\n             console_main()\n+\n+\n+class TestNativeTomlOptionTypes:\n+    \"\"\"Built-in options accept the native TOML types their values naturally have.\"\"\"\n+\n+    @pytest.mark.parametrize(\n+        (\"name\", \"toml_value\", \"ini_value\", \"expected\"),\n+        [\n+            (\"verbosity_assertions\", \"2\", \"2\", 2),\n+            (\"verbosity_assertions\", '\"auto\"', \"auto\", \"auto\"),\n+            (\"verbosity_test_cases\", \"-1\", \"-1\", -1),\n+            (\"tmp_path_retention_count\", \"0\", \"0\", 0),\n+            (\"log_level\", \"10\", \"10\", 10),\n+            (\"log_level\", '\"INFO\"', \"INFO\", \"INFO\"),\n+            (\"log_cli_level\", \"20\", \"20\", 20),\n+            (\"log_file_level\", \"30\", \"30\", 30),\n+            (\"log_auto_indent\", \"true\", \"true\", True),\n+            (\"log_auto_indent\", \"4\", \"4\", 4),\n+            (\"log_file_mode\", '\"a\"', \"a\", \"a\"),\n+            (\"parametrize_long_str_id_strategy\", '\"sha256\"', \"sha256\", \"sha256\"),\n+        ],\n+    )\n+    def test_getini(\n+        self,\n+        pytester: Pytester,\n+        name: str,\n+        toml_value: str,\n+        ini_value: str,\n+        expected: object,\n+    ) -> None:\n+        pytester.maketoml(f\"[pytest]\\n{name} = {toml_value}\\n\")\n+        assert pytester.parseconfig().getini(name) == expected\n+\n+        pytester.path.joinpath(\"pytest.toml\").unlink()\n+        pytester.makeini(f\"[pytest]\\n{name} = {ini_value}\\n\")\n+        assert pytester.parseconfig().getini(name) == expected\n+\n+    @pytest.mark.parametrize(\n+        (\"name\", \"value\"),\n+        [\n+            (\"verbosity_assertions\", '\"loud\"'),\n+            (\"log_file_mode\", '\"x\"'),\n+            (\"parametrize_long_str_id_strategy\", '\"bogus\"'),\n+        ],\n+    )\n+    def test_invalid_value(self, pytester: Pytester, name: str, value: str) -> None:\n+        pytester.maketoml(f\"[pytest]\\n{name} = {value}\\n\")\n+        config = pytester.parseconfig()\n+        with pytest.raises(UsageError, match=name):\n+            config.getini(name)\n+\n+    def test_get_verbosity(self, pytester: Pytester) -> None:\n+        pytester.maketoml(\"[pytest]\\nverbosity_assertions = 2\\n\")\n+        config = pytester.parseconfig()\n+        assert config.get_verbosity(Config.VERBOSITY_ASSERTIONS) == 2"
+    }
+  ],
+  "diff": "diff --git a/changelog/14675.bugfix.rst b/changelog/14675.bugfix.rst\nnew file mode 100644\nindex 000000000..234e7be61\n--- /dev/null\n+++ b/changelog/14675.bugfix.rst\n@@ -0,0 +1 @@\n+The :confval:`truncation_limit_lines` and :confval:`truncation_limit_chars` configuration options now accept integer values in TOML configuration files, while still accepting strings for backward compatibility.\ndiff --git a/doc/en/reference/reference.rst b/doc/en/reference/reference.rst\nindex 4f2e0b708..912e937ce 100644\n--- a/doc/en/reference/reference.rst\n+++ b/doc/en/reference/reference.rst\n@@ -2662,11 +2662,11 @@ passed multiple times. The expected format is ``name=value``. For example::\n             [pytest]\n             tmp_path_retention_policy = all\n \n \n .. confval:: truncation_limit_chars\n-   :type: ``int``\n+   :type: ``int | str``\n    :default: ``640``\n \n    Controls maximum number of characters to truncate assertion message contents.\n \n    Setting value to ``0`` disables the character limit for truncation.\n@@ -2691,11 +2691,11 @@ passed multiple times. The expected format is ``name=value``. For example::\n \n         If pytest detects it is :ref:`running on CI <ci-pipelines>`, truncation is disabled automatically.\n \n \n .. confval:: truncation_limit_lines\n-   :type: ``int``\n+   :type: ``int | str``\n    :default: ``8``\n \n    Controls maximum number of lines to truncate assertion message contents.\n \n    Setting value to ``0`` disables the lines limit for truncation.\n@@ -3718,14 +3718,14 @@ All the command-line flags can also be obtained by running ``pytest --help``::\n                             fixture are kept around, based on test outcome.\n                             (all/failed/none)\n       enable_assertion_pass_hook (bool):\n                             Enables the pytest_assertion_pass hook. Make sure to\n                             delete any previously generated pyc cache files.\n-      truncation_limit_lines (string):\n+      truncation_limit_lines (int | string):\n                             Set threshold of LINES after which truncation will\n                             take effect\n-      truncation_limit_chars (string):\n+      truncation_limit_chars (int | string):\n                             Set threshold of CHARS after which truncation will\n                             take effect\n       assertion_text_diff_style (string):\n                             Choose how pytest renders diffs for string equality\n                             assertions: ndiff or block\ndiff --git a/src/_pytest/assertion/__init__.py b/src/_pytest/assertion/__init__.py\nindex ad2454ab8..4813bb321 100644\n--- a/src/_pytest/assertion/__init__.py\n+++ b/src/_pytest/assertion/__init__.py\n@@ -47,17 +47,21 @@ def pytest_addoption(parser: Parser) -> None:\n         default=False,\n         help=\"Enables the pytest_assertion_pass hook. \"\n         \"Make sure to delete any previously generated pyc cache files.\",\n     )\n \n+    # ``int | str`` (not plain ``int``) for backward compatibility: INI files\n+    # and ``-o`` overrides provide the value as a string.\n     parser.addini(\n         \"truncation_limit_lines\",\n+        type=int | str,\n         default=None,\n         help=\"Set threshold of LINES after which truncation will take effect\",\n     )\n     parser.addini(\n         \"truncation_limit_chars\",\n+        type=int | str,\n         default=None,\n         help=(\"Set threshold of CHARS after which truncation will take effect\"),\n     )\n     parser.addini(\n         \"assertion_text_diff_style\",\ndiff --git a/src/_pytest/assertion/_typing.py b/src/_pytest/assertion/_typing.py\nindex d9f0ad8e7..689bd867a 100644\n--- a/src/_pytest/assertion/_typing.py\n+++ b/src/_pytest/assertion/_typing.py\n@@ -1,8 +1,9 @@\n from __future__ import annotations\n \n from dataclasses import dataclass\n+from typing import ClassVar\n from typing import Literal\n from typing import Protocol\n \n \n _AssertionTextDiffStyle = Literal[\"ndiff\", \"block\"]\n@@ -15,12 +16,16 @@ class TruncationBudget:\n     ``max_lines`` / ``max_chars`` mirror the ``truncation_limit_lines`` /\n     ``truncation_limit_chars`` ini values: a positive limit bounds that\n     dimension; ``0`` leaves it unbounded (the limit is disabled).\n     \"\"\"\n \n-    max_lines: int\n-    max_chars: int\n+    #: Default limits applied when the corresponding ini option is left unset.\n+    DEFAULT_MAX_LINES: ClassVar[int] = 8\n+    DEFAULT_MAX_CHARS: ClassVar[int] = DEFAULT_MAX_LINES * 80\n+\n+    max_lines: int = DEFAULT_MAX_LINES\n+    max_chars: int = DEFAULT_MAX_CHARS\n \n \n # Reusable \"no cap\" budget, used as a default argument (B008).\n NO_TRUNCATION_BUDGET = TruncationBudget(max_lines=0, max_chars=0)\n \ndiff --git a/src/_pytest/assertion/truncate.py b/src/_pytest/assertion/truncate.py\nindex 4627b7c6f..cb9fe7918 100644\n--- a/src/_pytest/assertion/truncate.py\n+++ b/src/_pytest/assertion/truncate.py\n@@ -6,17 +6,16 @@ terminal lines, unless running with an assertions verbosity level of at least 2\n \n from __future__ import annotations\n \n from collections.abc import Iterable\n \n+from _pytest.assertion._typing import NO_TRUNCATION_BUDGET\n from _pytest.assertion._typing import TruncationBudget\n from _pytest.compat import running_on_ci\n from _pytest.config import Config\n \n \n-DEFAULT_MAX_LINES = 8\n-DEFAULT_MAX_CHARS = DEFAULT_MAX_LINES * 80\n USAGE_MSG = \"use '-vv' to show\"\n TRUNCATION_MSG = f\"...Full output truncated, {USAGE_MSG}\"\n \n # Truncating appends a footer: ``...`` on the last kept line, a blank line,\n # then ``TRUNCATION_MSG``. A body may exceed the raw budget by the footer's\n@@ -59,27 +58,40 @@ def materialize_with_truncation(lines: Iterable[str], config: Config) -> list[st\n     return _truncate_explanation(buffered, budget)\n \n \n def _get_truncation_parameters(config: Config) -> tuple[bool, TruncationBudget]:\n     \"\"\"Return the truncation parameters from the given config, as (should truncate, budget).\"\"\"\n-    # We do not need to truncate if one of conditions is met:\n+    # We do not need to truncate if one of these conditions is met:\n     # 1. Verbosity level is 2 or more;\n     # 2. Test is being run in CI environment;\n     # 3. Both truncation_limit_lines and truncation_limit_chars\n-    #    .ini parameters are set to 0 explicitly.\n-    max_lines = config.getini(\"truncation_limit_lines\")\n-    max_lines = int(max_lines if max_lines is not None else DEFAULT_MAX_LINES)\n+    #    are set to 0 explicitly.\n+    verbose = config.get_verbosity(Config.VERBOSITY_ASSERTIONS)\n+    if verbose >= 2 or running_on_ci():\n+        return False, NO_TRUNCATION_BUDGET\n \n-    max_chars = config.getini(\"truncation_limit_chars\")\n-    max_chars = int(max_chars if max_chars is not None else DEFAULT_MAX_CHARS)\n+    budget = _budget_from_config(config)\n+    should_truncate = budget.max_lines > 0 or budget.max_chars > 0\n+    return should_truncate, budget\n \n-    verbose = config.get_verbosity(Config.VERBOSITY_ASSERTIONS)\n \n-    should_truncate = verbose < 2 and not running_on_ci()\n-    should_truncate = should_truncate and (max_lines > 0 or max_chars > 0)\n+def _budget_from_config(config: Config) -> TruncationBudget:\n+    \"\"\"Build a budget from the ``truncation_limit_*`` ini options.\n \n-    return should_truncate, TruncationBudget(max_lines=max_lines, max_chars=max_chars)\n+    ``getini`` returns ``None`` when an option is unset, which falls back to\n+    the default limit.\n+    \"\"\"\n+    max_lines = config.getini(\"truncation_limit_lines\")\n+    max_chars = config.getini(\"truncation_limit_chars\")\n+    return TruncationBudget(\n+        max_lines=(\n+            TruncationBudget.DEFAULT_MAX_LINES if max_lines is None else int(max_lines)\n+        ),\n+        max_chars=(\n+            TruncationBudget.DEFAULT_MAX_CHARS if max_chars is None else int(max_chars)\n+        ),\n+    )\n \n \n def _truncate_explanation(\n     input_lines: list[str],\n     budget: TruncationBudget,\ndiff --git a/testing/test_assertion.py b/testing/test_assertion.py\nindex 609c4b1a6..97093118f 100644\n--- a/testing/test_assertion.py\n+++ b/testing/test_assertion.py\n@@ -1838,10 +1838,72 @@ class TestTruncateExplanation:\n                     \"*- 4*\",\n                     \"*+ 3*\",\n                 ]\n             )\n \n+    @pytest.mark.parametrize(\n+        \"config\",\n+        [\n+            # Native [tool.pytest] uses TOML types, so an int is accepted (#14675).\n+            pytest.param(\n+                \"\"\"\n+                [tool.pytest]\n+                truncation_limit_lines = 3\n+                truncation_limit_chars = 0\n+                \"\"\",\n+                id=\"native-toml-int\",\n+            ),\n+            # A string in native [tool.pytest] must keep working (backward compat).\n+            pytest.param(\n+                \"\"\"\n+                [tool.pytest]\n+                truncation_limit_lines = \"3\"\n+                truncation_limit_chars = \"0\"\n+                \"\"\",\n+                id=\"native-toml-string\",\n+            ),\n+            # [tool.pytest.ini_options] keeps the string-based INI behaviour.\n+            pytest.param(\n+                \"\"\"\n+                [tool.pytest.ini_options]\n+                truncation_limit_lines = \"3\"\n+                truncation_limit_chars = \"0\"\n+                \"\"\",\n+                id=\"ini-options-string\",\n+            ),\n+            # ... and also accepts a bare int, coerced like the INI format does.\n+            pytest.param(\n+                \"\"\"\n+                [tool.pytest.ini_options]\n+                truncation_limit_lines = 3\n+                truncation_limit_chars = 0\n+                \"\"\",\n+                id=\"ini-options-int\",\n+            ),\n+        ],\n+    )\n+    def test_truncation_limits_accept_int_and_string(\n+        self, monkeypatch, pytester: Pytester, config: str\n+    ) -> None:\n+        \"\"\"Truncation limits accept both int and string values in TOML (#14675).\"\"\"\n+        pytester.makepyfile(\n+            \"\"\"\\\n+            string_a = \"123456789\\\\n23456789\\\\n3\"\n+            string_b = \"123456789\\\\n23456789\\\\n4\"\n+\n+            def test():\n+                assert string_a == string_b\n+            \"\"\"\n+        )\n+        monkeypatch.delenv(\"CI\", raising=False)\n+        pytester.makepyprojecttoml(config)\n+\n+        result = pytester.runpytest()\n+\n+        result.stdout.no_fnmatch_line(\"*TypeError*\")\n+        result.stdout.fnmatch_lines([\"*Full output truncated, use '-vv' to show*\"])\n+\n \n class TestMaterializeWithTruncation:\n     \"\"\"Tests for ``truncate.materialize_with_truncation``.\"\"\"\n \n     @staticmethod\n",
+  "exclude": []
+}

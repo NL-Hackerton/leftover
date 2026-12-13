@@ -1,0 +1,45 @@
+{
+  "case": "flask-5fdce4c3",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 24738,
+    "completion_tokens": 8150,
+    "seconds": 61.63
+  },
+  "locations": [
+    {
+      "path": "src/flask/sansio/blueprints.py",
+      "quote": "        self.url_values_defaults = url_defaults\n        self.cli_group = cli_group",
+      "kind": "sibling_implementation",
+      "reason": "Blueprint still inherits from Scaffold, but Scaffold.__init__ no longer creates `self.cli`. Blueprint.register uses `self.cli` when `cli_group` is set, so Blueprint.__init__ must initialize it here (for example `self.cli = AppGroup()`, importing AppGroup).",
+      "suggested_change": "Initialize `self.cli` in Blueprint.__init__.",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 209,
+      "line_end": 210
+    },
+    {
+      "path": "src/flask/sansio/scaffold.py",
+      "quote": "from ..cli import AppGroup",
+      "kind": "types",
+      "reason": "The diff removed the only use of the imported `AppGroup` and added the annotation `cli: Group`, but `Group` is not imported in this module. Either import `Group` or annotate `cli` as `AppGroup`; otherwise type checking fails and the existing `AppGroup` import is unused.",
+      "suggested_change": "Import Group or change the annotation to use AppGroup.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 18,
+      "line_end": 18
+    }
+  ]
+}

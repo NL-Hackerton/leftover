@@ -1,0 +1,31 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "full",
+  "intent": "fix type hint for cli_runner.invoke",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 283845,
+    "completion_tokens": 1848,
+    "seconds": 29.62
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "types",
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:",
+      "reason": "The change only adds a CHANGES entry for fixing the type hint of FlaskCliRunner.invoke, but the method itself still uses t.Any and a blanket # type: ignore. The actual signature/overloads must be updated here so runner.invoke(args=...) and runner.invoke(command, args=...) are properly typed.",
+      "suggested_change": "Add overloads matching click.testing.CliRunner.invoke, type cli as click.Command | None, args as str | cabc.Sequence[str] | None, and return click.testing.Result, removing the # type: ignore.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 274,
+      "line_end": 276
+    }
+  ]
+}

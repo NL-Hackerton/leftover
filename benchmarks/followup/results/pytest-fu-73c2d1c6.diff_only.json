@@ -1,0 +1,47 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "diff_only",
+  "intent": "Remove the deleted Python 2.7/3.4 support-plan documentation",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 93907,
+    "completion_tokens": 10605,
+    "seconds": 221.36
+  },
+  "locations": [
+    {
+      "path": "doc/en/changelog.rst",
+      "quote": "py27-py34-deprecation",
+      "kind": "docs",
+      "reason": "This announcement still targets the support-plan document that the change deletes; the link needs to be retargeted to the archived external URL or removed, as was done for the matching changelog entry.",
+      "suggested_change": "Replace the reference to py27-py34-deprecation with https://docs.pytest.org/en/7.0.x/py27-py34-deprecation.html (or remove the sentence).",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "already_changed",
+      "corrected_from": "doc/en/announce/release-4.6.0.rst",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2622,
+      "line_end": 2622
+    },
+    {
+      "path": "doc/en/changelog.rst",
+      "quote": "py27-py34-deprecation",
+      "kind": "docs",
+      "reason": "The 5.0.0 announcement notes that this is a Python 3.5+ release and links to the same support-plan page, so it becomes a dangling reference once the page is deleted.",
+      "suggested_change": "Point the link at https://docs.pytest.org/en/7.0.x/py27-py34-deprecation.html or drop the reference.",
+      "confidence": 0.62,
+      "id": "L002",
+      "status": "already_changed",
+      "corrected_from": "doc/en/announce/release-5.0.0.rst",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2622,
+      "line_end": 2622
+    }
+  ]
+}

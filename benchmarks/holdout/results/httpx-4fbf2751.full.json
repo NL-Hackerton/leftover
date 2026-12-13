@@ -1,0 +1,59 @@
+{
+  "case": "httpx-4fbf2751",
+  "strategy": "full",
+  "intent": "Find leftover locations from the stream/redirect Host change.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 173026,
+    "completion_tokens": 12989,
+    "seconds": 176.67
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "httpx/_models.py",
+      "quote": "            self._prepare({})",
+      "reason": "The `stream=...` branch now promises not to auto-populate any headers, but this call still injects `Host` and `Content-Length: 0`. Remove it so redirects rely on the explicitly copied/updated headers.",
+      "suggested_change": "Delete this line.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1114,
+      "line_end": 1114
+    },
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_request(content, data, files, json)\n            self._prepare(headers)\n            self.stream = stream\n            # Load the request body, except for streaming content.\n            if isinstance(stream, ByteStream):\n                self.read()",
+      "reason": "This is the old content-encoding branch left behind after the new `if stream is None:` branch was inserted. It produces a duplicate `else:` and must be deleted.",
+      "suggested_change": "Delete this leftover branch.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1115,
+      "line_end": 1121
+    },
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_response(content, text, html, json)\n            self._prepare(headers)\n            self.stream = stream\n            if isinstance(stream, ByteStream):\n                # Load the response body, except for streaming content.\n                self.read()",
+      "reason": "This is the old response content-encoding branch left behind after the new `if stream is None:` branch was inserted. It produces a duplicate `else:` and must be deleted.",
+      "suggested_change": "Delete this leftover branch.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1246,
+      "line_end": 1252
+    }
+  ]
+}

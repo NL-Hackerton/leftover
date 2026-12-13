@@ -1,0 +1,87 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "full",
+  "intent": "review",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 2,
+    "prompt_tokens": 177288,
+    "completion_tokens": 17104,
+    "seconds": 179.38
+  },
+  "locations": [
+    {
+      "confidence": 1.0,
+      "kind": "docs",
+      "path": "docs/api.md",
+      "quote": "* `.is_redirect` - **bool**",
+      "reason": "The Response API reference lists `.is_redirect` but not the new public status helpers (`is_informational`, `is_success`, `has_redirect_location`, `is_client_error`, `is_server_error`, `is_error`) added by this change.",
+      "suggested_change": "Add entries for `is_informational`, `is_success`, `is_redirect`, `has_redirect_location`, `is_client_error`, `is_server_error` and `is_error`.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 64,
+      "line_end": 64
+    },
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "docs/exceptions.md",
+      "quote": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on 4xx and 5xx responses.",
+      "reason": "After this change `raise_for_status()` also raises `HTTPStatusError` for 1xx and 3xx responses, so the '4xx and 5xx' description is no longer accurate.",
+      "suggested_change": "Update the sentence to say it is raised for non-2xx responses (1xx, 3xx, 4xx and 5xx).",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 17,
+      "line_end": 17
+    },
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "httpx/_exceptions.py",
+      "quote": "    The response had an error HTTP status of 4xx or 5xx.",
+      "reason": "`raise_for_status()` now also raises `HTTPStatusError` for 1xx and 3xx responses, so the docstring's '4xx or 5xx' claim is no longer accurate.",
+      "suggested_change": "Describe the error as a non-2xx response status.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 226,
+      "line_end": 226
+    },
+    {
+      "confidence": 1.0,
+      "kind": "tests",
+      "path": "httpx/_models.py",
+      "quote": "        message = (\n            \"{0.status_code} {error_type}: {0.reason_phrase} for url: {0.url}\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )",
+      "reason": "The updated `test_raise_for_status` expects `raise_for_status()` to raise for 1xx and 3xx as well, with messages like `Informational response '101 Switching Protocols' for url '...'` and `Redirect response '303 See Other' ... Redirect location: '...'`. The current method only raises for 4xx/5xx and uses the `'<code> <Error Type>: ... for url: ...'` format.",
+      "suggested_change": "Handle 1xx/3xx (including a `Redirect location:` line) and format messages as `\"{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\"`.",
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1414,
+      "line_end": 1417
+    },
+    {
+      "confidence": 1.0,
+      "kind": "tests",
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers",
+      "reason": "`_client.py` now branches on `response.has_redirect_location`, which `Response` does not define, and the updated tests use `response.is_informational`/`is_client_error`/`is_server_error`. `Response` needs those properties (plus `is_success`), with `is_redirect` being the plain 3xx check and `has_redirect_location` adding the `Location` header check.",
+      "suggested_change": "Split into `is_redirect` (3xx only) and `has_redirect_location` (3xx with a Location header), and add `is_informational`, `is_success`, `is_client_error` and `is_server_error`.",
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1406,
+      "line_end": 1408
+    }
+  ]
+}

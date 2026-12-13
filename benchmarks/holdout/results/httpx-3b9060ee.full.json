@@ -1,0 +1,31 @@
+{
+  "case": "httpx-3b9060ee",
+  "strategy": "full",
+  "intent": "Add support for NO_PROXY values supplied as fully qualified URLs.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 196440,
+    "completion_tokens": 1060,
+    "seconds": 22.51
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_utils.py",
+      "quote": "        ({\"no_proxy\": \"github.com\"}, {\"all://*github.com\": None}),\n        ({\"no_proxy\": \".github.com\"}, {\"all://*.github.com\": None}),",
+      "reason": "The parametrized get_environment_proxies tests cover every NO_PROXY form the implementation handles, but none exercise the newly supported fully qualified URL value, so the new branch would remain untested.",
+      "suggested_change": "Add a case such as ({\"no_proxy\": \"http://127.0.0.1\"}, {\"http://127.0.0.1\": None}) to the parametrization.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 198,
+      "line_end": 199
+    }
+  ]
+}

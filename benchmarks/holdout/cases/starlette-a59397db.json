@@ -1,0 +1,19 @@
+{
+  "id": "starlette-a59397db",
+  "repo": "starlette",
+  "commit": "a59397db889e3a96c4f34b1406957a3b92e1e8b5",
+  "parent": "3b7f0cbf598be305528a498a35089ce723060372",
+  "title": "Set encodings when reading config files (#2996)",
+  "hunks_total": 5,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "starlette/config.py",
+      "line_start": 52,
+      "line_end": 57,
+      "hunk": "@@ -52,6 +52,7 @@ class Config:\n         env_file: str | Path | None = None,\n         environ: Mapping[str, str] = environ,\n         env_prefix: str = \"\",\n+        encoding: str = \"utf-8\",\n     ) -> None:\n         self.environ = environ\n         self.env_prefix = env_prefix"
+    }
+  ],
+  "diff": "diff --git a/docs/config.md b/docs/config.md\nindex d7faa28..25bc1de 100644\n--- a/docs/config.md\n+++ b/docs/config.md\n@@ -118,10 +118,22 @@ config = Config(env_prefix='APP_')\n \n DEBUG = config('DEBUG') # lookups APP_DEBUG, returns \"yes\"\n ENVIRONMENT = config('ENVIRONMENT') # lookups APP_ENVIRONMENT, raises KeyError as variable is not defined\n ```\n \n+## Custom encoding for environment files \n+\n+By default, Starlette reads environment files using UTF-8 encoding. \n+You can specify a different encoding by setting `encoding` argument.\n+\n+```python title=\"myproject/settings.py\"\n+from starlette.config import Config\n+\n+# Using custom encoding for .env file\n+config = Config(\".env\", encoding=\"latin-1\")\n+```\n+\n ## A full example\n \n Structuring large applications can be complex. You need proper separation of\n configuration and code, database isolation during tests, separate test and\n production databases, etc...\ndiff --git a/starlette/config.py b/starlette/config.py\nindex 091f857..7af722f 100644\n--- a/starlette/config.py\n+++ b/starlette/config.py\n@@ -58,11 +58,11 @@ class Config:\n         self.file_values: dict[str, str] = {}\n         if env_file is not None:\n             if not os.path.isfile(env_file):\n                 warnings.warn(f\"Config file '{env_file}' not found.\")\n             else:\n-                self.file_values = self._read_file(env_file)\n+                self.file_values = self._read_file(env_file, encoding)\n \n     @overload\n     def __call__(self, key: str, *, default: None) -> str | None: ...\n \n     @overload\n@@ -105,13 +105,13 @@ class Config:\n             return self._perform_cast(key, value, cast)\n         if default is not undefined:\n             return self._perform_cast(key, default, cast)\n         raise KeyError(f\"Config '{key}' is missing, and has no default.\")\n \n-    def _read_file(self, file_name: str | Path) -> dict[str, str]:\n+    def _read_file(self, file_name: str | Path, encoding: str) -> dict[str, str]:\n         file_values: dict[str, str] = {}\n-        with open(file_name) as input_file:\n+        with open(file_name, encoding=encoding) as input_file:\n             for line in input_file.readlines():\n                 line = line.strip()\n                 if \"=\" in line and not line.startswith(\"#\"):\n                     key, value = line.split(\"=\", 1)\n                     key = key.strip()\ndiff --git a/tests/test_config.py b/tests/test_config.py\nindex c256ffc..c15b672 100644\n--- a/tests/test_config.py\n+++ b/tests/test_config.py\n@@ -138,5 +138,12 @@ def test_config_with_env_prefix(tmpdir: Path, monkeypatch: pytest.MonkeyPatch) -\n     config = Config(environ={\"APP_DEBUG\": \"value\", \"ENVIRONMENT\": \"dev\"}, env_prefix=\"APP_\")\n     assert config.get(\"DEBUG\") == \"value\"\n \n     with pytest.raises(KeyError):\n         config.get(\"ENVIRONMENT\")\n+\n+\n+def test_config_with_encoding(tmpdir: Path) -> None:\n+    path = tmpdir / \".env\"\n+    path.write_text(\"MESSAGE=Hello \u4e16\u754c\\n\", encoding=\"utf-8\")\n+    config = Config(path, encoding=\"utf-8\")\n+    assert config.get(\"MESSAGE\") == \"Hello \u4e16\u754c\"\n",
+  "exclude": []
+}

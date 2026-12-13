@@ -1,0 +1,25 @@
+{
+  "id": "starlette-x0f08970e",
+  "repo": "starlette",
+  "commit": "0f08970e5cce0aec4fc1cea7447c262d741795eb",
+  "parent": "a8ea0f86e4c9fd144a573f9e8802d3bb41f6075d",
+  "title": "Include `functools.partial` endpoints in the generated schema (#3736)",
+  "hunks_total": 4,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "starlette/schemas.py",
+      "line_start": 1,
+      "line_end": 5,
+      "hunk": "@@ -1,5 +1,6 @@\n from __future__ import annotations\n \n+import functools\n import inspect\n import re\n from collections.abc import Callable"
+    },
+    {
+      "path": "starlette/schemas.py",
+      "line_start": 66,
+      "line_end": 87,
+      "hunk": "@@ -66,23 +67,24 @@ class BaseSchemaGenerator:\n                     for sub_endpoint in self.get_endpoints(routes)\n                 ]\n                 endpoints_info.extend(sub_endpoints)\n+                continue\n \n-            elif not isinstance(route, Route) or not route.include_in_schema:\n+            if not isinstance(route, Route) or not route.include_in_schema:\n                 continue\n \n-            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):\n-                path = self._remove_converter(route.path)\n+            endpoint = route.endpoint\n+            while isinstance(endpoint, functools.partial):\n+                endpoint = endpoint.func\n+            path = self._remove_converter(route.path)\n+            if inspect.isfunction(endpoint) or inspect.ismethod(endpoint):\n                 for method in route.methods or [\"GET\"]:\n                     if method == \"HEAD\":\n                         continue\n-                    endpoints_info.append(EndpointInfo(path, method.lower(), route.endpoint))\n+                    endpoints_info.append(EndpointInfo(path, method.lower(), endpoint))\n             else:\n-                path = self._remove_converter(route.path)\n                 for method in [\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"query\"]:\n-                    if not hasattr(route.endpoint, method):\n-                        continue\n-                    func = getattr(route.endpoint, method)\n-                    endpoints_info.append(EndpointInfo(path, method.lower(), func))\n+                    if hasattr(endpoint, method):\n+                        endpoints_info.append(EndpointInfo(path, method.lower(), getattr(endpoint, method)))\n \n         return endpoints_info"
+    }
+  ],
+  "diff": "diff --git a/tests/test_schemas.py b/tests/test_schemas.py\nindex 8d580ee..6f96bac 100644\n--- a/tests/test_schemas.py\n+++ b/tests/test_schemas.py\n@@ -1,5 +1,7 @@\n+import functools\n+\n from starlette.applications import Starlette\n from starlette.endpoints import HTTPEndpoint\n from starlette.requests import Request\n from starlette.responses import Response\n from starlette.routing import Host, Mount, Route, Router, WebSocketRoute\n@@ -232,10 +234,28 @@ def test_query_schema_requires_openapi_3_2() -> None:\n \n     assert \"query\" not in schema[\"paths\"][\"/users\"]\n     assert \"query\" not in schema[\"paths\"][\"/orgs\"]\n \n \n+def test_schema_includes_partial_endpoints() -> None:\n+    schema = schemas.get_schema(\n+        routes=[\n+            Route(\"/users\", endpoint=list_users, methods=[\"GET\"]),\n+            Route(\"/orgs\", endpoint=OrganisationsEndpoint),\n+        ]\n+    )\n+    partial_schema = schemas.get_schema(\n+        routes=[\n+            Route(\"/users\", endpoint=functools.partial(list_users), methods=[\"GET\"]),\n+            Route(\"/orgs\", endpoint=functools.partial(OrganisationsEndpoint)),\n+        ]\n+    )\n+\n+    assert set(schema[\"paths\"]) == {\"/users\", \"/orgs\"}\n+    assert partial_schema[\"paths\"] == schema[\"paths\"]\n+\n+\n EXPECTED_SCHEMA = \"\"\"\n info:\n   title: Example API\n   version: '1.0'\n openapi: 3.2.0\n",
+  "exclude": []
+}

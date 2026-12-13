@@ -1,0 +1,16 @@
+{
+  "case": "fastapi-eb75fd07",
+  "strategy": "diff_only",
+  "intent": "Fix the frontend index fallback so dotted navigation paths like /users/john.doe are served, while only honoring explicit HTML/XHTML acceptance instead of wildcard */*.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 63946,
+    "completion_tokens": 25958,
+    "seconds": 225.93
+  },
+  "locations": []
+}

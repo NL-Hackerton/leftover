@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "diff_only",
+  "intent": "fix PEP-678 link markup consistently in the pytest.raises docstring",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 31311,
+    "completion_tokens": 14758,
+    "seconds": 270.74
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/python_api.py",
+      "quote": "representation of the exception and its `PEP-678 <https://peps.python.org/pep-0678/>` `__notes__`",
+      "kind": "docs",
+      "reason": "The diff changes the PEP-678 reference in the same docstring to an anonymous hyperlink (`...>`__`), but this occurrence in the `match` parameter description still lacks the trailing underscore and will not render as a link. It needs the same fix.",
+      "suggested_change": "representation of the exception and its `PEP-678 <https://peps.python.org/pep-0678/>`__ ``__notes__``",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 817,
+      "line_end": 817
+    }
+  ]
+}

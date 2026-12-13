@@ -1,0 +1,19 @@
+{
+  "id": "flask-5544d094",
+  "repo": "flask",
+  "commit": "5544d09477af3221d988ec18b086930c2d9e67cd",
+  "parent": "ab36542260c61f178b6e8f61312b706ac4c5f73e",
+  "title": "re-add flag to skip unguarded app.run from CLI",
+  "hunks_total": 4,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_cli.py",
+      "line_start": 13,
+      "line_end": 19,
+      "hunk": "@@ -13,7 +13,6 @@ import pytest\n from _pytest.monkeypatch import notset\n from click.testing import CliRunner\n \n-from flask import _app_ctx_stack\n from flask import Blueprint\n from flask import current_app\n from flask import Flask"
+    }
+  ],
+  "diff": "diff --git a/src/flask/app.py b/src/flask/app.py\nindex 236a47a8..22dd3953 100644\n--- a/src/flask/app.py\n+++ b/src/flask/app.py\n@@ -914,12 +914,12 @@ class Flask(Scaffold):\n         # Ignore this call so that it doesn't start another server if\n         # the 'flask run' command is used.\n         if os.environ.get(\"FLASK_RUN_FROM_CLI\") == \"true\":\n             if not is_running_from_reloader():\n                 click.secho(\n-                    \" * Ignoring a call to 'app.run()', the server is\"\n-                    \" already being run with the 'flask run' command.\\n\"\n+                    \" * Ignoring a call to 'app.run()' that would block\"\n+                    \" the current 'flask' CLI command.\\n\"\n                     \"   Only call 'app.run()' in an 'if __name__ ==\"\n                     ' \"__main__\"\\' guard.',\n                     fg=\"red\",\n                 )\n \ndiff --git a/src/flask/cli.py b/src/flask/cli.py\nindex 321794b6..af29b2c1 100644\n--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -713,10 +713,15 @@ class FlaskGroup(AppGroup):\n         info_name: str | None,\n         args: list[str],\n         parent: click.Context | None = None,\n         **extra: t.Any,\n     ) -> click.Context:\n+        # Set a flag to tell app.run to become a no-op. If app.run was\n+        # not in a __name__ == __main__ guard, it would start the server\n+        # when importing, blocking whatever command is being called.\n+        os.environ[\"FLASK_RUN_FROM_CLI\"] = \"true\"\n+\n         # Attempt to load .env and .flask env files. The --env-file\n         # option can cause another file to be loaded.\n         if get_load_dotenv(self.load_dotenv):\n             load_dotenv()\n \ndiff --git a/tests/test_cli.py b/tests/test_cli.py\nindex 7d83d865..4934887f 100644\n--- a/tests/test_cli.py\n+++ b/tests/test_cli.py\n@@ -320,17 +320,15 @@ def test_app_cli_has_app_context(app, runner):\n     @click.argument(\"value\", callback=_param_cb)\n     def check(value):\n         app = click.get_current_context().obj.load_app()\n         # the loaded app should be the same as current_app\n         same_app = current_app._get_current_object() is app\n-        # only one app context should be pushed\n-        stack_size = len(_app_ctx_stack._local.stack)\n-        return same_app, stack_size, value\n+        return same_app, value\n \n     cli = FlaskGroup(create_app=lambda: app)\n     result = runner.invoke(cli, [\"check\", \"x\"], standalone_mode=False)\n-    assert result.return_value == (True, 1, True)\n+    assert result.return_value == (True, True)\n \n \n def test_with_appcontext(runner):\n     @click.command()\n     @with_appcontext\n",
+  "exclude": []
+}

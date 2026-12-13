@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "full",
+  "intent": "The change deprecates legacy hook configuration via marks/attributes, but the registered tryfirst/trylast marker help still advertises the legacy mechanism and the generated --markers documentation still shows it.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 985382,
+    "completion_tokens": 44651,
+    "seconds": 498.42
+  },
+  "locations": [
+    {
+      "confidence": 0.55,
+      "kind": "docs",
+      "path": "src/_pytest/config/__init__.py",
+      "quote": "            \"tryfirst: mark a hook implementation function such that the \"\n            \"plugin machinery will try to call it first/as early as possible.\",",
+      "reason": "These tryfirst/trylast marker registrations are exactly the legacy hook-configuration mechanism being deprecated (issue #4562); their help text is shown by `pytest --markers` and should point users to `pytest.hookimpl(tryfirst=True)` instead of presenting them as ordinary markers.",
+      "suggested_change": "Append a deprecation note to the tryfirst/trylast marker help strings (e.g. 'DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.') or stop registering them.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 515
+    },
+    {
+      "confidence": 0.45,
+      "kind": "docs",
+      "path": "doc/en/example/markers.rst",
+      "quote": "@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible.",
+      "reason": "This block is the documented output of `pytest --markers`; it mirrors the marker registration in _pytest/config, so it becomes stale and must be regenerated once the tryfirst/trylast help reflects the deprecation.",
+      "suggested_change": "Regenerate the --markers output (tox -e regen) after updating the marker help text.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 249,
+      "line_end": 249
+    }
+  ]
+}

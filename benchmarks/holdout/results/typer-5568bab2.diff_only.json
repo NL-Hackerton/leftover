@@ -1,0 +1,16 @@
+{
+  "case": "typer-5568bab2",
+  "strategy": "diff_only",
+  "intent": "No other location in the provided repository needs to change for this test-only change to be complete and consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 4787,
+    "completion_tokens": 6055,
+    "seconds": 60.6
+  },
+  "locations": []
+}

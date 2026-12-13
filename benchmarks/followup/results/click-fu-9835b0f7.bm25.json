@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "bm25",
+  "intent": "unused",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 29909,
+    "completion_tokens": 12938,
+    "seconds": 157.4
+  },
+  "locations": [
+    {
+      "path": "tests/test_termui.py",
+      "quote": "def test_get_pager_file_with_real_pager_binary_stream(\n    monkeypatch, capfd, writer, color, expected\n):\n    \"\"\"A real pager should exercise the BinaryIO branch.\"\"\"",
+      "kind": "tests",
+      "reason": "The refactor removed the BinaryIO/binary-buffer pager branch: every pager strategy now yields a text stream that get_pager_file wraps in _PagerWriter. This test still names and documents a BinaryIO branch that no longer exists; rename it and update the docstring to describe exercising the pipe pager's text stream.",
+      "suggested_change": "def test_get_pager_file_with_real_pager(\n    monkeypatch, capfd, writer, color, expected\n):\n    \"\"\"A real pager should exercise the pipe pager's text stream.\"\"\"",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 726,
+      "line_end": 729
+    }
+  ]
+}

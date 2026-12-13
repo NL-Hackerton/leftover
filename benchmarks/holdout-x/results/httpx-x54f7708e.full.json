@@ -1,0 +1,59 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "full",
+  "intent": "no",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 148760,
+    "completion_tokens": 13801,
+    "seconds": 169.94
+  },
+  "locations": [
+    {
+      "confidence": 0.83,
+      "kind": "docs",
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "reason": "`Client.__init__` now accepts `event_hooks`, but the `Client` docstring's parameter list (which is rendered into docs/api.md via mkautodoc) does not mention it. An `event_hooks` entry should be added after `max_redirects`.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks.` entry to the Client docstring parameter list.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "confidence": 0.83,
+      "kind": "docs",
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "reason": "The same gap exists in the `AsyncClient` docstring: `event_hooks` is now a constructor parameter but is not documented in the parameter list, so the generated API docs are incomplete for the async client too.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks.` entry to the AsyncClient docstring parameter list.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "confidence": 0.88,
+      "kind": "tests",
+      "path": "tests/client/test_properties.py",
+      "quote": "    assert client.timeout.pool == expected_timeout",
+      "reason": "The new `event_hooks` property getter and setter on `BaseClient` are never exercised: the added tests only pass hooks through the constructor, while the documented usage `client.event_hooks['request'] = ...` / `client.event_hooks = {...}` is untested. Since the project enforces 100% coverage, these uncovered lines will fail CI unless a property test is added.",
+      "suggested_change": "Add a `test_client_event_hooks` test that reads and assigns `client.event_hooks`.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 51
+    }
+  ]
+}

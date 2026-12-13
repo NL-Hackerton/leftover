@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "diff_only",
+  "intent": "finding leftovers of the importlib module-naming change",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 176354,
+    "completion_tokens": 48527,
+    "seconds": 640.82
+  },
+  "locations": [
+    {
+      "confidence": 0.6,
+      "kind": "call_site",
+      "path": "src/_pytest/config/__init__.py",
+      "quote": "del sys.modules[conftestpath.stem]",
+      "reason": "This cleanup still assumes importlib-mode conftest modules are registered in sys.modules under their file stem. After this change they are registered under a root-relative dotted name, so clearing only the stem no longer removes the cached conftest module and a stale module can be reused.",
+      "suggested_change": "Clear the module name actually used by import_path (the root-relative name), or stop doing this manual cleanup now that importlib names are unique.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 704,
+      "line_end": 704
+    },
+    {
+      "confidence": 0.35,
+      "kind": "call_site",
+      "path": "src/_pytest/pathlib.py",
+      "quote": "        mod = importlib.util.module_from_spec(spec)\n        sys.modules[module_name] = mod\n        spec.loader.exec_module(mod)  # type: ignore[union-attr]",
+      "reason": "The change inserts the module into sys.modules before executing it, but if execution fails the partially initialized module is never removed. Later import_path calls return the cached broken module, so the insertion introduced by this change is incomplete without failure cleanup.",
+      "suggested_change": "Wrap exec_module in try/except and delete sys.modules[module_name] before re-raising.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 713,
+      "line_end": 715
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-a74010f8",
+  "strategy": "bm25",
+  "intent": "no",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 26050,
+    "completion_tokens": 18598,
+    "seconds": 275.34
+  },
+  "locations": [
+    {
+      "path": "typer/_click/core.py",
+      "quote": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")",
+      "kind": "call_site",
+      "reason": "Extra CLI arguments are user-controlled and are interpolated into the usage error without escaping, so terminal control characters still reach the terminal. The newly imported `_escape_control_characters` should be applied here, as the new `extra-argument` test case expects the value to be escaped.",
+      "suggested_change": "Escape each argument before joining and inserting it into the message, e.g. apply `_escape_control_characters` to `str(arg)` for each arg.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 722,
+      "line_end": 722
+    }
+  ]
+}

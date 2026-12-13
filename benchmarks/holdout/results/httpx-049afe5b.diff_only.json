@@ -1,0 +1,31 @@
+{
+  "case": "httpx-049afe5b",
+  "strategy": "diff_only",
+  "intent": "Enabling mypy's disallow_incomplete_defs requires every partially annotated definition (some parameter annotations but no return annotation) to gain its missing return annotation.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 17374,
+    "completion_tokens": 8012,
+    "seconds": 59.0
+  },
+  "locations": [
+    {
+      "path": "tests/conftest.py",
+      "quote": "def serve_in_thread(server: Server):",
+      "kind": "types",
+      "reason": "The `server` parameter is annotated but the return type is missing, which is exactly what `disallow_incomplete_defs` rejects; it should be annotated as an iterator/generator of `Server`.",
+      "suggested_change": "def serve_in_thread(server: Server) -> typing.Iterator[Server]:",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 293,
+      "line_end": 293
+    }
+  ]
+}

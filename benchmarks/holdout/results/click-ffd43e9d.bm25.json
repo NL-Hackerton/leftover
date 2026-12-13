@@ -1,0 +1,31 @@
+{
+  "case": "click-ffd43e9d",
+  "strategy": "bm25",
+  "intent": "The change restores `_compat.should_strip_ansi` in the CliRunner isolation cleanup so the patched function does not leak between invocations.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24945,
+    "completion_tokens": 911,
+    "seconds": 7.0
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        utils.should_strip_ansi = should_strip_ansi  # type: ignore\n        _compat.should_strip_ansi = should_strip_ansi",
+      "kind": "other",
+      "reason": "The new cleanup line uses `old__compat_should_strip_ansi`, but that variable is never saved before patching `_compat.should_strip_ansi`. It must be assigned from `_compat.should_strip_ansi` here (alongside the existing `old_should_strip_ansi` save), otherwise the `finally` block raises `NameError` and the reset never happens.",
+      "suggested_change": "Add `old__compat_should_strip_ansi = _compat.should_strip_ansi` before assigning `_compat.should_strip_ansi = should_strip_ansi`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 318,
+      "line_end": 319
+    }
+  ]
+}

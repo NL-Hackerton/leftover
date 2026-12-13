@@ -1,0 +1,31 @@
+{
+  "case": "click-xb1d172a5",
+  "strategy": "full",
+  "intent": "Replace the old Click logo artwork with the new SVG logo set, updating README and the Sphinx configuration that points at logo/favicon assets, and remove the obsolete artwork/logo.svg.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 226931,
+    "completion_tokens": 843,
+    "seconds": 15.38
+  },
+  "locations": [
+    {
+      "path": "docs/index.rst",
+      "quote": ".. image:: _static/click-logo.png\n    :align: center\n    :scale: 50%\n    :target: https://palletsprojects.com/p/click/",
+      "kind": "docs",
+      "reason": "This is the documentation landing page's logo, still pointing at the old PNG. The change introduces the new SVG assets (click-horizontal.svg, click-icon.svg, click-vertical.svg) and rewires conf.py/README to them, so this reference must be updated to the new SVG as well; leaving it means the docs still render the old logo.",
+      "suggested_change": "Point the image at the new SVG asset, e.g. ``.. image:: _static/click-vertical.svg``, keeping the target/alignment settings.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 9
+    }
+  ]
+}

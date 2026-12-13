@@ -1,0 +1,16 @@
+{
+  "case": "httpx-ea5ffce1",
+  "strategy": "diff_only",
+  "intent": "The change corrects the documentation to state that redirects are followed for HEAD requests too, and removes the obsolete HEAD-specific example.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 4022,
+    "completion_tokens": 1421,
+    "seconds": 16.88
+  },
+  "locations": []
+}

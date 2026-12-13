@@ -1,0 +1,59 @@
+{
+  "case": "flask-b707bf44",
+  "strategy": "full",
+  "intent": "complete the change that preserves the HttpOnly flag when deleting the session cookie",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 273756,
+    "completion_tokens": 7887,
+    "seconds": 113.97
+  },
+  "locations": [
+    {
+      "confidence": 1.0,
+      "kind": "docs",
+      "path": "CHANGES.rst",
+      "quote": "-   Deleting the session cookie uses the ``httponly`` flag.\n    :issue:`4485`",
+      "reason": "This changelog entry was already added by the diff, so it is not a leftover location.",
+      "suggested_change": "Already covered by the diff; no further change needed.",
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 49
+    },
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_basic.py",
+      "quote": "    rv = client.get(\"/clear\", \"http://www.example.com:8080/test/\")\n    cookie = rv.headers[\"set-cookie\"].lower()\n    assert \"session=;\" in cookie\n    assert \"domain=.example.com\" in cookie\n    assert \"path=/\" in cookie\n    assert \"secure\" in cookie\n    assert \"samesite\" in cookie",
+      "reason": "This test already exercises session cookie deletion, but it only asserts secure and samesite. To cover the new behavior it must also assert the HttpOnly flag on the deletion response, e.g. by setting SESSION_COOKIE_HTTPONLY=True and checking \"httponly\" in cookie (or checking it is absent when the config is false).",
+      "suggested_change": "Add an assertion for the httponly flag on the deletion Set-Cookie header.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 347,
+      "line_end": 353
+    },
+    {
+      "confidence": 0.6,
+      "kind": "docs",
+      "path": "docs/config.rst",
+      "quote": ".. py:data:: SESSION_COOKIE_HTTPONLY\n\n    Browsers will not allow JavaScript access to cookies marked as \"HTTP only\"\n    for security.",
+      "reason": "The config docs describe the HttpOnly option but do not mention that it now also applies when the session cookie is deleted. A short note would keep the documented behavior consistent with the change.",
+      "suggested_change": "Note that the flag is applied when the session cookie is both set and deleted.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 219,
+      "line_end": 222
+    }
+  ]
+}

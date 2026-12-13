@@ -1,0 +1,93 @@
+{
+  "repository": "fastapi",
+  "files": 996,
+  "doc_files": 197,
+  "estimated_tokens": 1626405,
+  "usage": {
+    "completion_tokens": 44611,
+    "prompt_tokens": 1259981,
+    "total_tokens": 1304592,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 43883,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 842.05,
+  "request_id": "chatcmpl-mxm8qlsi_jgiq2u",
+  "model": "subq-savant-1.4",
+  "findings": [
+    {
+      "category": "version",
+      "code": {
+        "path": "pyproject.toml",
+        "quote": "dependencies = [\n    \"starlette>=1.6.0\",\n    \"anyio>=4.1.0\",\n    \"pydantic>=2.9.0\",",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 44,
+        "line_end": 47
+      },
+      "confidence": 0.95,
+      "doc": {
+        "path": "docs/en/docs/deployment/versions.md",
+        "quote": "new versions of Pydantic (above `1.0.0`) are always compatible with FastAPI.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 85,
+        "line_end": 85
+      },
+      "explanation": "The versions guide tells users that any Pydantic version above 1.0.0 is compatible with FastAPI and can be pinned, and it shows `pydantic>=2.7.0,<3.0.0` as an example pin. The project metadata requires Pydantic v2 with a minimum of 2.9.0, so neither a Pydantic v1 pin nor the 2.7.0 example is supported.",
+      "related_paths": [],
+      "severity": "medium",
+      "suggested_fix": "Document that FastAPI requires Pydantic v2 (>= 2.9.0) and update the example pin to `pydantic>=2.9.0,<3.0.0`.",
+      "title": "Pydantic v1 is documented as supported although Pydantic v2.9+ is required",
+      "id": "D001",
+      "status": "verified"
+    },
+    {
+      "category": "example",
+      "code": {
+        "path": "tests/test_response_model_as_return_annotation.py",
+        "quote": "    \"/response_model_union-no_annotation-return_model1\",\n    response_model=User | Item,",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 216,
+        "line_end": 217
+      },
+      "confidence": 0.85,
+      "doc": {
+        "path": "docs/en/docs/tutorial/extra-models.md",
+        "quote": "we would get an error, because Python would try to perform an **invalid operation** between `PlaneItem` and `CarItem`",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 187,
+        "line_end": 187
+      },
+      "explanation": "The tutorial says that using a PEP 604 union as a value, `response_model=PlaneItem | CarItem`, would raise an error. FastAPI requires Python >= 3.11, where `A | B` on classes produces `types.UnionType`, FastAPI handles that type (see `fastapi/types.py` and `fastapi/_compat/shared.py`), and the test suite passes `response_model=User | Item`. A similar statement appears in docs/en/docs/advanced/advanced-python-types.md.",
+      "related_paths": [
+        "fastapi/types.py",
+        "fastapi/_compat/shared.py"
+      ],
+      "severity": "low",
+      "suggested_fix": "Remove the claim that `response_model=PlaneItem | CarItem` errors, or note that the vertical bar works on Python 3.10+ and `Union` is only needed for older Python versions.",
+      "title": "Docs claim `response_model=PlaneItem | CarItem` raises an error, but `|` unions are supported",
+      "id": "D002",
+      "status": "verified"
+    }
+  ],
+  "doc_files_reviewed": 60,
+  "raw": "{\n  \"doc_files_reviewed\": 60,\n  \"findings\": [\n    {\n      \"category\": \"version\",\n      \"code\": {\n        \"path\": \"pyproject.toml\",\n        \"quote\": \"dependencies = [\\n    \\\"starlette>=1.6.0\\\",\\n    \\\"anyio>=4.1.0\\\",\\n    \\\"pydantic>=2.9.0\\\",\"\n      },\n      \"confidence\": 0.95,\n      \"doc\": {\n        \"path\": \"docs/en/docs/deployment/versions.md\",\n        \"quote\": \"new versions of Pydantic (above `1.0.0`) are always compatible with FastAPI.\"\n      },\n      \"explanation\": \"The versions guide tells users that any Pydantic version above 1.0.0 is compatible with FastAPI and can be pinned, and it shows `pydantic>=2.7.0,<3.0.0` as an example pin. The project metadata requires Pydantic v2 with a minimum of 2.9.0, so neither a Pydantic v1 pin nor the 2.7.0 example is supported.\",\n      \"related_paths\": [],\n      \"severity\": \"medium\"\n   ,\n      \"suggested_fix\": \"Document that FastAPI requires Pydantic v2 (>= 2.9.0) and update the example pin to `pydantic>=2.9.0,<3.0.0`.\"\n    ,\n      \"title\": \"Pydantic v1 is documented as supported although Pydantic v2.9+ is required\"\n    },\n    {\n      \"category\": \"example\",\n      \"code\": {\n        \"path\": \"tests/test_response_model_as_return_annotation.py\",\n        \"quote\": \"    \\\"/response_model_union-no_annotation-return_model1\\\",\\n    response_model=User | Item,\"\n      },\n      \"confidence\": 0.85,\n      \"doc\": {\n        \"path\": \"docs/en/docs/tutorial/extra-models.md\",\n        \"quote\": \"we would get an error, because Python would try to perform an **invalid operation** between `PlaneItem` and `CarItem`\"\n      },\n      \"explanation\": \"The tutorial says that using a PEP 604 union as a value, `response_model=PlaneItem | CarItem`, would raise an error. FastAPI requires Python >= 3.11, where `A | B` on classes produces `types.UnionType`, FastAPI handles that type (see `fastapi/types.py` and `fastapi/_compat/shared.py`), and the test suite passes `response_model=User | Item`. A similar statement appears in docs/en/docs/advanced/advanced-python-types.md.\",\n      \"related_paths\": [\n        \"fastapi/types.py\",\n        \"fastapi/_compat/shared.py\"\n      ],\n      \"severity\": \"low\"\n    ,\n      \"suggested_fix\": \"Remove the claim that `response_model=PlaneItem | CarItem` errors, or note that the vertical bar works on Python 3.10+ and `Union` is only needed for older Python versions.\"\n    ,\n      \"title\": \"Docs claim `response_model=PlaneItem | CarItem` raises an error, but `|` unions are supported\"\n    }\n  ]\n}"
+}

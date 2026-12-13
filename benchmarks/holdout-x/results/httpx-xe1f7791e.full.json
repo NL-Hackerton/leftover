@@ -1,0 +1,31 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "full",
+  "intent": "ReportLocations",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 146973,
+    "completion_tokens": 12962,
+    "seconds": 176.32
+  },
+  "locations": [
+    {
+      "confidence": 0.76,
+      "kind": "tests",
+      "path": "tests/utils.py",
+      "quote": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\",",
+      "reason": "The transport test helper still decodes the raw method and URL into string form before constructing Request. With Request/URL now accepting the transport API's bytes method and RawURL tuple, it should pass method and url through directly. As written, the new tuple/bytes branches are not exercised by the test suite, and the helper duplicates the logic the change introduces.",
+      "suggested_change": "        request = httpx.Request(\n            method=method,\n            url=url,    (and remove the now-unused scheme/host/port_str/path decoding above)",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 56,
+      "line_end": 58
+    }
+  ]
+}

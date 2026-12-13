@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "full",
+  "intent": "Report locations not covered by the diff",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 1262247,
+    "completion_tokens": 46397,
+    "seconds": 640.42
+  },
+  "locations": [
+    {
+      "confidence": 0.4,
+      "kind": "docs",
+      "path": "doc/en/reference/reference.rst",
+      "quote": ".. confval:: truncation_limit_chars\n   :type: ``int | str``\n   :default: ``640``",
+      "reason": "The option type was widened to int | str, but unlike :confval:`max_warnings` (whose TOML-int support is documented with a versionchanged note) this confval has no note that TOML integers are now accepted while strings remain supported.",
+      "suggested_change": "Add a `.. versionchanged:: 9.2` note after the field list, e.g. 'Added support for specifying the value as an integer in TOML configuration.'",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2674,
+      "line_end": 2676
+    },
+    {
+      "confidence": 0.4,
+      "kind": "docs",
+      "path": "doc/en/reference/reference.rst",
+      "quote": ".. confval:: truncation_limit_lines\n   :type: ``int | str``\n   :default: ``8``",
+      "reason": "Same as truncation_limit_chars: the accepted types changed to int | str, and the confval lacks the versionchanged note that the analogous max_warnings option has.",
+      "suggested_change": "Add a `.. versionchanged:: 9.2` note after the field list, e.g. 'Added support for specifying the value as an integer in TOML configuration.'",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2703,
+      "line_end": 2705
+    }
+  ]
+}

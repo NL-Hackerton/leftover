@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "bm25",
+  "intent": "report missing locations",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 25392,
+    "completion_tokens": 29819,
+    "seconds": 235.07
+  },
+  "locations": [
+    {
+      "path": "testing/test_assertion.py",
+      "quote": "    truncation_limit_lines: str = \"0\",\n    truncation_limit_chars: str = \"0\",",
+      "kind": "types",
+      "reason": "mock_config mocks the truncation ini options, which now accept int as well as str; its annotations still only allow str.",
+      "suggested_change": "truncation_limit_lines: int | str = \"0\", truncation_limit_chars: int | str = \"0\"",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 40,
+      "line_end": 41
+    }
+  ]
+}

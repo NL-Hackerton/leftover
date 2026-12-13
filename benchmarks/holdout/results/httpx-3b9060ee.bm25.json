@@ -1,0 +1,31 @@
+{
+  "case": "httpx-3b9060ee",
+  "strategy": "bm25",
+  "intent": "...",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 25601,
+    "completion_tokens": 26675,
+    "seconds": 496.23
+  },
+  "locations": [
+    {
+      "path": "tests/test_utils.py",
+      "quote": "def test_get_environment_proxies(",
+      "kind": "tests",
+      "reason": "get_environment_proxies() gained a new branch for NO_PROXY entries containing a scheme ('://' in hostname). The unit tests for get_environment_proxies live here and are parametrized over NO_PROXY forms (domains, IPv4, IPv6, localhost). A case for a fully-qualified URL value (e.g. NO_PROXY=http://example.com expected to produce mounts['http://example.com'] = None) must be added to cover the new branch, which is required by the project's 100% coverage policy.",
+      "suggested_change": "Add a NO_PROXY URL case to the parametrized get_environment_proxies test.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 202,
+      "line_end": 202
+    }
+  ]
+}

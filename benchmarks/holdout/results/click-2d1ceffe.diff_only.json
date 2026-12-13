@@ -1,0 +1,16 @@
+{
+  "case": "click-2d1ceffe",
+  "strategy": "diff_only",
+  "intent": "The change only rewords docstrings and comments around handle_parse_result and renames a self-contained test. No other references to the old test name exist, and no other code or documentation repeats the old claim in a way that must be updated for consistency.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 47878,
+    "completion_tokens": 9279,
+    "seconds": 108.19
+  },
+  "locations": []
+}

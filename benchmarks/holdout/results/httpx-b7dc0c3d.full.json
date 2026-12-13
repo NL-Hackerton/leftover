@@ -1,0 +1,31 @@
+{
+  "case": "httpx-b7dc0c3d",
+  "strategy": "full",
+  "intent": "The diff makes IteratorByteStream/AsyncIteratorByteStream iterate (rather than call .read()/.aread()) when the upload stream is a SyncByteStream/AsyncByteStream subclass, since those base classes themselves expose read()/aread() with no chunk-size argument.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 185814,
+    "completion_tokens": 13701,
+    "seconds": 124.65
+  },
+  "locations": [
+    {
+      "confidence": 0.8,
+      "kind": "tests",
+      "path": "tests/test_content.py",
+      "quote": "def test_response_invalid_argument():\n    with pytest.raises(TypeError):\n        encode_response(123)  # type: ignore",
+      "reason": "The diff adds two new conditional branches (`not isinstance(self._stream, SyncByteStream)` and `not isinstance(self._stream, AsyncByteStream)`). This project enforces 100% coverage (README \"100% test coverage\", scripts/coverage), so tests exercising SyncByteStream/AsyncByteStream subclasses that also expose read()/aread() must be added alongside the existing stream tests in tests/test_content.py (e.g. the ones next to test_bytesio_content / test_async_bytesio_content). Without them the new branches are uncovered and the regression is untested.",
+      "suggested_change": "Add sync and async tests that pass a custom stream subclassing httpx.SyncByteStream/httpx.AsyncByteStream (with a read/aread method) to encode_request(content=...) and assert the yielded byte content, covering both the new isinstance branches.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 448,
+      "line_end": 450
+    }
+  ]
+}

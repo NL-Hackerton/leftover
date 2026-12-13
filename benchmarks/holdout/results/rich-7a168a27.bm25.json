@@ -1,0 +1,31 @@
+{
+  "case": "rich-7a168a27",
+  "strategy": "bm25",
+  "intent": "The diff adds a `:ref:`Padding`` cross-reference in docs/source/tables.rst, but docs/source/padding.rst has no corresponding explicit label. Sphinx resolves :ref: targets only from explicit labels (implicit section titles are not registered), so the new reference is undefined and the docs build would warn. Add `.. _Padding:` (or a matching lowercase label) above the section heading.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 22766,
+    "completion_tokens": 44511,
+    "seconds": 978.9
+  },
+  "locations": [
+    {
+      "path": "docs/source/padding.rst",
+      "quote": "Padding\n=======\n\nThe :class:`~rich.padding.Padding` class may be used to add whitespace around text or other renderable.",
+      "kind": "docs",
+      "reason": "Missing target label for the :ref:`Padding` reference added to tables.rst.",
+      "suggested_change": "Insert `.. _Padding:` before the `Padding` section heading.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 4
+    }
+  ]
+}

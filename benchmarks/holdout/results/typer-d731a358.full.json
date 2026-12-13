@@ -1,0 +1,31 @@
+{
+  "case": "typer-d731a358",
+  "strategy": "full",
+  "intent": "Remove the sync-dependencies mechanism from the build configuration",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 350616,
+    "completion_tokens": 1094,
+    "seconds": 23.9
+  },
+  "locations": [
+    {
+      "path": "pdm_build.py",
+      "quote": "    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n        \"_internal-slim-build\"\n    ][\"sync-dependencies\"]",
+      "kind": "docs",
+      "reason": "The diff removed the sync-dependencies handling at the bottom of this function and removed the key from pyproject.toml, but this earlier block still reads the now-missing `sync-dependencies` key from the config, which would raise a KeyError on build. It must be removed as well.",
+      "suggested_change": "Remove this block, as sync_dependencies is no longer used.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 16
+    }
+  ]
+}

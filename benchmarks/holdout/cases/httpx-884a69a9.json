@@ -1,0 +1,19 @@
+{
+  "id": "httpx-884a69a9",
+  "repo": "httpx",
+  "commit": "884a69a902cdff9a42e50fa8da5e9373c7aadf5d",
+  "parent": "5098f47444160991a7152784c73cb984805c7dd9",
+  "title": "Typing: enable strict_equality (#2480)",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "tests/test_status_codes.py",
+      "line_start": 2,
+      "line_end": 6,
+      "hunk": "@@ -2,7 +2,8 @@ import httpx\n \n \n def test_status_code_as_int():\n-    assert httpx.codes.NOT_FOUND == 404\n+    # mypy doesn't (yet) recognize that IntEnum members are ints, so ignore it here\n+    assert httpx.codes.NOT_FOUND == 404  # type: ignore[comparison-overlap]\n     assert str(httpx.codes.NOT_FOUND) == \"404\""
+    }
+  ],
+  "diff": "diff --git a/setup.cfg b/setup.cfg\nindex 58cb1d2..385e71c 100644\n--- a/setup.cfg\n+++ b/setup.cfg\n@@ -16,10 +16,11 @@ disallow_untyped_decorators = True\n warn_redundant_casts = True\n strict_concatenate = True\n disallow_incomplete_defs = True\n no_implicit_reexport = True\n warn_return_any = True\n+strict_equality = True\n \n [mypy-tests.*]\n disallow_untyped_defs = False\n check_untyped_defs = True\n \ndiff --git a/tests/test_wsgi.py b/tests/test_wsgi.py\nindex c1439d7..94e5643 100644\n--- a/tests/test_wsgi.py\n+++ b/tests/test_wsgi.py\n@@ -142,11 +142,11 @@ def test_logging():\n         pytest.param(\"http://www.example.org\", \"80\", id=\"auto-http\"),\n         pytest.param(\"https://www.example.org\", \"443\", id=\"auto-https\"),\n         pytest.param(\"http://www.example.org:8000\", \"8000\", id=\"explicit-port\"),\n     ],\n )\n-def test_wsgi_server_port(url: str, expected_server_port: int) -> None:\n+def test_wsgi_server_port(url: str, expected_server_port: str) -> None:\n     \"\"\"\n     SERVER_PORT is populated correctly from the requested URL.\n     \"\"\"\n     hello_world_app = application_factory([b\"Hello, World!\"])\n     server_port: str\n",
+  "exclude": []
+}

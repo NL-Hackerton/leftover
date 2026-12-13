@@ -1,0 +1,31 @@
+{
+  "case": "rich-7a168a27",
+  "strategy": "diff_only",
+  "intent": "Fix typos and formatting issues in the Rich documentation",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 7521,
+    "completion_tokens": 19061,
+    "seconds": 417.14
+  },
+  "locations": [
+    {
+      "path": "docs/source/text.rst",
+      "quote": "    console.print(text.spans)",
+      "kind": "docs",
+      "reason": "The ANSI example and the following assemble example are now described as equivalent, but this example still prints text.spans while the assemble example prints text. The print call should be made consistent, most likely by changing it to console.print(text).",
+      "suggested_change": "    console.print(text)",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 32,
+      "line_end": 32
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-f35ae0da",
+  "strategy": "diff_only",
+  "intent": "The change adds ANSI-aware rendering in `_make_rich_text`, but the new helper references a constant that does not exist in the module, so it cannot work.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 9915,
+    "completion_tokens": 1796,
+    "seconds": 25.71
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "def _has_ansi_character(text: str) -> bool:\n    return ANSI_PREFIX in text",
+      "kind": "other",
+      "reason": "`ANSI_PREFIX` is referenced but never defined or imported anywhere in the module. The change needs to define it (e.g. `ANSI_PREFIX = \"\\x1b[\"`) alongside the other module constants, or replace the reference with the literal/escape-sequence check.",
+      "suggested_change": "Add an `ANSI_PREFIX = \"\\x1b[\"` constant near the other module-level constants (or use the literal directly in `_has_ansi_character`).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 127,
+      "line_end": 128
+    }
+  ]
+}

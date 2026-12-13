@@ -1,0 +1,73 @@
+{
+  "case": "starlette-6ad24bb7",
+  "strategy": "full",
+  "intent": "The diff moves host-header validation into `starlette._utils.parse_host_header`, but that helper is never defined, is used without being imported, and leaves `re` unused in `datastructures.py`.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 4,
+    "verified": 3,
+    "matching": 2,
+    "prompt_tokens": 251489,
+    "completion_tokens": 6001,
+    "seconds": 60.78
+  },
+  "locations": [
+    {
+      "confidence": 10,
+      "kind": "tests",
+      "path": "tests/test__utils.py",
+      "quote": "from starlette._utils import create_collapsing_task_group, get_route_path, is_async_callable",
+      "reason": "The new `parse_host_header` helper in `starlette._utils` (moved host-validation logic from `datastructures`) has no direct unit tests; this module is where `_utils` helpers are tested, and the project enforces 100% coverage. Add tests for valid hosts, ports, bracketed IPv6, and invalid host headers.",
+      "suggested_change": "Import `parse_host_header` here and add a parametrized test covering valid hostnames, host:port, `[::1]`, `[::1]:8000`, and rejected values such as `[::1]evil`, `user@host`, and paths.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 8
+    },
+    {
+      "confidence": 10,
+      "kind": "other",
+      "path": "starlette/_utils.py",
+      "quote": "_HOST_RE = re.compile(r\"^([a-z0-9._~%!$&'()*+,;=-]+|\\[[a-f0-9]*:[a-f0-9.:]+\\])(?::[0-9]+)?$\", re.IGNORECASE)",
+      "reason": "`parse_host_header` is imported from `starlette._utils` by `trustedhost.py` and called by `URL.__init__`, but the function does not exist anywhere in the repository. The new `_HOST_RE` is unused without it. Define `parse_host_header(host_header: str) -> str | None` next to the regex (validating with `_HOST_RE.fullmatch` and stripping the port, preserving brackets for IPv6).",
+      "suggested_change": "Add:\n```python\ndef parse_host_header(host_header: str) -> str | None:\n    match = _HOST_RE.fullmatch(host_header)\n    if match is None:\n        return None\n    host = match.group(1)\n    return host\n```\n(make sure the port is dropped without breaking bracketed IPv6 addresses).",
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 35,
+      "line_end": 35
+    },
+    {
+      "confidence": 10,
+      "kind": "other",
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "reason": "`URL.__init__` now calls `parse_host_header`, but `datastructures.py` never imports it, so the module raises `NameError` at runtime (and the old `_HOST_RE` was removed). Add `from starlette._utils import parse_host_header` to the Starlette import block.",
+      "suggested_change": "Insert `from starlette._utils import parse_host_header` above the `starlette.concurrency` import.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 10
+    },
+    {
+      "confidence": 9,
+      "kind": "other",
+      "path": "starlette/datastructures.py",
+      "quote": "import re\nfrom collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "reason": "The only use of `re` in this module (`_HOST_RE`) was removed by the diff, so `import re` is now unused and `ruff` (F401) fails the lint checks.",
+      "suggested_change": "Remove `import re`.",
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 4
+    }
+  ]
+}

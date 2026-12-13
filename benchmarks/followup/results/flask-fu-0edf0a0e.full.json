@@ -1,0 +1,31 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 229712,
+    "completion_tokens": 8899,
+    "seconds": 130.6
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security\n-------------",
+      "kind": "docs",
+      "reason": "The diff introduces references to :ref:`json_security` (underscore) in CHANGES and in the jsonify docstring in flask/json.py, but the section label in this file is spelled json-security (hyphen). Sphinx will not resolve the new references, so the documentation build (which runs with -W) fails. Either this label must be renamed/aliased to json_security or the new references must use json-security.",
+      "suggested_change": "Rename the label to `.. _json_security:` (or add it as an alias) so it matches the references added by the change.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 96
+    }
+  ]
+}

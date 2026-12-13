@@ -1,0 +1,59 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "bm25",
+  "intent": "Find every location that must also change for the jsonify top-level array support to be complete.",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 25255,
+    "completion_tokens": 18450,
+    "seconds": 284.7
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security\n-------------",
+      "kind": "docs",
+      "reason": "CHANGES and flask/json.py now reference :ref:`json_security`, but this target is still named `json-security`. Sphinx treats hyphens and underscores as different names, so both new references are broken. Rename the label to json_security (or change the two new references back to json-security).",
+      "suggested_change": ".. _json_security:",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 96
+    },
+    {
+      "path": "docs/upgrading.rst",
+      "quote": "    Trying to register a handler on an instance now raises :exc:`ValueError`.",
+      "kind": "docs",
+      "reason": "The jsonify change is backward incompatible, but the Version 1.0 upgrading notes do not mention it. jsonify no longer passes its arguments to dict(): a single positional argument is serialized directly, and passing both positional and keyword arguments now raises TypeError. Add an upgrading paragraph after this note.",
+      "suggested_change": "Add a paragraph describing the changed jsonify argument semantics.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 51
+    },
+    {
+      "path": "tests/test_helpers.py",
+      "quote": "        for url in '/args_unpack', '/array':\n            rv = c.get(url)\n            assert rv.mimetype == 'application/json'\n            assert flask.json.loads(rv.data) == l",
+      "kind": "tests",
+      "reason": "The new `if args and kwargs: raise TypeError(...)` branch in jsonify is not covered. Add a test asserting that jsonify with both positional and keyword arguments raises TypeError, for example with pytest.raises(TypeError): flask.jsonify(1, a=2).",
+      "suggested_change": "Add a test for jsonify() receiving both args and kwargs.",
+      "confidence": 0.55,
+      "id": "L003",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 151,
+      "line_end": 154
+    }
+  ]
+}

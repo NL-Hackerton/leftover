@@ -1,0 +1,21 @@
+{
+  "id": "rich-xba2806e7",
+  "repo": "rich",
+  "commit": "ba2806e7f472d6c8e0118ce143562594be7f747b",
+  "parent": "05a6b9b17a7c778756187f15d6d4bf693db6345f",
+  "title": "don't strip whitespace when soft_wrap is True",
+  "hunks_total": 3,
+  "files_total": 2,
+  "held_out": [
+    {
+      "path": "tests/test_text.py",
+      "line_start": 1092,
+      "line_end": 1094,
+      "hunk": "@@ -1092,3 +1092,21 @@ def test_append_loop_regression() -> None:\n     b = Text(\"two\", \"blue\")\n     b.append_text(b)\n     assert b.plain == \"twotwo\"\n+\n+\n+def test_soft_wrap() -> None:\n+    \"\"\"Regression test for https://github.com/Textualize/rich/issues/3841\n+\n+    Soft wrap should not strip trailing whitespace.\n+\n+    \"\"\"\n+    console = Console(color_system=\"standard\", width=80, force_terminal=True)\n+    text = Text(\" Hello World \", style=\"white on blue\")\n+\n+    with console.capture() as capture:\n+        console.print(text, soft_wrap=True)\n+\n+    output = capture.get()\n+    print(repr(output))\n+    expected = \"\\x1b[37;44m Hello World \\x1b[0m\\n\"\n+    assert output == expected"
+    }
+  ],
+  "diff": "diff --git a/rich/text.py b/rich/text.py\nindex b5b114b4..9ac3ec25 100644\n--- a/rich/text.py\n+++ b/rich/text.py\n@@ -689,11 +689,10 @@ class Text(JupyterMixin):\n     def __rich_console__(\n         self, console: \"Console\", options: \"ConsoleOptions\"\n     ) -> Iterable[Segment]:\n         tab_size: int = console.tab_size if self.tab_size is None else self.tab_size\n         justify = self.justify or options.justify or DEFAULT_JUSTIFY\n-\n         overflow = self.overflow or options.overflow or DEFAULT_OVERFLOW\n \n         lines = self.wrap(\n             console,\n             options.max_width,\n@@ -1230,14 +1229,15 @@ class Text(JupyterMixin):\n         lines = Lines()\n         for line in self.split(allow_blank=True):\n             if \"\\t\" in line:\n                 line.expand_tabs(tab_size)\n             if no_wrap:\n-                new_lines = Lines([line])\n-            else:\n-                offsets = divide_line(str(line), width, fold=wrap_overflow == \"fold\")\n-                new_lines = line.divide(offsets)\n+                lines.append(line)\n+                continue\n+\n+            offsets = divide_line(str(line), width, fold=wrap_overflow == \"fold\")\n+            new_lines = line.divide(offsets)\n             for line in new_lines:\n                 line.rstrip_end(width)\n             if wrap_justify:\n                 new_lines.justify(\n                     console, width, justify=wrap_justify, overflow=wrap_overflow\n",
+  "exclude": [
+    "README.*.md"
+  ]
+}

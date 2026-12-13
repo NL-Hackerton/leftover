@@ -1,0 +1,21 @@
+{
+  "id": "rich-aa092929",
+  "repo": "rich",
+  "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+  "parent": "d14b304aa45bf0759729f4e066606065daa341c8",
+  "title": "fix issue splitting segments",
+  "hunks_total": 3,
+  "files_total": 3,
+  "held_out": [
+    {
+      "path": "rich/segment.py",
+      "line_start": 119,
+      "line_end": 125,
+      "hunk": "@@ -119,7 +119,7 @@ class Segment(NamedTuple):\n \n         cell_size = get_character_cell_size\n \n-        pos = int((cut / cell_length) * len(text))\n+        pos = int((cut / cell_length) * (len(text) - 1))\n \n         before = text[:pos]\n         cell_pos = cell_len(before)"
+    }
+  ],
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex f3af54fd..ab3c436e 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -3,10 +3,16 @@\n All notable changes to this project will be documented in this file.\n \n The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\n and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n \n+## [13.0.1] - 2022-01-06\n+\n+### Fixed\n+\n+- Fixed issue with Segment.split_cells for mixed single and double cell widths\n+\n ## [13.0.0] - 2022-12-30\n \n ### Fixed\n \n - Reversed `pre` and `code` tags in base HTML format https://github.com/Textualize/rich/pull/2642\ndiff --git a/tests/test_segment.py b/tests/test_segment.py\nindex 5c3bbc39..3db60b90 100644\n--- a/tests/test_segment.py\n+++ b/tests/test_segment.py\n@@ -271,10 +271,15 @@ def test_divide_edge_2():\n         (\"\ud83d\udca9\ud83d\udca9\ud83d\udca9\ud83d\udca9\ud83d\udca9\", 3, (Segment(\"\ud83d\udca9 \"), Segment(\" \ud83d\udca9\ud83d\udca9\ud83d\udca9\"))),\n         (\"\ud83d\udca9\ud83d\udca9\ud83d\udca9\ud83d\udca9\ud83d\udca9\", 4, (Segment(\"\ud83d\udca9\ud83d\udca9\"), Segment(\"\ud83d\udca9\ud83d\udca9\ud83d\udca9\"))),\n         (\"\ud83d\udca9X\ud83d\udca9Y\ud83d\udca9Z\ud83d\udca9A\ud83d\udca9\", 4, (Segment(\"\ud83d\udca9X \"), Segment(\" Y\ud83d\udca9Z\ud83d\udca9A\ud83d\udca9\"))),\n         (\"XYZABC\", 4, (Segment(\"XYZA\"), Segment(\"BC\"))),\n         (\"XYZABC\", 5, (Segment(\"XYZAB\"), Segment(\"C\"))),\n+        (\n+            \"a1\u3042\uff11\uff11bcdaef\",\n+            9,\n+            (Segment(\"a1\u3042\uff11\uff11b\"), Segment(\"cdaef\")),\n+        ),\n     ],\n )\n def test_split_cells_emoji(text, split, result):\n     assert Segment(text).split_cells(split) == result\n \n",
+  "exclude": [
+    "README.*.md"
+  ]
+}

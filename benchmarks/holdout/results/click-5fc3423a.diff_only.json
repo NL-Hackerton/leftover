@@ -1,0 +1,31 @@
+{
+  "case": "click-5fc3423a",
+  "strategy": "diff_only",
+  "intent": "Context.invoke must not pass Sentinel.UNSET defaults to callbacks; the new parameterized test expects None for unset defaults.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21490,
+    "completion_tokens": 11258,
+    "seconds": 222.36
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "ctx, param.get_default(ctx)",
+      "kind": "call_site",
+      "reason": "Context.invoke fills missing keyword arguments from Parameter.get_default(ctx), which can return Sentinel.UNSET. The new tests expect None for unset defaults, so this value must be converted from UNSET to None before being type-cast and passed to the invoked callback.",
+      "suggested_change": "value = param.get_default(ctx); if value is UNSET: value = None; kwargs[param.name] = param.type_cast_value(ctx, value)",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 803,
+      "line_end": 803
+    }
+  ]
+}

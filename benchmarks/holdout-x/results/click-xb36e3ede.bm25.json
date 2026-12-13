@@ -1,0 +1,32 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "bm25",
+  "intent": "Find locations that must also change",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 24646,
+    "completion_tokens": 39041,
+    "seconds": 783.02
+  },
+  "locations": [
+    {
+      "path": "tests/test_defaults.py",
+      "quote": "is_flag=True, multiple=True",
+      "kind": "tests",
+      "reason": "This is the test that asserts the old TypeError for combining multiple=True with a flag. Since the change removes that error and allows the combination, the test must be removed or rewritten; otherwise it will continue to expect the old failure.",
+      "suggested_change": "remove or update the test to assert the new multiple-flag behavior instead of raising TypeError",
+      "confidence": 0.5,
+      "id": "L001",
+      "status": "already_changed",
+      "corrected_from": "tests/test_options.py",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 50,
+      "line_end": 50
+    }
+  ]
+}

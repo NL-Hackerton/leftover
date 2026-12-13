@@ -1,0 +1,31 @@
+{
+  "case": "starlette-764dab0d",
+  "strategy": "bm25",
+  "intent": "Ignore malformed Host header when constructing request.url",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24221,
+    "completion_tokens": 1635,
+    "seconds": 24.54
+  },
+  "locations": [
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "_CovariantValueType = TypeVar(\"_CovariantValueType\", covariant=True)\n\n\nclass URL:",
+      "kind": "sibling_implementation",
+      "reason": "URL.__init__ now calls _HOST_RE.fullmatch(host_header), but _HOST_RE is never defined in the module. The regex (compiled with re, which is imported but otherwise unused) must be added here; it must accept valid Host values including a port (e.g. example.com:8000, per test_url_from_scope) while rejecting the malformed values covered by the new test.",
+      "suggested_change": "Define `_HOST_RE = re.compile(r\"...\")` before class URL, matching a valid host[:port] (and bracketed IPv6) header.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 22,
+      "line_end": 25
+    }
+  ]
+}

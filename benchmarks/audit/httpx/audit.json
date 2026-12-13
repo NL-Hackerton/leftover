@@ -1,0 +1,305 @@
+{
+  "repository": "httpx",
+  "files": 98,
+  "doc_files": 30,
+  "estimated_tokens": 275563,
+  "usage": {
+    "completion_tokens": 24648,
+    "prompt_tokens": 270131,
+    "total_tokens": 294779,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 22578,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "seconds": 412.87,
+  "request_id": "chatcmpl-mxm8ggp9_jyxjbt",
+  "model": "subq-savant-1.4",
+  "findings": [
+    {
+      "category": "version",
+      "code": {
+        "path": "pyproject.toml",
+        "quote": "requires-python = \">=3.10\"",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 9,
+        "line_end": 9
+      },
+      "confidence": 0.97,
+      "doc": {
+        "path": "README.md",
+        "quote": "HTTPX requires Python 3.9+.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 104,
+        "line_end": 104
+      },
+      "explanation": "README claims Python 3.9+ support, but the packaging metadata requires Python >=3.10 (and docs/index.md repeats the 3.9+ claim).",
+      "related_paths": [
+        "docs/index.md"
+      ],
+      "severity": "high",
+      "suggested_fix": "Update the documented minimum Python version to 3.10+ (in README.md and docs/index.md).",
+      "title": "README advertises Python 3.9+ while packaging requires 3.10+",
+      "id": "D001",
+      "status": "verified"
+    },
+    {
+      "category": "renamed_or_removed",
+      "code": {
+        "path": "httpx/_models.py",
+        "quote": "        self.next_request: Request | None = None",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 538,
+        "line_end": 538
+      },
+      "confidence": 0.96,
+      "doc": {
+        "path": "docs/api.md",
+        "quote": "* `def .next()` - **Response**",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 81,
+        "line_end": 81
+      },
+      "explanation": "The API reference lists Response.next()/anext() methods, but responses only expose the next_request attribute; the methods were removed.",
+      "related_paths": [],
+      "severity": "medium",
+      "suggested_fix": "Replace `.next()`/`.anext()` with the `next_request` attribute in docs/api.md.",
+      "title": "Response.next()/anext() documented but no longer exist",
+      "id": "D002",
+      "status": "verified"
+    },
+    {
+      "category": "renamed_or_removed",
+      "code": {
+        "path": "httpx/_transports/__init__.py",
+        "quote": "__all__ = [\n    \"ASGITransport\",\n    \"AsyncBaseTransport\",\n    \"BaseTransport\",\n    \"AsyncHTTPTransport\",\n    \"HTTPTransport\",\n    \"MockTransport\",\n    \"WSGITransport\",\n]",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 7,
+        "line_end": 15
+      },
+      "confidence": 0.94,
+      "doc": {
+        "path": "docs/advanced/transports.md",
+        "quote": "transport = httpx.Mounts({",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 190,
+        "line_end": 190
+      },
+      "explanation": "The docs show constructing httpx.Mounts, but no Mounts class exists in the package; mounts are passed as a plain mapping of URL patterns to transports.",
+      "related_paths": [
+        "httpx/__init__.py"
+      ],
+      "severity": "medium",
+      "suggested_fix": "Replace the `httpx.Mounts(...)` example with a plain dict passed as `mounts=...` to the client.",
+      "title": "Docs use nonexistent httpx.Mounts class",
+      "id": "D003",
+      "status": "verified"
+    },
+    {
+      "category": "signature",
+      "code": {
+        "path": "httpx/_transports/base.py",
+        "quote": "    def handle_request(self, request: Request) -> Response:",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 26,
+        "line_end": 26
+      },
+      "confidence": 0.95,
+      "doc": {
+        "path": "docs/advanced/transports.md",
+        "quote": "    def handle_request(self, method, url, headers, stream, extensions):",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 285,
+        "line_end": 285
+      },
+      "explanation": "The mounting-transports example implements the obsolete transport signature taking method/url/headers/stream/extensions and returning a tuple; the current Transport API takes a single Request and returns a Response.",
+      "related_paths": [],
+      "severity": "medium",
+      "suggested_fix": "Rewrite the example to subclass BaseTransport and implement handle_request(self, request) returning httpx.Response.",
+      "title": "Mounting example uses the old low-level handle_request signature",
+      "id": "D004",
+      "status": "verified"
+    },
+    {
+      "category": "behavior",
+      "code": {
+        "path": "httpx/_transports/default.py",
+        "quote": "        elif proxy.url.scheme in (\"http\", \"https\"):\n            self._pool = httpcore.HTTPProxy(",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 168,
+        "line_end": 169
+      },
+      "confidence": 0.9,
+      "doc": {
+        "path": "docs/troubleshooting.md",
+        "quote": "HTTPX does not properly support HTTPS proxies at this time.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 63,
+        "line_end": 63
+      },
+      "explanation": "The troubleshooting page says HTTPS proxies are unsupported, but the transports handle the https proxy scheme (with proxy_ssl_context) and Proxy accepts https URLs.",
+      "related_paths": [
+        "httpx/_config.py"
+      ],
+      "severity": "medium",
+      "suggested_fix": "Update the troubleshooting page to reflect current HTTPS proxy support (via `proxy=` and `Proxy(ssl_context=...)`).",
+      "title": "Troubleshooting guide says HTTPS proxies are unsupported",
+      "id": "D005",
+      "status": "verified"
+    },
+    {
+      "category": "behavior",
+      "code": {
+        "path": "httpx/_models.py",
+        "quote": "        default_encoding: str | typing.Callable[[bytes], str] = \"utf-8\",",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 529,
+        "line_end": 529
+      },
+      "confidence": 0.9,
+      "doc": {
+        "path": "docs/compatibility.md",
+        "quote": "HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`.",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 101,
+        "line_end": 101
+      },
+      "explanation": "The compatibility guide claims charset_normalizer-based detection, but the implementation defaults to utf-8 and only auto-detects when a callable is supplied as default_encoding; charset_normalizer is not a dependency or import.",
+      "related_paths": [
+        "docs/advanced/text-encodings.md"
+      ],
+      "severity": "medium",
+      "suggested_fix": "Describe the actual default (utf-8) and note that auto-detection requires passing a callable (e.g. chardet) as default_encoding.",
+      "title": "Compatibility guide describes charset_normalizer auto-detection that isn't implemented",
+      "id": "D006",
+      "status": "verified"
+    },
+    {
+      "category": "renamed_or_removed",
+      "code": {
+        "path": "httpx/_urls.py",
+        "quote": "        query = self._uri_reference.query or \"\"\n        return query.encode(\"ascii\")",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 271,
+        "line_end": 272
+      },
+      "confidence": 0.92,
+      "doc": {
+        "path": "httpx/_urls.py",
+        "quote": "    assert url.query == b\"?search=ab\"",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 28,
+        "line_end": 28
+      },
+      "explanation": "The URL class docstring example expects the query to include the leading '?', but URL.query returns the raw query without the leading '?' (as its own docstring states).",
+      "related_paths": [],
+      "severity": "low",
+      "suggested_fix": "Fix the class docstring example to `assert url.query == b\"search=ab\"`.",
+      "title": "URL class docstring expects a leading '?' in .query",
+      "id": "D007",
+      "status": "verified"
+    },
+    {
+      "category": "example",
+      "code": {
+        "path": "httpx/_urls.py",
+        "quote": "                \"Invalid type for url.  Expected str or httpx.URL,\"",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 122,
+        "line_end": 122
+      },
+      "confidence": 0.9,
+      "doc": {
+        "path": "httpx/_transports/base.py",
+        "quote": "                    url=(b\"https\", b\"www.example.com\", 443, b\"/\"),",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 45,
+        "line_end": 45
+      },
+      "explanation": "The BaseTransport.handle_request docstring example constructs a Request with a tuple URL, but URL() only accepts a string or httpx.URL and raises TypeError otherwise; the example cannot run.",
+      "related_paths": [
+        "httpx/_models.py"
+      ],
+      "severity": "low",
+      "suggested_fix": "Update the docstring example to build the request with a URL string (e.g. \"https://www.example.com/\").",
+      "title": "Transport docstring example passes a tuple as the request URL",
+      "id": "D008",
+      "status": "verified"
+    },
+    {
+      "category": "behavior",
+      "code": {
+        "path": "httpx/_multipart.py",
+        "quote": "                filename, fileobj, content_type, headers = value  # type: ignore",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 143,
+        "line_end": 143
+      },
+      "confidence": 0.85,
+      "doc": {
+        "path": "docs/advanced/clients.md",
+        "quote": "More specifically, if a tuple is used as a value, it must have between 2 and 3 elements:",
+        "found": true,
+        "match": "exact",
+        "score": 100.0,
+        "line_start": 286,
+        "line_end": 286
+      },
+      "explanation": "The multipart docs say a file tuple must have 2-3 elements, but FileField also accepts a 4-element tuple (filename, file, content type, headers), as exercised by the test suite.",
+      "related_paths": [
+        "tests/test_multipart.py"
+      ],
+      "severity": "low",
+      "suggested_fix": "Document the optional 4th element (per-file headers) for multipart file tuples.",
+      "title": "Multipart docs cap file tuples at 3 elements while code supports 4",
+      "id": "D009",
+      "status": "verified"
+    }
+  ],
+  "doc_files_reviewed": 24,
+  "raw": "{\n  \"doc_files_reviewed\": 24,\n  \"findings\": [\n    {\n      \"category\": \"version\",\n      \"code\": {\n        \"path\": \"pyproject.toml\",\n        \"quote\": \"requires-python = \\\">=3.10\\\"\"\n      },\n      \"confidence\": 0.97,\n      \"doc\": {\n        \"path\": \"README.md\",\n        \"quote\": \"HTTPX requires Python 3.9+.\"\n      },\n      \"explanation\": \"README claims Python 3.9+ support, but the packaging metadata requires Python >=3.10 (and docs/index.md repeats the 3.9+ claim).\",\n      \"related_paths\": [\n        \"docs/index.md\"\n      ],\n      \"severity\": \"high\"\n    ,\"suggested_fix\": \"Update the documented minimum Python version to 3.10+ (in README.md and docs/index.md).\"\n    ,\"title\": \"README advertises Python 3.9+ while packaging requires 3.10+\"\n    },\n    {\n      \"category\": \"renamed_or_removed\",\n      \"code\": {\n        \"path\": \"httpx/_models.py\",\n        \"quote\": \"        self.next_request: Request | None = None\"\n      },\n      \"confidence\": 0.96,\n      \"doc\": {\n        \"path\": \"docs/api.md\",\n        \"quote\": \"* `def .next()` - **Response**\"\n      },\n      \"explanation\": \"The API reference lists Response.next()/anext() methods, but responses only expose the next_request attribute; the methods were removed.\",\n      \"related_paths\": [],\n      \"severity\": \"medium\"\n    ,\"suggested_fix\": \"Replace `.next()`/`.anext()` with the `next_request` attribute in docs/api.md.\"\n    ,\"title\": \"Response.next()/anext() documented but no longer exist\"\n    },\n    {\n      \"category\": \"renamed_or_removed\",\n      \"code\": {\n        \"path\": \"httpx/_transports/__init__.py\",\n        \"quote\": \"__all__ = [\\n    \\\"ASGITransport\\\",\\n    \\\"AsyncBaseTransport\\\",\\n    \\\"BaseTransport\\\",\\n    \\\"AsyncHTTPTransport\\\",\\n    \\\"HTTPTransport\\\",\\n    \\\"MockTransport\\\",\\n    \\\"WSGITransport\\\",\\n]\"\n      },\n      \"confidence\": 0.94,\n      \"doc\": {\n        \"path\": \"docs/advanced/transports.md\",\n        \"quote\": \"transport = httpx.Mounts({\"\n      },\n      \"explanation\": \"The docs show constructing httpx.Mounts, but no Mounts class exists in the package; mounts are passed as a plain mapping of URL patterns to transports.\",\n      \"related_paths\": [\n        \"httpx/__init__.py\"\n      ],\n      \"severity\": \"medium\"\n    ,\"suggested_fix\": \"Replace the `httpx.Mounts(...)` example with a plain dict passed as `mounts=...` to the client.\"\n    ,\"title\": \"Docs use nonexistent httpx.Mounts class\"\n    },\n    {\n      \"category\": \"signature\",\n      \"code\": {\n        \"path\": \"httpx/_transports/base.py\",\n        \"quote\": \"    def handle_request(self, request: Request) -> Response:\"\n      },\n      \"confidence\": 0.95,\n      \"doc\": {\n        \"path\": \"docs/advanced/transports.md\",\n        \"quote\": \"    def handle_request(self, method, url, headers, stream, extensions):\"\n      },\n      \"explanation\": \"The mounting-transports example implements the obsolete transport signature taking method/url/headers/stream/extensions and returning a tuple; the current Transport API takes a single Request and returns a Response.\",\n      \"related_paths\": [],\n      \"severity\": \"medium\"\n    ,\"suggested_fix\": \"Rewrite the example to subclass BaseTransport and implement handle_request(self, request) returning httpx.Response.\"\n    ,\"title\": \"Mounting example uses the old low-level handle_request signature\"\n    },\n    {\n      \"category\": \"behavior\",\n      \"code\": {\n        \"path\": \"httpx/_transports/default.py\",\n        \"quote\": \"        elif proxy.url.scheme in (\\\"http\\\", \\\"https\\\"):\\n            self._pool = httpcore.HTTPProxy(\"\n      },\n      \"confidence\": 0.9,\n      \"doc\": {\n        \"path\": \"docs/troubleshooting.md\",\n        \"quote\": \"HTTPX does not properly support HTTPS proxies at this time.\"\n      },\n      \"explanation\": \"The troubleshooting page says HTTPS proxies are unsupported, but the transports handle the https proxy scheme (with proxy_ssl_context) and Proxy accepts https URLs.\",\n      \"related_paths\": [\n        \"httpx/_config.py\"\n      ],\n      \"severity\": \"medium\"\n    ,\"suggested_fix\": \"Update the troubleshooting page to reflect current HTTPS proxy support (via `proxy=` and `Proxy(ssl_context=...)`).\"\n    ,\"title\": \"Troubleshooting guide says HTTPS proxies are unsupported\"\n    },\n    {\n      \"category\": \"behavior\",\n      \"code\": {\n        \"path\": \"httpx/_models.py\",\n        \"quote\": \"        default_encoding: str | typing.Callable[[bytes], str] = \\\"utf-8\\\",\"\n      },\n      \"confidence\": 0.9,\n      \"doc\": {\n        \"path\": \"docs/compatibility.md\",\n        \"quote\": \"HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`.\"\n      },\n      \"explanation\": \"The compatibility guide claims charset_normalizer-based detection, but the implementation defaults to utf-8 and only auto-detects when a callable is supplied as default_encoding; charset_normalizer is not a dependency or import.\",\n      \"related_paths\": [\n        \"docs/advanced/text-encodings.md\"\n      ],\n      \"severity\": \"medium\"\n    ,\"suggested_fix\": \"Describe the actual default (utf-8) and note that auto-detection requires passing a callable (e.g. chardet) as default_encoding.\"\n    ,\"title\": \"Compatibility guide describes charset_normalizer auto-detection that isn't implemented\"\n    },\n    {\n      \"category\": \"renamed_or_removed\",\n      \"code\": {\n        \"path\": \"httpx/_urls.py\",\n        \"quote\": \"        query = self._uri_reference.query or \\\"\\\"\\n        return query.encode(\\\"ascii\\\")\"\n      },\n      \"confidence\": 0.92,\n      \"doc\": {\n        \"path\": \"httpx/_urls.py\",\n        \"quote\": \"    assert url.query == b\\\"?search=ab\\\"\"\n      },\n      \"explanation\": \"The URL class docstring example expects the query to include the leading '?', but URL.query returns the raw query without the leading '?' (as its own docstring states).\",\n      \"related_paths\": [],\n      \"severity\": \"low\"\n    ,\"suggested_fix\": \"Fix the class docstring example to `assert url.query == b\\\"search=ab\\\"`.\"\n    ,\"title\": \"URL class docstring expects a leading '?' in .query\"\n    },\n    {\n      \"category\": \"example\",\n      \"code\": {\n        \"path\": \"httpx/_urls.py\",\n        \"quote\": \"                \\\"Invalid type for url.  Expected str or httpx.URL,\\\"\"\n      },\n      \"confidence\": 0.9,\n      \"doc\": {\n        \"path\": \"httpx/_transports/base.py\",\n        \"quote\": \"                    url=(b\\\"https\\\", b\\\"www.example.com\\\", 443, b\\\"/\\\"),\"\n      },\n      \"explanation\": \"The BaseTransport.handle_request docstring example constructs a Request with a tuple URL, but URL() only accepts a string or httpx.URL and raises TypeError otherwise; the example cannot run.\",\n      \"related_paths\": [\n        \"httpx/_models.py\"\n      ],\n      \"severity\": \"low\"\n    ,\"suggested_fix\": \"Update the docstring example to build the request with a URL string (e.g. \\\"https://www.example.com/\\\").\"\n    ,\"title\": \"Transport docstring example passes a tuple as the request URL\"\n    },\n    {\n      \"category\": \"behavior\",\n      \"code\": {\n        \"path\": \"httpx/_multipart.py\",\n        \"quote\": \"                filename, fileobj, content_type, headers = value  # type: ignore\"\n      },\n      \"confidence\": 0.85,\n      \"doc\": {\n        \"path\": \"docs/advanced/clients.md\",\n        \"quote\": \"More specifically, if a tuple is used as a value, it must have between 2 and 3 elements:\"\n      },\n      \"explanation\": \"The multipart docs say a file tuple must have 2-3 elements, but FileField also accepts a 4-element tuple (filename, file, content type, headers), as exercised by the test suite.\",\n      \"related_paths\": [\n        \"tests/test_multipart.py\"\n      ],\n      \"severity\": \"low\"\n    ,\"suggested_fix\": \"Document the optional 4th element (per-file headers) for multipart file tuples.\"\n    ,\"title\": \"Multipart docs cap file tuples at 3 elements while code supports 4\"\n    }\n  ]\n}"
+}
