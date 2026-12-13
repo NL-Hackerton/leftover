@@ -1,0 +1,31 @@
+{
+  "case": "typer-x5568bab2",
+  "strategy": "bm25_128k",
+  "intent": "The diff fixes `TyperOption.value_from_envvar` so that list options split envvar values, but the behavior has no regression test. The existing envvar-list test in `tests/test_core.py` only checks `resolve_envvar_value`, so a test covering `value_from_envvar` (e.g. `multiple=True` with `APP_NAME=\"a b\"` yielding `[\"a\", \"b\"]`) should be added next to it.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 93326,
+    "completion_tokens": 9641,
+    "seconds": 71.5
+  },
+  "locations": [
+    {
+      "path": "tests/test_core.py",
+      "quote": "    assert option.resolve_envvar_value(ctx) is None",
+      "kind": "tests",
+      "reason": "The new splitting behavior in `TyperOption.value_from_envvar` is untested; this existing envvar-list test is the natural place to add a regression test asserting the split result.",
+      "suggested_change": "Add a sibling test (or extend this one) that sets an env var such as `APP_NAME=\"one two\"` on a `multiple=True` `TyperOption` and asserts `option.value_from_envvar(ctx) == [\"one\", \"two\"]`.",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 208,
+      "line_end": 208
+    }
+  ]
+}

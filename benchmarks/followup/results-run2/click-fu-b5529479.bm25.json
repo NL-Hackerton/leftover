@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "bm25",
+  "intent": "incomplete",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 28197,
+    "completion_tokens": 19936,
+    "seconds": 240.89
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        subprocess.call([str(cmd_path), filename])",
+      "kind": "call_site",
+      "reason": "_tempfilepager receives the same cmd_parts argv as _pipepager, but it drops cmd_parts[1:]. Pager flags such as `less -FRSX` or `more /E` are silently ignored on the Windows/temp-file pager path. Forward the remaining argv elements here.",
+      "suggested_change": "subprocess.call([str(cmd_path), *cmd_params, filename])",
+      "confidence": 0.93,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 574,
+      "line_end": 574
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "    except OSError:\n        # Command not found\n        pass",
+      "kind": "sibling_implementation",
+      "reason": "The updated _tempfilepager docstring promises False when the command was not executed so another pager can be attempted, but this OSError path falls through to `return True`. Return False here, matching _pipepager's not-found behavior.",
+      "suggested_change": "    except OSError:\n        # Command not found\n        return False",
+      "confidence": 0.72,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 575,
+      "line_end": 577
+    }
+  ]
+}

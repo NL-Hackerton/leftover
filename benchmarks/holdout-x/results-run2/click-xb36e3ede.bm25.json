@@ -1,0 +1,31 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "bm25",
+  "intent": "allow multiple=True with flags",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24646,
+    "completion_tokens": 54252,
+    "seconds": 906.93
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "        if self.is_flag and not self.is_bool_flag:\n            for param in ctx.command.params:\n                if param.name == self.name and param.default:\n                    return t.cast(Option, param).flag_value",
+      "kind": "other",
+      "reason": "Now that multiple=True is allowed for flags, a non-boolean flag's default is a tuple. This loop returns a scalar flag_value whenever any same-named flag has a truthy default, so a multiple flag with an explicit default such as default=(2,) returns a scalar and then fails when type_cast_value tries to iterate it. The multiple case must return the iterable default (or delegate to super().get_default) instead of flag_value.",
+      "suggested_change": "Handle self.multiple before the shared-flag flag_value lookup, e.g. return super().get_default(ctx, call=call) when self.multiple, so the tuple default is preserved.",
+      "confidence": 0.4,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2861,
+      "line_end": 2864
+    }
+  ]
+}

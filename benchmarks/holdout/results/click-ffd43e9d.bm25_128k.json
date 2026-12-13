@@ -1,0 +1,31 @@
+{
+  "case": "click-ffd43e9d",
+  "strategy": "bm25_128k",
+  "intent": "The diff restores `_compat.should_strip_ansi` but never saves its previous value, so the restore references an undefined name.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 97437,
+    "completion_tokens": 929,
+    "seconds": 15.28
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore\n        termui.visible_prompt_func = visible_input",
+      "kind": "sibling_implementation",
+      "reason": "`_compat.should_strip_ansi` is patched below, and the diff adds a restore using `old__compat_should_strip_ansi`, but that variable is never assigned. Save `_compat.should_strip_ansi` alongside `utils.should_strip_ansi` before patching.",
+      "suggested_change": "Add `old__compat_should_strip_ansi = _compat.should_strip_ansi` before `_compat.should_strip_ansi = should_strip_ansi`.",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 314,
+      "line_end": 315
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "bm25_128k",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 89330,
+    "completion_tokens": 33695,
+    "seconds": 708.68
+  },
+  "locations": [
+    {
+      "path": "rich/text.py",
+      "quote": "        no_wrap = pick_bool(no_wrap, self.no_wrap, False) or overflow == \"ignore\"",
+      "kind": "config",
+      "reason": "This conflates soft wrapping (overflow == 'ignore') with explicit no_wrap. The new early-continue uses this combined flag, so ordinary no_wrap renderables also lose justification and truncation. Separate the two flags (or gate the new branch on soft wrap) so only soft wrapping skips the whitespace-stripping step.",
+      "suggested_change": "Introduce a distinct soft_wrap flag from overflow == \"ignore\" and use that for the early-continue; keep no_wrap handling for explicit no_wrap.",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1227,
+      "line_end": 1227
+    },
+    {
+      "path": "tests/test_console.py",
+      "quote": "    assert console.file.getvalue() == \"foo \" * 20",
+      "kind": "tests",
+      "reason": "The soft-wrap regression test no longer matches the rendered output. With soft wrapping the complete 40-character string (including its trailing spaces) should be written, so this expectation must be updated to the preserved value rather than a truncated/stripped one.",
+      "suggested_change": "Assert the full input line (plus the newline) is preserved, e.g. \"foo \" * 10 + \"\\n\".",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 51
+    },
+    {
+      "path": "tests/test_text.py",
+      "quote": "def test_no_wrap_no_crop():\n    text = Text(\"Hello World!\" * 3)",
+      "kind": "tests",
+      "reason": "This is the existing no_wrap test, but it only checks Console-level cropping. The change is in Text.wrap, so the test must also assert the new no_wrap/soft-wrap contract directly: trailing whitespace is preserved for soft wrap, while explicit no_wrap still applies justification and truncation when appropriate.",
+      "suggested_change": "Add direct Text.wrap assertions for no_wrap and for overflow=\"ignore\" (soft wrap) covering trailing whitespace, justification and truncation.",
+      "confidence": 0.6,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 652,
+      "line_end": 653
+    }
+  ]
+}

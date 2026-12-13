@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "bm25",
+  "intent": "none",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 38261,
+    "completion_tokens": 20032,
+    "seconds": 146.32
+  },
+  "locations": []
+}

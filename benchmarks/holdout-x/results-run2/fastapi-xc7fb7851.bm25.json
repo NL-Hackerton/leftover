@@ -1,0 +1,59 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "bm25",
+  "intent": "validate ServerSentEvent single-line fields",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 17895,
+    "completion_tokens": 11406,
+    "seconds": 70.28
+  },
+  "locations": [
+    {
+      "path": "fastapi/sse.py",
+      "quote": "    event: Annotated[\n        str | None,\n        Doc(",
+      "kind": "docs",
+      "reason": "The new test requires ServerSentEvent to reject newlines in `event` with \"SSE 'event' must be a single line\", but the `event` field has no single-line validator.",
+      "suggested_change": "Add an after-validator that rejects \\r and \\n in the event field.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 87,
+      "line_end": 89
+    },
+    {
+      "path": "fastapi/sse.py",
+      "quote": "    id: Annotated[\n        str | None,\n        AfterValidator(_check_id_no_null),",
+      "kind": "docs",
+      "reason": "The new test also requires `id` to reject newlines with \"SSE 'id' must be a single line\"; currently `id` only has the null-character validator.",
+      "suggested_change": "Apply the single-line validator to the id field as well (in addition to the null check).",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 98,
+      "line_end": 100
+    },
+    {
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "kind": "docs",
+      "reason": "This is the existing id validation helper; it needs to be extended (or accompanied by a shared helper) to reject carriage returns and line feeds while preserving the per-field error message.",
+      "suggested_change": "Extend the helper to check for \\r/\\n (or add a shared `_check_single_line(field_name, value)` helper here).",
+      "confidence": 0.75,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    }
+  ]
+}

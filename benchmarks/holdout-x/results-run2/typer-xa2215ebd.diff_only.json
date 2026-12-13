@@ -1,0 +1,31 @@
+{
+  "case": "typer-xa2215ebd",
+  "strategy": "diff_only",
+  "intent": "Fix metavar separator highlighting for optional variadic arguments like [FILE]... by consuming the trailing ellipsis in MetavarHighlighter's end-anchored pattern, and expose a Rich-availability test marker.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 8202,
+    "completion_tokens": 24374,
+    "seconds": 194.72
+  },
+  "locations": [
+    {
+      "path": "tests/utils.py",
+      "quote": "needs_rich = pytest.mark.skipif(not HAS_RICH, reason=\"Test requires Rich\")",
+      "kind": "tests",
+      "reason": "The change adds the needs_rich marker (and imports HAS_RICH) but nothing in the repository uses it. The regression test for the fixed optional-variadic metavar highlighting ([FILE]...) is missing; it must be added to the Rich help tests and decorated with needs_rich, otherwise the marker is dead code and the fix is untested.",
+      "suggested_change": "Add a Rich help test (e.g. for an optional variadic argument whose metavar is '[FILE]...') decorated with @needs_rich that asserts the metavar separators are highlighted correctly.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 17,
+      "line_end": 17
+    }
+  ]
+}

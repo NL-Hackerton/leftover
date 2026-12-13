@@ -1,11 +1,13 @@
 import json
+import re
 import subprocess
 from pathlib import Path
 
 import pytest
 
 from leftover import cli, savant
-from leftover.pr import changed_lines
+from leftover.pack import pack_repository
+from leftover.pr import changed_lines, git_diff
 
 
 def git(repo: Path, *args: str) -> None:
@@ -78,3 +80,47 @@ def test_changed_lines_is_not_fooled_by_content_that_looks_like_headers():
         "@@ -1,3 +1,3 @@\n select 1;\n--- old comment\n+++ new comment\n select 2;\n"
     )
     assert changed_lines(diff) == {"q.sql": {2}}
+
+
+def test_diff_starts_where_the_branch_left_base(repo):
+    base = _branch(repo)
+    git(repo, "checkout", "-q", "-b", "feature")
+    git(repo, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-qam", "rename")
+    git(repo, "checkout", "-q", base)
+    (repo / "docs.md").write_text("# Usage\n\nSomeone else rewrote the docs on main.\n")
+    git(repo, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-qam", "newer work on main")
+    git(repo, "checkout", "-q", "feature")
+    working_tree_diff = git_diff(repo, base)  # the branch's commits count, main's newer commit does not
+    assert "deadline" in working_tree_diff and "Someone else" not in working_tree_diff
+    branch_diff = git_diff(repo, base, "feature")
+    assert branch_diff.count("deadline") == 1 and "Someone else" not in branch_diff
+
+
+def _branch(repo: Path) -> str:
+    return subprocess.run(["git", "-C", str(repo), "branch", "--show-current"], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_pack_never_follows_symlinks(tmp_path):
+    outside = tmp_path / "secret.txt"
+    outside.write_text("AWS_SECRET=hunter2\n")
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "notes.txt").symlink_to(outside)
+    (root / "app.py").write_text("print('hi')\n")
+    git(root, "init", "-q")
+    git(root, "add", ".")
+    pack = pack_repository(root)
+    assert [f.path for f in pack.files] == ["app.py"]
+    assert ("notes.txt", "symlink") in pack.skipped
+
+
+def test_comment_shows_file_text_and_neutralises_model_markup(repo, monkeypatch):
+    monkeypatch.setattr(savant, "complete", fake_completion([
+        dict(loc("docs.md", "Call `fetch(url, timeout=5)` to download a pages."), reason="ping @maintainer, see [x](https://evil.example)"),
+    ]))
+    out = repo / "report"
+    cli.main(["pr", str(repo), "--base", "HEAD", "--out", str(out), "--source-url", "https://github.com/o/r/blob/abc"])
+    comment = (out / "leftover.md").read_text()
+    assert "to download a page." in comment and "pages." not in comment
+    assert "@maintainer" not in comment and "](https://evil.example)" not in comment
+    assert re.search(r"\]\(https://github\.com/o/r/blob/abc/docs\.md#L\d+-L3\)", comment)

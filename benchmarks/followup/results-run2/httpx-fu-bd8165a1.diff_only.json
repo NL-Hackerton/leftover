@@ -1,0 +1,31 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "diff_only",
+  "intent": "Make HEAD follow redirects by default, matching the other request helpers.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 15588,
+    "completion_tokens": 640,
+    "seconds": 7.34
+  },
+  "locations": [
+    {
+      "path": "httpx/_api.py",
+      "quote": "`HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "kind": "docs",
+      "reason": "The HEAD helper's docstring still documents the old `allow_redirects=False` default. With the signature now defaulting to `True`, this note is wrong and must be removed or updated to say HEAD behaves like the other methods.",
+      "suggested_change": "Remove the sentence about HEAD differing, or change it to state that `allow_redirects` defaults to `True`.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 239,
+      "line_end": 240
+    }
+  ]
+}

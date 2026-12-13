@@ -1,0 +1,45 @@
+{
+  "case": "flask-5fdce4c3",
+  "strategy": "bm25_128k",
+  "intent": "Don't set the cli attribute in the sansio scaffold",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 94650,
+    "completion_tokens": 8376,
+    "seconds": 66.68
+  },
+  "locations": [
+    {
+      "path": "src/flask/sansio/scaffold.py",
+      "quote": "from ..cli import AppGroup",
+      "kind": "types",
+      "reason": "The new annotation `cli: Group` references `Group`, but this import only provides `AppGroup`; update it (or the annotation) so the type is defined and `AppGroup` is not left unused.",
+      "suggested_change": "from ..cli import Group",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 18,
+      "line_end": 18
+    },
+    {
+      "path": "src/flask/sansio/blueprints.py",
+      "quote": "        self.cli_group = cli_group",
+      "kind": "call_site",
+      "reason": "`Blueprint` no longer inherits `cli` from `Scaffold`, but `Blueprint.register` still uses `self.cli.commands`, `self.cli.name`, and `app.cli.add_command(self.cli)`. Initialize the blueprint's Click group here (for example `self.cli = AppGroup()`, with the matching import) so blueprint CLI registration keeps working.",
+      "suggested_change": "self.cli = AppGroup()",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 210,
+      "line_end": 210
+    }
+  ]
+}

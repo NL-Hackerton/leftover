@@ -1,0 +1,59 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "bm25_128k",
+  "intent": "The change documents that pytest.raises matches exception subclasses and that match searches PEP-678 __notes__. Parallel public documentation should say the same.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 100883,
+    "completion_tokens": 13149,
+    "seconds": 95.49
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "\"\"\"Check whether the regular expression `regexp` matches the string\n        representation of the exception using :func:`python:re.search`.",
+      "kind": "docs",
+      "reason": "The updated pytest.raises docs state that match also searches PEP-678 __notes__ (and group_contains already documents this), but ExceptionInfo.match's own docstring still only mentions re.search on the string representation. It should mention __notes__ for consistency.",
+      "suggested_change": "Mention that the match is performed against the formatted exception string including any PEP-678 __notes__.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 709,
+      "line_end": 710
+    },
+    {
+      "path": "doc/en/how-to/skipping.rst",
+      "quote": "Then the test will be reported as a regular failure if it fails with an\nexception not mentioned in ``raises``.",
+      "kind": "docs",
+      "reason": "reference.rst now documents that xfail's raises argument matches subclasses of the given classes. This tutorial's raises parameter section still implies exact matching and should be made consistent.",
+      "suggested_change": "Note that subclasses of the exception classes passed to raises also match, as with the except statement.",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 309
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "quote": "        \"If only specific exception(s) are expected, you can list them in \"\n        \"raises, and if the test fails in other ways, it will be reported as \"",
+      "kind": "docs",
+      "reason": "This is the xfail marker help shown by --markers. Since the xfail raises reference documentation was updated to explain subclass matching, the user-facing marker help should describe the same behavior.",
+      "suggested_change": "Mention that subclasses of the listed exception classes are also considered a match.",
+      "confidence": 0.55,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 80
+    }
+  ]
+}

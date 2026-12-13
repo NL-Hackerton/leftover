@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "full",
+  "intent": "Document pytest.raises subclasses, notes matching, exception groups, legacy form",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 1059410,
+    "completion_tokens": 16400,
+    "seconds": 178.69
+  },
+  "locations": [
+    {
+      "confidence": 0.65,
+      "kind": "docs",
+      "path": "src/_pytest/_code/code.py",
+      "quote": "Check whether the regular expression `regexp` matches the string\n        representation of the exception using :func:`python:re.search`.",
+      "reason": "RaisesContext.match() is implemented by ExceptionInfo.match(), which uses _stringify_exception() and therefore also matches PEP-678 __notes__. The diff documents __notes__ matching for pytest.raises(match=...) in assert.rst and python_api.py, but this parallel public entry point (rendered in the API reference) still omits it.",
+      "suggested_change": "Mention that the string representation includes the exception's PEP-678 __notes__.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 709,
+      "line_end": 710
+    },
+    {
+      "confidence": 0.55,
+      "kind": "docs",
+      "path": "doc/en/how-to/skipping.rst",
+      "quote": "Then the test will be reported as a regular failure if it fails with an\nexception not mentioned in ``raises``.",
+      "reason": "reference.rst was updated to clarify that xfail(raises=...) matches subclasses of the listed exception classes (like except). This parallel explanation in the skipping guide still implies only literally listed exceptions match, so it contradicts the newly documented semantics.",
+      "suggested_change": "Note that subclasses of the listed exception(s) also match, consistent with the xfail reference docs.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 309
+    }
+  ]
+}

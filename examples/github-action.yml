@@ -14,29 +14,34 @@ permissions:
   security-events: write
 jobs:
   leftover:
+    # Run when the `leftover` label is added, or on new pushes to a labelled PR.
     # Secrets are not available to pull requests from forks.
     if: >-
       contains(github.event.pull_request.labels.*.name, 'leftover') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'leftover') &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       - name: Find what this PR forgot
         env:
           SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+          SOURCE_URL: https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha }}
         run: |
-          uvx --from git+https://github.com/NL-Hackerton/leftover leftover pr . \
-            --base origin/${{ github.base_ref }} --out leftover-report
+          uvx --from "git+https://github.com/NL-Hackerton/leftover@v0.1.0" leftover pr . \
+            --base "origin/$BASE_REF" --source-url "$SOURCE_URL" --out leftover-report
       - name: Comment on the pull request
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh pr comment ${{ github.event.pull_request.number }} \
-            --body-file leftover-report/leftover.md --edit-last --create-if-none
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file leftover-report/leftover.md --edit-last --create-if-none
       - uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: leftover-report/leftover.sarif

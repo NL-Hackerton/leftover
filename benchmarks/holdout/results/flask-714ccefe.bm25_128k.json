@@ -1,0 +1,31 @@
+{
+  "case": "flask-714ccefe",
+  "strategy": "bm25_128k",
+  "intent": "The change adds deprecation warnings around json_encoder/json_decoder and updates internal users, but one file now references json.JSONEncoder/json.JSONDecoder in evaluated class-body annotations without importing the stdlib json module.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 99063,
+    "completion_tokens": 12103,
+    "seconds": 102.42
+  },
+  "locations": [
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "import os\nimport typing as t",
+      "kind": "tests",
+      "reason": "The new annotations `_json_encoder: t.Union[t.Type[json.JSONEncoder], None]` and `_json_decoder: t.Union[t.Type[json.JSONDecoder], None]` are evaluated when the class body runs. Unlike app.py and scaffold.py, which gained `import json` in this change, blueprints.py has no json import, so importing flask.blueprints raises NameError. Add `import json` with the other stdlib imports (alphabetically before `import os`).",
+      "suggested_change": "Add `import json` to the standard-library imports at the top of src/flask/blueprints.py (before `import os`).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

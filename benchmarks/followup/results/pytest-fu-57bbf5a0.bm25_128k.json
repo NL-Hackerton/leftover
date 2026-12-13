@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "bm25_128k",
+  "intent": "none",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 97031,
+    "completion_tokens": 3274,
+    "seconds": 32.81
+  },
+  "locations": []
+}

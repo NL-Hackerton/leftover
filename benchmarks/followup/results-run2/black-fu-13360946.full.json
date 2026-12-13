@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "full",
+  "intent": "add unsplittable type ignore handling",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 331348,
+    "completion_tokens": 5106,
+    "seconds": 65.59
+  },
+  "locations": [
+    {
+      "confidence": 95,
+      "kind": "tests",
+      "path": "tests/data/comments2.py",
+      "quote": "        parameters.children = [\n            parameters.what_if_this_was_actually_long.children[0],\n            body,\n            parameters.children[-1],\n        ]  # type: ignore",
+      "reason": "This expected output was produced by splitting a single physical source line that ends with `# type: ignore`. With the new `contains_unsplittable_type_ignore()` short-circuit in `split_line()`, that line is no longer split, so the expected output must be updated to the unsplit one-liner or test_comments2 will fail.",
+      "suggested_change": "Replace the split expected output with the unsplit line: `        parameters.children = [parameters.what_if_this_was_actually_long.children[0], body, parameters.children[-1]]  # type: ignore`",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 238,
+      "line_end": 242
+    }
+  ]
+}

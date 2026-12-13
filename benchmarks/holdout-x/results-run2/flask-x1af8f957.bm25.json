@@ -1,0 +1,31 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23786,
+    "completion_tokens": 3231,
+    "seconds": 23.35
+  },
+  "locations": [
+    {
+      "path": "src/flask/cli.py",
+      "quote": "        items = self.split_envvar_value(value)\n        return [super().convert(item, param, ctx) for item in items]",
+      "kind": "sibling_implementation",
+      "reason": "Zero-argument super() cannot be called from inside a list comprehension on the supported Python versions (it loses the method's frame/__class__ cell), so both --extra-files and --exclude-patterns remain broken and the new test_run_exclude_patterns test fails. Bind the bound method before the comprehension, e.g. `super_convert = super().convert`, then use `[super_convert(item, param, ctx) for item in items]`.",
+      "suggested_change": "    def convert(\n        self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None\n    ) -> t.Any:\n        items = self.split_envvar_value(value)\n        super_convert = super().convert\n        return [super_convert(item, param, ctx) for item in items]",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 860,
+      "line_end": 861
+    }
+  ]
+}

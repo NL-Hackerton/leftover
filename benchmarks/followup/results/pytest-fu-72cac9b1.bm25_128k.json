@@ -1,0 +1,73 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "bm25_128k",
+  "intent": "find what the change forgot",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 2,
+    "prompt_tokens": 103359,
+    "completion_tokens": 42570,
+    "seconds": 778.21
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "quote": "            \"plugin machinery will try to call it first/as early as possible.\",",
+      "kind": "docs",
+      "reason": "The built-in tryfirst marker description still advertises the now-deprecated hook-marking mechanism; it should point users to @pytest.hookimpl(tryfirst=True).",
+      "suggested_change": "Append 'DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.' to the marker help text.",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 515,
+      "line_end": 515
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "quote": "            \"plugin machinery will try to call it last/as late as possible.\",",
+      "kind": "docs",
+      "reason": "The built-in trylast marker description still advertises the now-deprecated hook-marking mechanism; it should point users to @pytest.hookimpl(trylast=True).",
+      "suggested_change": "Append 'DEPRECATED, use @pytest.hookimpl(trylast=True) instead.' to the marker help text.",
+      "confidence": 0.78,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 520,
+      "line_end": 520
+    },
+    {
+      "path": "doc/en/example/markers.rst",
+      "quote": "    @pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible.\n\n    @pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible.",
+      "kind": "docs",
+      "reason": "This example output of 'pytest --markers' must match the updated marker help text once tryfirst/trylast are marked deprecated.",
+      "suggested_change": "Regenerate/update the tryfirst and trylast marker lines to include the deprecation notice.",
+      "confidence": 0.72,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 249,
+      "line_end": 251
+    },
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "The new 'Configuring hook specs/impls using markers' section was inserted immediately after this label, so the label now points at the hook-marking section instead of the py.path.local hook arguments section; existing references such as doc/en/changelog.rst and the node-ctor note now resolve to the wrong place.",
+      "suggested_change": "Give the new hook-marking section its own label and keep (or move) legacy-path-hooks-deprecated attached to the 'py.path.local arguments for hooks replaced with pathlib.Path' section.",
+      "confidence": 0.8,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    }
+  ]
+}

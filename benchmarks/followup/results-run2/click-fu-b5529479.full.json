@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "full",
+  "intent": "intent",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 259115,
+    "completion_tokens": 7932,
+    "seconds": 88.87
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "src/click/termui.py",
+      "quote": "(should be the full path to the executable but the regular operating\n    system search path is used for finding the executable) it overrides",
+      "reason": "The public `edit` docstring still describes `editor` as only an executable path. After this change the editor string is split with `shlex.split`, so it may contain arguments and quoted paths; the docstring should say so.",
+      "suggested_change": "Document that `editor` may be a command line with arguments, split with `shlex.split`, not just a path to an executable.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 733,
+      "line_end": 734
+    },
+    {
+      "confidence": 0.8,
+      "kind": "tests",
+      "path": "tests/test_utils.py",
+      "quote": "@pytest.mark.parametrize(\n    \"pager_cmd\", [\"cat\", \"cat \", \" cat \", \"less\", \" less\", \" less \"]\n)",
+      "reason": "The PAGER splitting behavior changed from `shlex.split(..., posix=False)` to POSIX mode, but the pager tests only use unquoted commands. Add at least one quoted command such as `\"cat\"` so the changed behavior is covered.",
+      "suggested_change": "Add a quoted PAGER command, e.g. `'\"cat\"'`, to the parametrization so POSIX-mode splitting of `PAGER` is exercised.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 281,
+      "line_end": 283
+    }
+  ]
+}

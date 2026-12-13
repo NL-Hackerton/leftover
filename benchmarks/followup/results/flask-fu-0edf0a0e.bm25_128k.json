@@ -1,0 +1,59 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "bm25_128k",
+  "intent": "stay consistent with the diff while keeping the existing no-array security limitation",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 94298,
+    "completion_tokens": 21262,
+    "seconds": 267.91
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security\n-------------",
+      "kind": "docs",
+      "reason": "The diff adds :ref:`json_security` references in CHANGES and flask/json.py, but the section is still labelled json-security (hyphen). The label or the references must be reconciled so the docs cross-reference resolves.",
+      "suggested_change": "Rename the label to json_security, or update the new references to json-security.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 96
+    },
+    {
+      "path": "tests/test_helpers.py",
+      "quote": "        for url in '/args_unpack', '/array':\n            rv = c.get(url)\n            assert rv.mimetype == 'application/json'\n            assert flask.json.loads(rv.data) == l",
+      "kind": "tests",
+      "reason": "jsonify now raises a TypeError when both positional args and kwargs are passed, but no test exercises that new branch. A test should be added after the array/kwargs tests to pin the behavior.",
+      "suggested_change": "Add a test asserting that flask.jsonify(1, x=2) raises TypeError.",
+      "confidence": 0.45,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 151,
+      "line_end": 154
+    },
+    {
+      "path": "docs/upgrading.rst",
+      "quote": "The :func:`~flask.templating.render_template_string` function has changed to\nautoescape template variables by default. This better matches the behavior\nof :func:`~flask.templating.render_template`.",
+      "kind": "docs",
+      "reason": "jsonify's argument handling changed in 1.0: a single non-dict argument is now serialized directly, and mixing args with kwargs now raises TypeError. That backward-incompatible change belongs in the 1.0 upgrading notes.",
+      "suggested_change": "Add a short Version 1.0 note describing jsonify's changed argument handling and the mixed args/kwargs TypeError.",
+      "confidence": 0.4,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 40,
+      "line_end": 42
+    }
+  ]
+}

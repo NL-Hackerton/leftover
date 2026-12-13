@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "diff_only",
+  "intent": "The new markers section was inserted immediately after the existing legacy-path-hooks anchor, so that anchor now labels the wrong section; existing references such as the Node-constructor note still expect it to point to the py.path.local hook deprecation. Move/rename the anchor (or add a separate anchor for the markers section).",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 32150,
+    "completion_tokens": 27070,
+    "seconds": 529.18
+  },
+  "locations": [
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "The new 'Configuring hook specs/impls using markers' section was inserted directly after this anchor, so it now labels the marker section. Existing references to this anchor (e.g. the Node-constructor note) intend the py.path.local hook section, so the anchor must be moved/renamed or a distinct anchor added for the marker section.",
+      "suggested_change": "Restore this anchor to the path-hook section and give the new marker section its own anchor (or update every reference consistently).",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    }
+  ]
+}

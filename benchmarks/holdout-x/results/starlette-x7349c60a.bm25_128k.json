@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "bm25_128k",
+  "intent": "Added helper `collapse_excgroups` to `starlette._utils` to avoid importing `exceptiongroup` in middleware/tests.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 89666,
+    "completion_tokens": 5026,
+    "seconds": 41.0
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "    return asyncio.iscoroutinefunction(obj) or (\n        callable(obj) and asyncio.iscoroutinefunction(obj.__call__)\n    )",
+      "kind": "tests",
+      "reason": "`starlette/middleware/base.py` and `tests/middleware/test_wsgi.py` now import `collapse_excgroups` from `starlette._utils`, but `_utils.py` does not define it. Add the `collapse_excgroups` context manager here (along with the required `contextmanager` and `BaseExceptionGroup` imports).",
+      "suggested_change": "Add `from contextlib import contextmanager`, conditionally import `BaseExceptionGroup`, and define `collapse_excgroups()` after `is_async_callable`.",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 29,
+      "line_end": 31
+    }
+  ]
+}

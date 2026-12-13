@@ -1,0 +1,31 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "bm25_128k",
+  "intent": "allow multiple=True with flags",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 97271,
+    "completion_tokens": 906,
+    "seconds": 12.62
+  },
+  "locations": [
+    {
+      "path": "tests/test_options.py",
+      "quote": "        (\n            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\",\n        ),",
+      "kind": "tests",
+      "reason": "This parametrized case asserts the TypeError that the diff removed from Option.__init__. With multiple=True now allowed for flag options, this case fails and must be removed or replaced with a test that multiple flags are accepted.",
+      "suggested_change": "Remove this parametrized case (or change it to assert the new accepted behavior).",
+      "confidence": 10,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 914,
+      "line_end": 917
+    }
+  ]
+}

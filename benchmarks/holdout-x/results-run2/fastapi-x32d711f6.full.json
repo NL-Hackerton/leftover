@@ -1,0 +1,45 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "full",
+  "intent": "The diff makes sponsor image URLs root-relative site paths in docs/en/data/sponsors.yml. The docs site consumes them via {{ sponsor.img }} and still works, but the README sponsor section is generated from the same data by scripts/docs.py and is published on GitHub, where a root-relative /img/... path does not resolve to the site assets (they live under docs/en/docs/img). The README generator must be adapted to keep absolute URLs (e.g. prefixing the site URL) so regenerating README doesn't produce broken images.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 1043298,
+    "completion_tokens": 15534,
+    "seconds": 237.52
+  },
+  "locations": [
+    {
+      "path": "scripts/docs.py",
+      "quote": "### Keystone Sponsor\n\n{% for sponsor in sponsors.keystone -%}\n<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>",
+      "kind": "other",
+      "reason": "index_sponsors_template is rendered by generate_readme_content() with the sponsors loaded from docs/en/data/sponsors.yml to build README.md. With the new relative img values, the generated README would embed src=\"/img/sponsors/...\", which is broken on GitHub (the repo has no root img/ directory; the files are under docs/en/docs/img). This template (or the render call that feeds it) must be changed to absolutize the image URLs, e.g. https://fastapi.tiangolo.com{{ sponsor.img }}.",
+      "suggested_change": "Use the absolute site URL for README images, e.g. <img src=\"https://fastapi.tiangolo.com{{ sponsor.img }}\">, or map the sponsor img values to absolute URLs in generate_readme_content() before rendering.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 311,
+      "line_end": 314
+    },
+    {
+      "path": "README.md",
+      "quote": "<a href=\"https://fastapicloud.com\" target=\"_blank\" title=\"FastAPI Cloud. By the same team behind FastAPI. You code. We Cloud.\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/fastapicloud.png\"></a>",
+      "kind": "docs",
+      "reason": "README.md is the generated artifact of scripts/docs.py's sponsor template fed by docs/en/data/sponsors.yml; after the data change it is out of sync with the generator (the generate-readme pre-commit hook will flag/rewrite it). It currently is the only place that preserves the absolute production image URLs needed for GitHub, so whatever fix is applied must leave this file (or its generation) consistent instead of letting it be regenerated with relative /img paths.",
+      "suggested_change": "Keep the absolute https://fastapi.tiangolo.com/img/sponsors/... URLs here (or regenerate only after the README generator absolutizes the paths from sponsors.yml).",
+      "confidence": 0.45,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 50,
+      "line_end": 50
+    }
+  ]
+}

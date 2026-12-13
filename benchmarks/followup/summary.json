@@ -1,71 +1,93 @@
 {
-  "cases": 18,
-  "held_out": 149,
+  "cases": 19,
+  "held_out": 153,
   "strategies": {
     "full": {
       "found": 10,
-      "held_out": 149,
-      "recall": 0.067,
-      "macro_recall": 0.284,
+      "held_out": 153,
+      "recall": 0.065,
+      "macro_recall": 0.269,
       "cases_with_a_hit": 8,
-      "verified_predictions": 34,
+      "verified_predictions": 37,
       "matching_predictions": 10,
-      "precision_lower_bound": 0.294,
-      "mean_prompt_tokens": 659283,
+      "precision_lower_bound": 0.27,
+      "mean_prompt_tokens": 639879,
       "max_prompt_tokens": 1262247,
       "by_kind": {
-        "code": "4/38",
+        "code": "4/40",
         "config": "2/2",
         "docs": "2/31",
-        "tests": "2/78"
+        "tests": "2/80"
       },
       "by_reach": {
-        "file the diff does not touch": "6/21",
-        "file the diff touches": "4/128"
+        "file the diff does not touch": "6/23",
+        "file the diff touches": "4/130"
       }
     },
     "diff_only": {
       "found": 5,
-      "held_out": 149,
-      "recall": 0.034,
-      "macro_recall": 0.126,
+      "held_out": 153,
+      "recall": 0.033,
+      "macro_recall": 0.119,
       "cases_with_a_hit": 4,
-      "verified_predictions": 22,
+      "verified_predictions": 23,
       "matching_predictions": 5,
-      "precision_lower_bound": 0.227,
-      "mean_prompt_tokens": 56226,
+      "precision_lower_bound": 0.217,
+      "mean_prompt_tokens": 55805,
       "max_prompt_tokens": 176354,
       "by_kind": {
-        "code": "3/38",
+        "code": "3/40",
         "config": "2/2",
         "docs": "0/31",
-        "tests": "0/78"
+        "tests": "0/80"
       },
       "by_reach": {
-        "file the diff does not touch": "0/21",
-        "file the diff touches": "5/128"
+        "file the diff does not touch": "0/23",
+        "file the diff touches": "5/130"
       }
     },
     "bm25": {
       "found": 5,
-      "held_out": 149,
-      "recall": 0.034,
-      "macro_recall": 0.126,
+      "held_out": 153,
+      "recall": 0.033,
+      "macro_recall": 0.119,
       "cases_with_a_hit": 4,
-      "verified_predictions": 27,
+      "verified_predictions": 28,
       "matching_predictions": 6,
-      "precision_lower_bound": 0.222,
-      "mean_prompt_tokens": 29252,
+      "precision_lower_bound": 0.214,
+      "mean_prompt_tokens": 29258,
       "max_prompt_tokens": 63249,
       "by_kind": {
-        "code": "2/38",
+        "code": "2/40",
         "config": "2/2",
         "docs": "0/31",
-        "tests": "1/78"
+        "tests": "1/80"
       },
       "by_reach": {
-        "file the diff does not touch": "1/21",
-        "file the diff touches": "4/128"
+        "file the diff does not touch": "1/23",
+        "file the diff touches": "4/130"
+      }
+    },
+    "bm25_128k": {
+      "found": 7,
+      "held_out": 153,
+      "recall": 0.046,
+      "macro_recall": 0.173,
+      "cases_with_a_hit": 5,
+      "verified_predictions": 31,
+      "matching_predictions": 9,
+      "precision_lower_bound": 0.29,
+      "mean_prompt_tokens": 100616,
+      "max_prompt_tokens": 130784,
+      "by_kind": {
+        "code": "4/40",
+        "config": "2/2",
+        "docs": "0/31",
+        "tests": "1/80"
+      },
+      "by_reach": {
+        "file the diff does not touch": "3/23",
+        "file the diff touches": "4/130"
       }
     }
   },
@@ -78,6 +100,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 825851
     },
     {
@@ -88,7 +111,19 @@
       "full": 1,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 331348
+    },
+    {
+      "id": "click-fu-63274a79",
+      "title": "Add file-like pager: `click.get_pager_file()` (#1572)",
+      "commit": "63274a79",
+      "held_out": 4,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 290600
     },
     {
       "id": "click-fu-9835b0f7",
@@ -98,6 +133,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 322920
     },
     {
@@ -108,6 +144,7 @@
       "full": 2,
       "diff_only": 2,
       "bm25": 2,
+      "bm25_128k": 2,
       "full_prompt_tokens": 205167
     },
     {
@@ -118,6 +155,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 259115
     },
     {
@@ -128,6 +166,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 229712
     },
     {
@@ -138,6 +177,7 @@
       "full": 2,
       "diff_only": 1,
       "bm25": 1,
+      "bm25_128k": 2,
       "full_prompt_tokens": 160537
     },
     {
@@ -148,6 +188,7 @@
       "full": 1,
       "diff_only": 1,
       "bm25": 1,
+      "bm25_128k": 1,
       "full_prompt_tokens": 138889
     },
     {
@@ -158,6 +199,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 1035190
     },
     {
@@ -168,6 +210,7 @@
       "full": 1,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 974878
     },
     {
@@ -178,6 +221,7 @@
       "full": 0,
       "diff_only": 1,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 1172478
     },
     {
@@ -188,6 +232,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 1262247
     },
     {
@@ -198,6 +243,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 1059410
     },
     {
@@ -208,6 +254,7 @@
       "full": 1,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 1,
       "full_prompt_tokens": 985382
     },
     {
@@ -218,6 +265,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 974997
     },
     {
@@ -228,6 +276,7 @@
       "full": 0,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 968221
     },
     {
@@ -238,6 +287,7 @@
       "full": 1,
       "diff_only": 0,
       "bm25": 0,
+      "bm25_128k": 0,
       "full_prompt_tokens": 887619
     },
     {
@@ -248,6 +298,7 @@
       "full": 1,
       "diff_only": 0,
       "bm25": 1,
+      "bm25_128k": 1,
       "full_prompt_tokens": 73135
     }
   ],
@@ -260,7 +311,8 @@
       "found": {
         "full": 1,
         "diff_only": 0,
-        "bm25": 0
+        "bm25": 0,
+        "bm25_128k": 0
       },
       "held_out": 3,
       "hits": [
@@ -274,34 +326,6 @@
       ]
     },
     {
-      "id": "httpx-fu-89a8100b",
-      "repo": "httpx",
-      "commit": "89a8100b",
-      "title": "Httpcore interface (#804)",
-      "found": {
-        "full": 2,
-        "diff_only": 1,
-        "bm25": 1
-      },
-      "held_out": 70,
-      "hits": [
-        {
-          "path": "httpx/_transports/asgi.py",
-          "line_start": 42,
-          "kind": "docs",
-          "reason": "The public API now names this a transport; the docstring still demonstrates the deprecated `dispatch` alias.",
-          "quote": "    dispatch = httpx.ASGITransport(\n        app=app,\n        root_path=\"/submount\",\n        client=(\"1.2.3.4\", 123)\n    )\n    client = httpx.AsyncClient(dispatch=dispatch)"
-        },
-        {
-          "path": "httpx/_transports/wsgi.py",
-          "line_start": 33,
-          "kind": "docs",
-          "reason": "The docstring still uses the deprecated `dispatch` name instead of `transport`.",
-          "quote": "    dispatch = httpx.WSGITransport(\n        app=app,\n        script_name=\"/submount\",\n        remote_addr=\"1.2.3.4\"\n    )\n    client = httpx.Client(dispatch=dispatch)"
-        }
-      ]
-    },
-    {
       "id": "pytest-fu-3a479db1",
       "repo": "pytest",
       "commit": "3a479db1",
@@ -309,7 +333,8 @@
       "found": {
         "full": 1,
         "diff_only": 0,
-        "bm25": 0
+        "bm25": 0,
+        "bm25_128k": 0
       },
       "held_out": 1,
       "hits": [
@@ -323,27 +348,6 @@
       ]
     },
     {
-      "id": "pytest-fu-72cac9b1",
-      "repo": "pytest",
-      "commit": "72cac9b1",
-      "title": "Merge pull request #9118 from RonnyPfannschmidt/fix-4562-deprecate-hookmarkers",
-      "found": {
-        "full": 1,
-        "diff_only": 0,
-        "bm25": 0
-      },
-      "held_out": 1,
-      "hits": [
-        {
-          "path": "src/_pytest/config/__init__.py",
-          "line_start": 514,
-          "kind": "docs",
-          "reason": "These tryfirst/trylast marker registrations are exactly the legacy hook-configuration mechanism being deprecated (issue #4562); their help text is shown by `pytest --markers` and should point users to `pytest.hookimpl(tryfirst=True)` instead of presenting them as ordinary markers.",
-          "quote": "            \"tryfirst: mark a hook implementation function such that the \"\n            \"plugin machinery will try to call it first/as early as possible.\","
-        }
-      ]
-    },
-    {
       "id": "pytest-fu-9db9f044",
       "repo": "pytest",
       "commit": "9db9f044",
@@ -351,7 +355,8 @@
       "found": {
         "full": 1,
         "diff_only": 0,
-        "bm25": 0
+        "bm25": 0,
+        "bm25_128k": 0
       },
       "held_out": 2,
       "hits": [

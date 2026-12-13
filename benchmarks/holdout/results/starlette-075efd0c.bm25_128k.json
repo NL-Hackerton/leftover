@@ -1,0 +1,31 @@
+{
+  "case": "starlette-075efd0c",
+  "strategy": "bm25_128k",
+  "intent": "Replace random boundary generation with secrets.token_hex(13)",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 93443,
+    "completion_tokens": 720,
+    "seconds": 10.48
+  },
+  "locations": [
+    {
+      "path": "starlette/responses.py",
+      "quote": "from random import choices as random_choices",
+      "kind": "docs",
+      "reason": "After switching to token_hex(13), the random_choices import is unused and token_hex must be imported from secrets, otherwise the module raises NameError.",
+      "suggested_change": "Replace with: from secrets import token_hex",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    }
+  ]
+}

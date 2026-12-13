@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "diff_only",
+  "intent": "The change adds a regression test asserting that SchemaGenerator produces the same schema for functools.partial-wrapped function and HTTPEndpoint endpoints, so the schema generator must unwrap functools.partial before inspecting endpoints.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2867,
+    "completion_tokens": 9462,
+    "seconds": 180.97
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "class SchemaGenerator:",
+      "kind": "call_site",
+      "reason": "SchemaGenerator.get_schema inspects route.endpoint directly. For the new test's functools.partial(list_users) and functools.partial(OrganisationsEndpoint) endpoints it must first unwrap the partial (e.g. while isinstance(endpoint, functools.partial): endpoint = endpoint.func) before checking issubclass(endpoint, HTTPEndpoint) and before calling inspect.getdoc, otherwise the partial object is treated as a plain callable and its own docstring is used instead of the wrapped endpoint's.",
+      "suggested_change": "Unwrap functools.partial at the start of the endpoint handling in SchemaGenerator.get_schema (or in the helper that derives endpoint info from a Route).",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "fuzzy",
+      "score": 95.5,
+      "line_start": 125,
+      "line_end": 128
+    }
+  ]
+}

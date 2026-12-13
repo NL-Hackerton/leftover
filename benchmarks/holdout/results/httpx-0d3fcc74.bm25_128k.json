@@ -1,0 +1,31 @@
+{
+  "case": "httpx-0d3fcc74",
+  "strategy": "bm25_128k",
+  "intent": "The diff adds close() propagation to the WSGI response iterable and switches the test app factory to wsgiref.validate.validator, but the test module never imports wsgiref.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 92758,
+    "completion_tokens": 1602,
+    "seconds": 32.24
+  },
+  "locations": [
+    {
+      "path": "tests/test_wsgi.py",
+      "quote": "import sys\nfrom functools import partial",
+      "kind": "tests",
+      "reason": "application_factory now calls wsgiref.validate.validator(application), but wsgiref is not imported in this module, so every test using the fixture raises NameError. Add `import wsgiref.validate` alongside the existing imports.",
+      "suggested_change": "import sys\nimport wsgiref.validate\nfrom functools import partial",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2
+    }
+  ]
+}

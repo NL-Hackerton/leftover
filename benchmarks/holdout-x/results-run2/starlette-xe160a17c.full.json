@@ -1,0 +1,31 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "full",
+  "intent": "The test added by the diff asserts that duplicate request headers survive into the ASGI scope, but the TestClient transport still iterates `request.headers.items()`, which httpx collapses into a single comma-joined value.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 182895,
+    "completion_tokens": 913,
+    "seconds": 18.44
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "sibling_implementation",
+      "path": "starlette/testclient.py",
+      "quote": "        headers += [\n            (key.lower().encode(), value.encode())\n            for key, value in request.headers.items()\n        ]",
+      "reason": "The new test `test_with_duplicate_headers` expects `request.headers.getlist(\"x-token\") == [\"foo\", \"bar\"]`. With `request.headers.items()`, httpx yields one entry `(\"x-token\", \"foo, bar\")`, so the list would be `[\"foo, bar\"]` and the test fails. This loop must use `request.headers.multi_items()` to preserve duplicated headers as separate entries.",
+      "suggested_change": "        headers += [\n            (key.lower().encode(), value.encode())\n            for key, value in request.headers.multi_items()\n        ]",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 226,
+      "line_end": 229
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "case": "pydantic-88e964a1",
+  "strategy": "bm25_128k",
+  "intent": "Find GC-tracking gaps left over by the change that stops Python objects from traversing Arc clones and starts registering/clearing all traversed references.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 6,
+    "verified": 6,
+    "matching": 0,
+    "prompt_tokens": 99264,
+    "completion_tokens": 41433,
+    "seconds": 327.97
+  },
+  "locations": [
+    {
+      "path": "pydantic-core/src/validators/function.rs",
+      "quote": "struct AssignmentValidatorCallable {\n    updated_field_name: PyBackedStr,\n    updated_field_value: Py<PyAny>,\n    validator: InternalValidator,\n}",
+      "kind": "other",
+      "reason": "This pyclass retains Python objects (`updated_field_value`, and an `InternalValidator` holding `data`/`context`/`self_instance`), but unlike its sibling `ValidatorCallable` it defines neither `__traverse__` nor `__clear__`, so cycles through it are invisible to and uncollectable by the garbage collector.",
+      "suggested_change": "Add `__traverse__` (visiting `updated_field_value` and `validator.py_gc_traverse`) and a matching `__clear__` to the `#[pymethods]` block.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 449,
+      "line_end": 453
+    },
+    {
+      "path": "pydantic-core/src/validators/function.rs",
+      "quote": "    fn __traverse__(&self, visit: PyVisit) -> Result<(), PyTraverseError> {\n        self.validator.py_gc_traverse(&visit)\n    }",
+      "kind": "other",
+      "reason": "`__traverse__` reports references to the GC but there is no `__clear__`, so a cycle detected through this callable cannot be broken; the change elsewhere pairs `__traverse__` with a complete `__clear__`.",
+      "suggested_change": "Add an adjacent `__clear__` that drops the traversed `InternalValidator` references.",
+      "confidence": 0.55,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 442,
+      "line_end": 444
+    },
+    {
+      "path": "pydantic-core/src/validators/generator.rs",
+      "quote": "    fn __traverse__(&self, visit: PyVisit<'_>) -> Result<(), PyTraverseError> {\n        self.iterator.py_gc_traverse(&visit)?;\n        self.validator.py_gc_traverse(&visit)?;\n        Ok(())\n    }",
+      "kind": "other",
+      "reason": "Same gap as `ValidatorCallable`: the iterator reports its references (iterator and the `InternalValidator`'s data/context/self_instance) but provides no `__clear__` to break them, so cycles involving it stay uncollectable.",
+      "suggested_change": "Add a `__clear__` clearing the iterator and the validator's traversed fields.",
+      "confidence": 0.55,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 210,
+      "line_end": 214
+    },
+    {
+      "path": "pydantic-core/src/serializers/type_serializers/function.rs",
+      "quote": "    fn __clear__(&mut self) {\n        self.extra_owned.model = None;\n        self.extra_owned.fallback = None;\n        self.extra_owned.context = None;\n    }",
+      "kind": "other",
+      "reason": "`ExtraOwned::py_gc_traverse` also reports `include` and `exclude`, but `__clear__` only drops `model`, `fallback` and `context`; every reference reported to the GC must be clearable to actually break a cycle (the same completeness fix this change makes for `ValidationInfo.data`).",
+      "suggested_change": "Also clear `extra_owned.include`/`exclude` (e.g. via a `clear` method on `ExtraOwned`, since those fields are private).",
+      "confidence": 0.5,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 457,
+      "line_end": 461
+    },
+    {
+      "path": "pydantic-core/src/serializers/type_serializers/generator.rs",
+      "quote": "    fn __clear__(&mut self) {\n        self.extra_owned.model = None;\n        self.extra_owned.fallback = None;\n        self.extra_owned.context = None;\n    }",
+      "kind": "other",
+      "reason": "Same incomplete `__clear__`: `include` and `exclude` are traversed through `ExtraOwned` but never cleared, leaving cycles through them uncollectable.",
+      "suggested_change": "Also clear `extra_owned.include`/`exclude`.",
+      "confidence": 0.5,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 170,
+      "line_end": 174
+    },
+    {
+      "path": "pydantic-core/src/validators/literal.rs",
+      "quote": "impl<T: PyGcTraverse + Debug> PyGcTraverse for LiteralLookup<T> {\n    fn py_gc_traverse(&self, visit: &PyVisit<'_>) -> Result<(), PyTraverseError> {\n        self.expected_py_dict.py_gc_traverse(visit)?;\n        self.values.py_gc_traverse(visit)?;\n        Ok(())\n    }\n}",
+      "kind": "other",
+      "reason": "`LiteralLookup` retains Python objects in `expected_py_primitives` and `expected_py_values`, but only `expected_py_dict` and `values` are reported to the GC; this is exactly the kind of unreported reference the change is about.",
+      "suggested_change": "Also traverse `expected_py_primitives` and `expected_py_values` (and clear them if the owning class exposes `__clear__`).",
+      "confidence": 0.5,
+      "id": "L006",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 230,
+      "line_end": 236
+    }
+  ]
+}

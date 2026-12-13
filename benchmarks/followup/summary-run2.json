@@ -1,0 +1,364 @@
+{
+  "cases": 19,
+  "held_out": 153,
+  "strategies": {
+    "full": {
+      "found": 10,
+      "held_out": 153,
+      "recall": 0.065,
+      "macro_recall": 0.281,
+      "cases_with_a_hit": 8,
+      "verified_predictions": 30,
+      "matching_predictions": 11,
+      "precision_lower_bound": 0.367,
+      "mean_prompt_tokens": 639879,
+      "max_prompt_tokens": 1262247,
+      "by_kind": {
+        "code": "3/40",
+        "config": "2/2",
+        "docs": "3/31",
+        "tests": "2/80"
+      },
+      "by_reach": {
+        "file the diff does not touch": "4/23",
+        "file the diff touches": "6/130"
+      }
+    },
+    "diff_only": {
+      "found": 6,
+      "held_out": 153,
+      "recall": 0.039,
+      "macro_recall": 0.132,
+      "cases_with_a_hit": 5,
+      "verified_predictions": 19,
+      "matching_predictions": 6,
+      "precision_lower_bound": 0.316,
+      "mean_prompt_tokens": 55805,
+      "max_prompt_tokens": 176354,
+      "by_kind": {
+        "code": "4/40",
+        "config": "2/2",
+        "docs": "0/31",
+        "tests": "0/80"
+      },
+      "by_reach": {
+        "file the diff does not touch": "0/23",
+        "file the diff touches": "6/130"
+      }
+    },
+    "bm25": {
+      "found": 8,
+      "held_out": 153,
+      "recall": 0.052,
+      "macro_recall": 0.138,
+      "cases_with_a_hit": 5,
+      "verified_predictions": 20,
+      "matching_predictions": 8,
+      "precision_lower_bound": 0.4,
+      "mean_prompt_tokens": 29258,
+      "max_prompt_tokens": 63249,
+      "by_kind": {
+        "code": "4/40",
+        "config": "2/2",
+        "docs": "0/31",
+        "tests": "2/80"
+      },
+      "by_reach": {
+        "file the diff does not touch": "4/23",
+        "file the diff touches": "4/130"
+      }
+    }
+  },
+  "per_case": [
+    {
+      "id": "aiohttp-fu-d067260d",
+      "title": "Explicitly close the socket if there is a failure in start_connection() (#10464)",
+      "commit": "d067260d",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 825851
+    },
+    {
+      "id": "black-fu-13360946",
+      "title": "Don't break long lines when `type: ignore` is present (#1040)",
+      "commit": "13360946",
+      "held_out": 3,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "full_prompt_tokens": 331348
+    },
+    {
+      "id": "click-fu-63274a79",
+      "title": "Add file-like pager: `click.get_pager_file()` (#1572)",
+      "commit": "63274a79",
+      "held_out": 4,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 290600
+    },
+    {
+      "id": "click-fu-9835b0f7",
+      "title": "Refactor pager stream handling (#3767)",
+      "commit": "9835b0f7",
+      "held_out": 8,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 322920
+    },
+    {
+      "id": "click-fu-acad1d26",
+      "title": "drop support for python 3.7 (#2588)",
+      "commit": "acad1d26",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 2,
+      "full_prompt_tokens": 205167
+    },
+    {
+      "id": "click-fu-b5529479",
+      "title": "Document and fix command sanitizing with `shlex.split` (#3245)",
+      "commit": "b5529479",
+      "held_out": 9,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 259115
+    },
+    {
+      "id": "flask-fu-0edf0a0e",
+      "title": "Merge pull request #1671 from jeffwidman/support-json-top-level-arrays",
+      "commit": "0edf0a0e",
+      "held_out": 3,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 229712
+    },
+    {
+      "id": "httpx-fu-89a8100b",
+      "title": "Httpcore interface (#804)",
+      "commit": "89a8100b",
+      "held_out": 70,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 3,
+      "full_prompt_tokens": 160537
+    },
+    {
+      "id": "httpx-fu-bd8165a1",
+      "title": "Fix #1146 Set default allow_redirects to true (#1183)",
+      "commit": "bd8165a1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 138889
+    },
+    {
+      "id": "pytest-fu-2157caf8",
+      "title": "Fix error with --import-mode=importlib and modules containing dataclasses or pickle (#7870)",
+      "commit": "2157caf8",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1035190
+    },
+    {
+      "id": "pytest-fu-3a479db1",
+      "title": "Rename pathlib hook parameters  (#9363)",
+      "commit": "3a479db1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 974878
+    },
+    {
+      "id": "pytest-fu-57bbf5a0",
+      "title": "Fix Code.getargs() treating co_flags bitmask values as counts (#14493)",
+      "commit": "57bbf5a0",
+      "held_out": 4,
+      "full": 0,
+      "diff_only": 1,
+      "bm25": 0,
+      "full_prompt_tokens": 1172478
+    },
+    {
+      "id": "pytest-fu-69890d20",
+      "title": "Allow int for ``truncation_limit_lines`` and ``truncation_limit_chars`` in TOML (#14692)",
+      "commit": "69890d20",
+      "held_out": 35,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1262247
+    },
+    {
+      "id": "pytest-fu-70f03dbc",
+      "title": "Improve pytest.raises docs (#11578)",
+      "commit": "70f03dbc",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 1059410
+    },
+    {
+      "id": "pytest-fu-72cac9b1",
+      "title": "Merge pull request #9118 from RonnyPfannschmidt/fix-4562-deprecate-hookmarkers",
+      "commit": "72cac9b1",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 985382
+    },
+    {
+      "id": "pytest-fu-73c2d1c6",
+      "title": "Remove docs on Python 2.7 and 3.4 Support (#9957)",
+      "commit": "73c2d1c6",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 974997
+    },
+    {
+      "id": "pytest-fu-8436d695",
+      "title": "Change deprecation warnings into errors for 7.0 release, using a new mechanism (#9309)",
+      "commit": "8436d695",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 968221
+    },
+    {
+      "id": "pytest-fu-9db9f044",
+      "title": "Merge pull request #7438 from bluetech/source-cleanups",
+      "commit": "9db9f044",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "full_prompt_tokens": 887619
+    },
+    {
+      "id": "uvicorn-fu-918722ae",
+      "title": "Corrected --proxy-headers client ip/host when using a unix socket (#636)",
+      "commit": "918722ae",
+      "held_out": 4,
+      "full": 2,
+      "diff_only": 1,
+      "bm25": 1,
+      "full_prompt_tokens": 73135
+    }
+  ],
+  "full_only": [
+    {
+      "id": "pytest-fu-2157caf8",
+      "repo": "pytest",
+      "commit": "2157caf8",
+      "title": "Fix error with --import-mode=importlib and modules containing dataclasses or pickle (#7870)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "doc/en/explanation/goodpractices.rst",
+          "line_start": 212,
+          "kind": "docs",
+          "reason": "The change's whole point is that importlib mode now inserts imported test modules into sys.modules (to support dataclasses/pickle), so this note claiming sys.modules is not changed is now incorrect and contradicts the other note in this same file which the diff updates to only mention sys.path.",
+          "quote": "With ``--import-mode=importlib`` things are less convoluted because\n    pytest doesn't need to change ``sys.path`` or ``sys.modules``, making things\n    much less surprising."
+        }
+      ]
+    },
+    {
+      "id": "pytest-fu-3a479db1",
+      "repo": "pytest",
+      "commit": "3a479db1",
+      "title": "Rename pathlib hook parameters  (#9363)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "doc/en/example/nonpython/conftest.py",
+          "line_start": 5,
+          "kind": "docs",
+          "reason": "This example hook implementation still uses the old hook parameter name fspath; after the rename it must accept file_path and pass file_path to YamlFile.from_parent.",
+          "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)"
+        }
+      ]
+    },
+    {
+      "id": "pytest-fu-9db9f044",
+      "repo": "pytest",
+      "commit": "9db9f044",
+      "title": "Merge pull request #7438 from bluetech/source-cleanups",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0
+      },
+      "held_out": 2,
+      "hits": [
+        {
+          "path": "doc/en/example/assertion/failure_demo.py",
+          "line_start": 200,
+          "kind": "call_site",
+          "reason": "This example still calls the removed `_pytest._code.compile` alias. It must use the builtin `compile(src, name, \"exec\")` instead (and the now-unused `_pytest._code` import can be dropped).",
+          "quote": "    code = _pytest._code.compile(src, name, \"exec\")"
+        }
+      ]
+    },
+    {
+      "id": "uvicorn-fu-918722ae",
+      "repo": "uvicorn",
+      "commit": "918722ae",
+      "title": "Corrected --proxy-headers client ip/host when using a unix socket (#636)",
+      "found": {
+        "full": 2,
+        "diff_only": 1,
+        "bm25": 1
+      },
+      "held_out": 4,
+      "hits": [
+        {
+          "path": "uvicorn/protocols/utils.py",
+          "line_start": 39,
+          "kind": "tests",
+          "reason": "The same AF_UNIX issue exists in get_local_addr: getsockname() returns a path string for Unix-domain sockets, so the newly-supported family must not be treated as an IP address tuple.",
+          "quote": "            return (str(info[0]), int(info[1]))\n        return None"
+        },
+        {
+          "path": "tests/protocols/test_utils.py",
+          "line_start": 54,
+          "kind": "tests",
+          "reason": "A regression case for an AF_UNIX socket is missing; it should assert that the Unix-domain path is not misinterpreted as an IP address tuple.",
+          "quote": "    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)"
+        },
+        {
+          "path": "tests/protocols/test_utils.py",
+          "line_start": 39,
+          "kind": "tests",
+          "reason": "A regression case for an AF_UNIX socket is missing; it should assert that the Unix-domain path is not misinterpreted as an IP address tuple.",
+          "quote": "    assert get_local_addr(transport) == (\"123.45.6.7\", 123)"
+        }
+      ]
+    }
+  ]
+}

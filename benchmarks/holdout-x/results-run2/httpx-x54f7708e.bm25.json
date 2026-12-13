@@ -1,0 +1,59 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "bm25",
+  "intent": "Add client-level event hooks and document them.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 26807,
+    "completion_tokens": 9750,
+    "seconds": 106.32
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.\n    * **base_url** - *(optional)* A URL to use as the base when building",
+      "kind": "docs",
+      "reason": "The new `event_hooks` parameter is part of `Client.__init__` but is missing from the `Client` parameter list. Add it alongside the other client-only options.",
+      "suggested_change": "Document `event_hooks` in the `Client` docstring.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 530
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.\n    * **base_url** - *(optional)* A URL to use as the base when building",
+      "kind": "docs",
+      "reason": "The new `event_hooks` parameter is part of `AsyncClient.__init__` but is missing from the `AsyncClient` parameter list. Add it alongside the other client-only options.",
+      "suggested_change": "Document `event_hooks` in the `AsyncClient` docstring.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 530
+    },
+    {
+      "path": "CHANGELOG.md",
+      "quote": "## 0.14.3 (September 2nd, 2020)",
+      "kind": "docs",
+      "reason": "This notable new feature is not recorded in the changelog. Add an event-hooks entry in the next release section (or a new unreleased section above 0.14.3).",
+      "suggested_change": "Add a changelog entry for event hooks.",
+      "confidence": 0.75,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 7,
+      "line_end": 7
+    }
+  ]
+}

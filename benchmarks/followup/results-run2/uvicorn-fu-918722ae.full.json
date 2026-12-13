@@ -1,0 +1,73 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "full",
+  "intent": "x",
+  "score": {
+    "held_out": 4,
+    "found": 2,
+    "predictions": 4,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 73135,
+    "completion_tokens": 12300,
+    "seconds": 105.84
+  },
+  "locations": [
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "            return (str(info[0]), int(info[1]))\n\n        return None",
+      "kind": "tests",
+      "reason": "AF_UNIX is now treated as a supported socket family, but a Unix-domain socket address is a path string, not a (host, port) pair. Indexing it and calling int() will raise. This branch must only unpack when info is a 2-tuple, or handle AF_UNIX separately.",
+      "suggested_change": "Guard with isinstance(info, tuple) and len(info) == 2 before unpacking, returning None for Unix-domain socket paths.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 24,
+      "line_end": 26
+    },
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "            return (str(info[0]), int(info[1]))\n        return None",
+      "kind": "tests",
+      "reason": "The same AF_UNIX issue exists in get_local_addr: getsockname() returns a path string for Unix-domain sockets, so the newly-supported family must not be treated as an IP address tuple.",
+      "suggested_change": "Guard with isinstance(info, tuple) and len(info) == 2 before unpacking, returning None for Unix-domain socket paths.",
+      "confidence": 0.98,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 39,
+      "line_end": 40
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "A regression case for an AF_UNIX socket is missing; it should assert that the Unix-domain path is not misinterpreted as an IP address tuple.",
+      "suggested_change": "Add an AF_UNIX MockSocket case asserting get_remote_addr returns None.",
+      "confidence": 0.7,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 54,
+      "line_end": 54
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    assert get_local_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "A regression case for an AF_UNIX socket is missing; it should assert that the Unix-domain path is not misinterpreted as an IP address tuple.",
+      "suggested_change": "Add an AF_UNIX MockSocket case asserting get_local_addr returns None.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 39,
+      "line_end": 39
+    }
+  ]
+}

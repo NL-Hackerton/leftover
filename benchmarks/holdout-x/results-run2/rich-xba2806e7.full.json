@@ -1,0 +1,59 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "full",
+  "intent": "The no_wrap fast-path now skips all post-processing, so overflow methods are lost while soft-wrap whitespace is preserved; the behavior change is untested and undocumented in the changelog.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 1303287,
+    "completion_tokens": 18037,
+    "seconds": 236.99
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "tests",
+      "path": "tests/test_console.py",
+      "quote": "def test_soft_wrap() -> None:\n    console = Console(width=10, file=io.StringIO())\n    console.print(\"foo bar baz egg\", soft_wrap=True)\n    assert console.file.getvalue() == \"foo bar baz egg\\n\"",
+      "reason": "The existing soft-wrap test doesn't cover the whitespace that this change is meant to preserve; a regression test with trailing/interior spaces on a line longer than the console width is needed to lock the new behavior in.",
+      "suggested_change": "Add a case that prints a long line ending in spaces with soft_wrap=True and asserts every space survives.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 598,
+      "line_end": 601
+    },
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "CHANGELOG.md",
+      "quote": "## [Unreleased]\n\n### Fixed\n\n- IPython now respects when a `Console` instance is passed to `pretty.install` https://github.com/Textualize/rich/pull/3915",
+      "reason": "Rich records user-visible fixes in the Unreleased section; this behavior change to soft wrapping has no entry.",
+      "suggested_change": "Add a Fixed entry describing that soft-wrapped output no longer loses trailing whitespace.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 12
+    },
+    {
+      "confidence": 0.7,
+      "kind": "tests",
+      "path": "rich/text.py",
+      "quote": "            for line in new_lines:\n                line.truncate(width, overflow=wrap_overflow)",
+      "reason": "Because the no_wrap branch now `continue`s before this block, no_wrap renderables no longer honor overflow=\"ellipsis\"/\"crop\". Table columns with no_wrap=True and the default ellipsis overflow will silently lose their ellipsis (e.g. tests/test_table.py expectations), so the truncation step still needs to run for no_wrap lines (only the whitespace-stripping should be skipped).",
+      "suggested_change": "Keep truncate (and justify, if desired) for no_wrap lines; skip only rstrip_end, or move the rstrip_end call inside the non-no_wrap branch.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1245,
+      "line_end": 1246
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x4713a344",
+  "strategy": "bm25",
+  "intent": "Remove Render as a sponsor (gold sponsor entry, its banner, and the README listing) from the sponsor data and rendered outputs.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24349,
+    "completion_tokens": 1045,
+    "seconds": 12.96
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/deployment/cloud.md",
+      "quote": "* [Render](https://docs.render.com/deploy-fastapi?utm_source=deploydoc&utm_medium=referral&utm_campaign=fastapi)",
+      "kind": "docs",
+      "reason": "The diff removes Render from the gold sponsors in sponsors.yml, but the Cloud Providers - Sponsors list in the deployment docs still lists Render (with the same deploy-fastapi sponsor URL) as a FastAPI-sponsoring cloud provider. If Render is no longer a sponsor, this bullet must be removed to keep the docs consistent with the sponsor data.",
+      "suggested_change": "Delete the Render bullet from the Cloud Providers - Sponsors list.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 23,
+      "line_end": 23
+    }
+  ]
+}

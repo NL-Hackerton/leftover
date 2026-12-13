@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "full",
+  "intent": "Report the production-code location that the new test requires but the diff does not touch.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 270813,
+    "completion_tokens": 1606,
+    "seconds": 30.01
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "tests",
+      "reason": "The new `test_schema_includes_partial_endpoints` expects `functools.partial` endpoints to be included in the generated schema, but `BaseSchemaGenerator.get_endpoints()` checks the raw `route.endpoint`: a `functools.partial` is neither a function nor a method, so it falls into the class-endpoint branch, where `get`/`post`/... attributes are absent and no `EndpointInfo` is emitted. The partial must be unwrapped (e.g. via `functools.partial.func`, recursively) before this function/method check.",
+      "suggested_change": "Unwrap `functools.partial` wrappers from `route.endpoint` before testing `inspect.isfunction`/`inspect.ismethod`, so partial function and partial class endpoints are dispatched like their underlying endpoint.",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    }
+  ]
+}

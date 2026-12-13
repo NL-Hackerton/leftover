@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-acad1d26",
+  "strategy": "bm25_128k",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 88255,
+    "completion_tokens": 3594,
+    "seconds": 69.57
+  },
+  "locations": [
+    {
+      "path": "tox.ini",
+      "quote": "[testenv:py37,py3.7]\ndeps = -r requirements/tests37.txt",
+      "kind": "config",
+      "reason": "This tox environment is dedicated to Python 3.7, which the change drops. It must be removed along with the Python 3.7 test environment.",
+      "suggested_change": "Remove the py37/py3.7 test environment and its tests37.txt dependency.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 18,
+      "line_end": 19
+    },
+    {
+      "path": "tox.ini",
+      "quote": "[testenv:update-requirements37]\nbase_python = 3.7",
+      "kind": "config",
+      "reason": "This update environment pins Python 3.7 and regenerates requirements/tests37.txt for the dropped interpreter, so it is obsolete after dropping 3.7 support.",
+      "suggested_change": "Remove the update-requirements37 environment (and the tests37.txt requirement file it generates).",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 60,
+      "line_end": 61
+    }
+  ]
+}

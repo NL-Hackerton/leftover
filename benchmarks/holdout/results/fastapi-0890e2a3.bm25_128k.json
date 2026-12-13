@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-0890e2a3",
+  "strategy": "bm25_128k",
+  "intent": "not sure",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 91885,
+    "completion_tokens": 23947,
+    "seconds": 451.67
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/tutorial/request-files.md",
+      "quote": "You can make a file optional by using standard type annotations and setting a default value of `None`:",
+      "kind": "docs",
+      "reason": "The new behavior treats an unselected browser file input as missing, so the request-files tutorial should document that required files error and optional/defaulted files use their defaults. The same note should cover lists of files, where unselected inputs are ignored.",
+      "suggested_change": "Add a note after this line explaining that a file input with no selected file is treated as missing, including for lists of files.",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 138,
+      "line_end": 138
+    }
+  ]
+}

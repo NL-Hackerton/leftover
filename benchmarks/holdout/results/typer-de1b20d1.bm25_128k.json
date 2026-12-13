@@ -1,0 +1,31 @@
+{
+  "case": "typer-de1b20d1",
+  "strategy": "bm25_128k",
+  "intent": "The diff stops passing the metavar when computing the default option flag name so a metavar can no longer rename an option.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 86769,
+    "completion_tokens": 6536,
+    "seconds": 67.71
+  },
+  "locations": [
+    {
+      "path": "typer/main.py",
+      "quote": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n    flag_name = name.replace(\"_\", \"-\")\n    if metavar is not None:\n        meta_flag = metavar.replace(\"_\", \"-\")\n        if meta_flag.lower() == flag_name.lower():\n            return meta_flag\n    return flag_name",
+      "kind": "call_site",
+      "reason": "The only call site was changed to `get_default_option_flag_name(param.name)`, but this definition still requires the `metavar` argument (raising TypeError at runtime) and still contains the metavar-based renaming logic the change is meant to remove. It must be simplified to accept only `name` and return `name.replace('_', '-')`.",
+      "suggested_change": "def get_default_option_flag_name(name: str) -> str:\n    return name.replace(\"_\", \"-\")",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1364,
+      "line_end": 1370
+    }
+  ]
+}

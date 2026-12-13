@@ -1,0 +1,87 @@
+{
+  "case": "rich-b44fd1b3",
+  "strategy": "bm25_128k",
+  "intent": "The change fixes docstrings to match signatures and removes dead documentation/code. These remaining locations still carry the same defects.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 1,
+    "prompt_tokens": 94705,
+    "completion_tokens": 12502,
+    "seconds": 132.96
+  },
+  "locations": [
+    {
+      "path": "rich/text.py",
+      "quote": "meta (Dict[str, Any], optional). Meta data to apply to text, or None for no meta data. Default to None",
+      "kind": "docs",
+      "reason": "The diff standardizes Text's wording from \"meta data\" to \"metadata\" in blank_copy and apply_meta, but this assemble docstring still uses the old wording.",
+      "suggested_change": "Use \"metadata\" consistently: \"Meta data\" -> \"metadata\" and \"no meta data\" -> \"no metadata\".",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 377,
+      "line_end": 377
+    },
+    {
+      "path": "rich/text.py",
+      "quote": "result = self.blank_copy()",
+      "kind": "tests",
+      "reason": "The change title includes removing unused variables. In expand_tabs this initial assignment is immediately overwritten by `result = Text(\"\").join(new_text)` and is never read.",
+      "suggested_change": "Delete the initial `result = self.blank_copy()` assignment.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 829,
+      "line_end": 829
+    },
+    {
+      "path": "rich/pretty.py",
+      "quote": "max_frames (int): Maximum number of frames to show in a traceback, 0 for no maximum. Defaults to 100.",
+      "kind": "docs",
+      "reason": "The diff removes documentation for the non-existent `emoji` parameter of Text.wrap. Here `max_frames` is documented, but install() has no max_frames parameter.",
+      "suggested_change": "Remove the `max_frames` entry from the install() docstring, or add the parameter to the signature if it was intended.",
+      "confidence": 0.9,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 186,
+      "line_end": 186
+    },
+    {
+      "path": "rich/console.py",
+      "quote": "control_codes (str): Control codes, such as those that may move the cursor.",
+      "kind": "docs",
+      "reason": "The diff corrects a wrong parameter name in append_tokens (`pairs` -> `tokens`). Console.control actually accepts `*control: Control`, not a `control_codes` string.",
+      "suggested_change": "Document the real parameter: `control (Control): Control codes to insert.`",
+      "confidence": 0.9,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1586,
+      "line_end": 1586
+    },
+    {
+      "path": "rich/console.py",
+      "quote": "x (int, optional): x offset. Defaults to 0.\n            y (int, optional): y offset. Defaults to 0.",
+      "kind": "docs",
+      "reason": "Like the removed `emoji` entry in Text.wrap, these document parameters that update_screen does not have. Its actual parameters are renderable, region, and options; `options` is undocumented.",
+      "suggested_change": "Remove the x/y entries and document `options (ConsoleOptions, optional)`.",
+      "confidence": 0.85,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1796,
+      "line_end": 1797
+    }
+  ]
+}

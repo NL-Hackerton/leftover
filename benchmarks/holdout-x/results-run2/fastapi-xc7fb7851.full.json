@@ -1,0 +1,45 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "full",
+  "intent": "Add validation that SSE `event` and `id` fields are single-line (reject `\\n`, `\\r`, `\\r\\n`), matching the new test.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 1021643,
+    "completion_tokens": 2316,
+    "seconds": 49.57
+  },
+  "locations": [
+    {
+      "confidence": 5,
+      "kind": "other",
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "reason": "The new test asserts that `id` values containing newlines raise `ValueError` with `SSE 'id' must be a single line`, but this validator only rejects null characters. It must also reject `\\n`, `\\r` and `\\r\\n` (or be generalized/renamed) to satisfy the change's intent of validating SSE fields.",
+      "suggested_change": "Extend the validator to raise `ValueError(\"SSE 'id' must be a single line\")` when the value contains a newline character, in addition to the existing null-character check.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "confidence": 5,
+      "kind": "other",
+      "path": "fastapi/sse.py",
+      "quote": "    event: Annotated[\n        str | None,\n        Doc(",
+      "reason": "The new test parametrizes over `event` as well, expecting newline values to be rejected with `SSE 'event' must be a single line`, but the `event` field has no validator at all. It needs the same single-line validation as `id`.",
+      "suggested_change": "Attach a validator (e.g. `AfterValidator(_check_event_single_line)` or a shared single-line validator) to the `event` field annotation.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 87,
+      "line_end": 89
+    }
+  ]
+}

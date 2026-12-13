@@ -1,0 +1,31 @@
+{
+  "case": "typer-x06fce7dc",
+  "strategy": "bm25_128k",
+  "intent": "no additional code location is required; the change is self-contained in the parser",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 89745,
+    "completion_tokens": 23939,
+    "seconds": 195.1
+  },
+  "locations": [
+    {
+      "path": "tests/test_core.py",
+      "quote": "def test_nargs_default_map():\n    app = typer.Typer()\n\n    @app.command()\n    def main(names: list[str] = typer.Option(None)):",
+      "kind": "tests",
+      "reason": "The parser change makes default_map and parameter defaults resolve for variadic Arguments as well, but this regression test only exercises a list Option. It should also cover a list Argument (e.g. via parametrization) so the new behavior is locked in.",
+      "suggested_change": "parametrize the test to run the same default_map assertion for both `typer.Option(None)` and `typer.Argument(None)`",
+      "confidence": 0.4,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 370,
+      "line_end": 374
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "starlette-3734e85c",
+  "strategy": "bm25_128k",
+  "intent": "Remove the deprecated `method` argument from `FileResponse` usage inside `StaticFiles`, so no import-time/runtime `DeprecationWarning` is emitted now that the pytest warning filter is gone.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 92694,
+    "completion_tokens": 6586,
+    "seconds": 91.42
+  },
+  "locations": [
+    {
+      "path": "starlette/staticfiles.py",
+      "quote": "        response = FileResponse(\n            full_path, status_code=status_code, stat_result=stat_result, method=method\n        )",
+      "kind": "call_site",
+      "reason": "`StaticFiles.file_response` still passes the deprecated `method` parameter to `FileResponse`. Drop that argument; the preceding `method = scope[\"method\"]` local then becomes unused and should be removed as well.",
+      "suggested_change": "        response = FileResponse(\n            full_path, status_code=status_code, stat_result=stat_result\n        )",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 190,
+      "line_end": 192
+    }
+  ]
+}

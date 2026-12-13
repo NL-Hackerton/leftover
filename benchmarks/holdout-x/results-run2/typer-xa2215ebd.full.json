@@ -1,0 +1,31 @@
+{
+  "case": "typer-xa2215ebd",
+  "strategy": "full",
+  "intent": "fix",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 333871,
+    "completion_tokens": 5397,
+    "seconds": 47.87
+  },
+  "locations": [
+    {
+      "confidence": 0.85,
+      "kind": "tests",
+      "path": "tests/test_rich_utils.py",
+      "quote": "    assert pos_a == pos_b == pos_c, (\n        f\"Right boundaries not aligned: A={pos_a}, B={pos_b}, C={pos_c}\"\n    )",
+      "reason": "The diff adds a `needs_rich` pytest marker to `tests/utils.py`, but no test in the repository uses it. The behaviour change in `MetavarHighlighter` (matching a trailing `...` after `]`/`>`) has no regression test. A Rich-specific test for an optional variadic metavar such as `[NAMES]...` should be added to this file (importing `needs_rich` from `.utils`), otherwise the new marker is dead code and the bug can silently regress.",
+      "suggested_change": "Add `from .utils import needs_rich` and a `@needs_rich` test asserting that `metavar_highlighter` marks the brackets/pipe/ellipsis of an optional variadic metavar like `[NAMES]...`.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 188,
+      "line_end": 190
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "bm25_128k",
+  "intent": "Validate Server Sent Event fields to avoid sending broken data",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 86448,
+    "completion_tokens": 5184,
+    "seconds": 70.31
+  },
+  "locations": [
+    {
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "kind": "other",
+      "reason": "The new test expects ServerSentEvent(id=\"first\\nsecond\") to raise ValueError with \"SSE 'id' must be a single line\", but the existing id validator only rejects null characters. It needs to reject newline characters as well.",
+      "suggested_change": "Extend the id validation to also reject \\n and \\r, raising ValueError(\"SSE 'id' must be a single line\").",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39
+    },
+    {
+      "path": "fastapi/sse.py",
+      "quote": "    event: Annotated[\n        str | None,\n        Doc(",
+      "kind": "other",
+      "reason": "The new test expects ServerSentEvent(event=\"first\\nsecond\") to raise ValueError with \"SSE 'event' must be a single line\", but the event field has no validator at all.",
+      "suggested_change": "Add an AfterValidator to the event field that rejects \\n and \\r with ValueError(\"SSE 'event' must be a single line\").",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 87,
+      "line_end": 89
+    }
+  ]
+}

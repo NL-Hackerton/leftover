@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "bm25",
+  "intent": "Include functools.partial endpoints in generated OpenAPI schemas",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21114,
+    "completion_tokens": 939,
+    "seconds": 10.43
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "types",
+      "reason": "The new test wraps endpoints in functools.partial, which is neither a function nor a method, so get_endpoints falls through to the class-endpoint branch and produces no entries. The implementation must unwrap functools.partial before deciding how to inspect the endpoint.",
+      "suggested_change": "Unwrap functools.partial route.endpoint (e.g. endpoint = route.endpoint; while isinstance(endpoint, functools.partial): endpoint = endpoint.func) and then use the existing function/method vs class logic.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    }
+  ]
+}

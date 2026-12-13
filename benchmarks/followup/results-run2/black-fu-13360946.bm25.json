@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "bm25",
+  "intent": "Find every location in the current repository that must also change for this change to be complete and consistent.",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 27734,
+    "completion_tokens": 8381,
+    "seconds": 79.16
+  },
+  "locations": [
+    {
+      "path": "tests/data/comments2.py",
+      "quote": "        parameters.children = [\n            parameters.what_if_this_was_actually_long.children[0],\n            body,\n            parameters.children[-1],\n        ]  # type: ignore",
+      "kind": "tests",
+      "reason": "The new `contains_unsplittable_type_ignore()` logic keeps a single physical line with a trailing `# type: ignore` unsplit. This expected output still shows the long assignment split across lines, so it must be updated to the original one-line form; otherwise the comments2 test will fail.",
+      "suggested_change": "        parameters.children = [parameters.what_if_this_was_actually_long.children[0], body, parameters.children[-1]]  # type: ignore",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 238,
+      "line_end": 242
+    }
+  ]
+}

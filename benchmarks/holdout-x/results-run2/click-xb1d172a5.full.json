@@ -1,0 +1,31 @@
+{
+  "case": "click-xb1d172a5",
+  "strategy": "full",
+  "intent": "Replace the old Click logo artwork with the new SVG logo set, updating the README and Sphinx configuration to point at the new assets.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 226931,
+    "completion_tokens": 1007,
+    "seconds": 17.75
+  },
+  "locations": [
+    {
+      "path": "docs/index.rst",
+      "quote": ".. image:: _static/click-logo.png\n    :align: center\n    :scale: 50%\n    :target: https://palletsprojects.com/p/click/",
+      "kind": "docs",
+      "reason": "The diff removes the old logo assets and updates conf.py to the new SVGs, but the documentation landing page still embeds the old `_static/click-logo.png` image, which no longer exists. It should reference one of the new SVGs (e.g. click-vertical.svg).",
+      "suggested_change": ".. image:: _static/click-vertical.svg\n    :align: center\n    :scale: 50%\n    :target: https://palletsprojects.com/p/click/",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 9
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case": "pytest-fu-8436d695",
+  "strategy": "bm25_128k",
+  "intent": "The change turns PytestRemovedIn7Warning into an error by default in every pytest run, so any inner run that intentionally exercises a 7.0 deprecation must neutralize that filter (as done for test_mark.py::test_select_starton and the terminal deselection test). The two -k deprecation tests were not updated and now abort with the warning raised as an error instead of producing the expected warning line on stdout.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 102019,
+    "completion_tokens": 47835,
+    "seconds": 860.04
+  },
+  "locations": [
+    {
+      "path": "testing/deprecated_test.py",
+      "quote": "result = pytester.runpytest(\"-k=-test_two\", threepass)",
+      "kind": "tests",
+      "reason": "This test intentionally triggers the deprecated `-k '-expr'` syntax (MINUS_K_DASH, now PytestRemovedIn7Warning). With the new default error filter the inner run raises the warning as an error, so the run must pass `-Wignore::pytest.PytestRemovedIn7Warning` (as done in test_mark.py/test_terminal.py) for the test to still verify the warning instead of crashing.",
+      "suggested_change": "result = pytester.runpytest(\n        \"-Wignore::pytest.PytestRemovedIn7Warning\", \"-k=-test_two\", threepass\n    )",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 63,
+      "line_end": 63
+    },
+    {
+      "path": "testing/deprecated_test.py",
+      "quote": "result = pytester.runpytest(\"-k\", \"test_two:\", threepass)",
+      "kind": "tests",
+      "reason": "Same issue for the deprecated `-k 'expr:'` syntax (MINUS_K_COLON, now PytestRemovedIn7Warning): the inner run turns the warning into an error, so it needs the same `-Wignore::pytest.PytestRemovedIn7Warning` handling.",
+      "suggested_change": "result = pytester.runpytest(\n        \"-Wignore::pytest.PytestRemovedIn7Warning\", \"-k\", \"test_two:\", threepass\n    )",
+      "confidence": 0.62,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 75,
+      "line_end": 75
+    },
+    {
+      "path": "doc/en/reference/reference.rst",
+      "quote": ".. autoclass:: pytest.PytestDeprecationWarning\n   :show-inheritance:",
+      "kind": "docs",
+      "reason": "The two new public warning classes are exported in pytest.__all__ (src/pytest/__init__.py) but are missing from the API reference's Warnings section, which documents every other PytestWarning subclass.",
+      "suggested_change": "Add autoclass entries for pytest.PytestRemovedIn7Warning and pytest.PytestRemovedIn8Warning after PytestDeprecationWarning.",
+      "confidence": 0.35,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1130,
+      "line_end": 1131
+    }
+  ]
+}

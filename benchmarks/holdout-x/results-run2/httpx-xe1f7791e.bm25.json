@@ -1,0 +1,87 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "bm25",
+  "intent": "Find all repository locations that must change to complete the RawURL and transport-level Request support, excluding the provided diff.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 2,
+    "prompt_tokens": 24010,
+    "completion_tokens": 10003,
+    "seconds": 82.53
+  },
+  "locations": [
+    {
+      "path": "httpx/_transports/asgi.py",
+      "quote": "        url: Tuple[bytes, bytes, Optional[int], bytes],",
+      "kind": "types",
+      "reason": "The new RawURL alias represents exactly this transport URL tuple; the ASGI transport signature should use RawURL (and import it) so the transport API matches URL.raw and Request.url.",
+      "suggested_change": "Import RawURL from .._types and annotate url as RawURL.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    },
+    {
+      "path": "httpx/_transports/wsgi.py",
+      "quote": "        url: typing.Tuple[bytes, bytes, typing.Optional[int], bytes],",
+      "kind": "types",
+      "reason": "This is the same raw transport URL shape now named RawURL; the WSGI transport signature should use the alias for consistency with the ASGI transport and the new Request API.",
+      "suggested_change": "Import RawURL from .._types and annotate url as RawURL.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 64,
+      "line_end": 64
+    },
+    {
+      "path": "tests/utils.py",
+      "quote": "    def request(\n        self,\n        method: bytes,\n        url: Tuple[bytes, bytes, Optional[int], bytes],",
+      "kind": "types",
+      "reason": "MockTransport is a transport implementation receiving the raw URL tuple; its signature should use RawURL like the real transports.",
+      "suggested_change": "Import RawURL and annotate url as RawURL.",
+      "confidence": 0.85,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 31,
+      "line_end": 34
+    },
+    {
+      "path": "tests/utils.py",
+      "quote": "    async def request(\n        self,\n        method: bytes,\n        url: Tuple[bytes, bytes, Optional[int], bytes],",
+      "kind": "types",
+      "reason": "AsyncMockTransport has the parallel async transport signature and should also use RawURL for the raw URL tuple.",
+      "suggested_change": "Import RawURL and annotate url as RawURL.",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 82
+    },
+    {
+      "path": "tests/utils.py",
+      "quote": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\",\n            headers=request_headers,\n            content=content,\n        )",
+      "kind": "tests",
+      "reason": "Request now accepts the transport-level bytes method and RawURL directly, so this mock transport should exercise that API instead of manually decoding and rebuilding the URL; the preceding scheme/host/port/path decoding becomes unused.",
+      "suggested_change": "Construct with httpx.Request(method=method, url=url, headers=request_headers, content=content) and remove the now-unused decoding.",
+      "confidence": 0.95,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 56,
+      "line_end": 61
+    }
+  ]
+}

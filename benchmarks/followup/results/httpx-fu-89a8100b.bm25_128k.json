@@ -1,0 +1,65 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "bm25_128k",
+  "intent": "test",
+  "score": {
+    "held_out": 70,
+    "found": 2,
+    "predictions": 4,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 130784,
+    "completion_tokens": 21982,
+    "seconds": 197.61
+  },
+  "locations": [
+    {
+      "confidence": 0.98,
+      "kind": "tests",
+      "path": "tests/client/test_proxies.py",
+      "quote": "    dispatcher = client.dispatcher_for_url(httpx.URL(url))\n\n    if expected is None:\n        assert dispatcher is client.dispatch",
+      "reason": "The client method was renamed to `transport_for_url`, and `.dispatch` is no longer an attribute (it is `.transport`). This test still uses both old names.",
+      "suggested_change": "Use `client.transport_for_url(...)` and compare against `client.transport`.",
+      "id": "L001",
+      "status": "unverified"
+    },
+    {
+      "confidence": 0.98,
+      "kind": "tests",
+      "path": "tests/client/test_proxies.py",
+      "quote": "    dispatcher = client.dispatcher_for_url(httpx.URL(url))\n\n    if expected is None:\n        assert dispatcher == client.dispatch",
+      "reason": "Same stale references as above: `dispatcher_for_url` was renamed to `transport_for_url`, and `.dispatch` to `.transport`.",
+      "suggested_change": "Use `client.transport_for_url(...)` and compare against `client.transport`.",
+      "id": "L002",
+      "status": "unverified"
+    },
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "httpx/_transports/asgi.py",
+      "quote": "    dispatch = httpx.ASGITransport(\n        app=app,\n        root_path=\"/submount\",\n        client=(\"1.2.3.4\", 123)\n    )\n    client = httpx.AsyncClient(dispatch=dispatch)",
+      "reason": "The transport docs still demonstrate the deprecated `dispatch=` alias and name the transport object `dispatch`; the public API introduced here is `transport=`.",
+      "suggested_change": "Rename the variable to `transport` and pass `transport=transport` to `AsyncClient`.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 42,
+      "line_end": 47
+    },
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "httpx/_transports/wsgi.py",
+      "quote": "    dispatch = httpx.WSGITransport(\n        app=app,\n        script_name=\"/submount\",\n        remote_addr=\"1.2.3.4\"\n    )\n    client = httpx.Client(dispatch=dispatch)",
+      "reason": "The transport docs still demonstrate the deprecated `dispatch=` alias and name the transport object `dispatch`; the public API introduced here is `transport=`.",
+      "suggested_change": "Rename the variable to `transport` and pass `transport=transport` to `Client`.",
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 33,
+      "line_end": 38
+    }
+  ]
+}

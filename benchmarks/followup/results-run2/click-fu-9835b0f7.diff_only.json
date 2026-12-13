@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "diff_only",
+  "intent": "find leftover",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 55780,
+    "completion_tokens": 28475,
+    "seconds": 577.12
+  },
+  "locations": [
+    {
+      "path": "tests/test_termui.py",
+      "quote": "    # borrowed buffer when the TextIOWrapper built by get_pager_file was",
+      "kind": "tests",
+      "reason": "The refactor replaces the `MaybeStripAnsi` `TextIOWrapper` with `_PagerWriter`; `get_pager_file` no longer builds a `TextIOWrapper`, so this comment now names a removed wrapper and misdescribes the finalization path. It should refer to `_PagerWriter`.",
+      "suggested_change": "    # borrowed buffer when the _PagerWriter built by get_pager_file was",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 864,
+      "line_end": 864
+    }
+  ]
+}

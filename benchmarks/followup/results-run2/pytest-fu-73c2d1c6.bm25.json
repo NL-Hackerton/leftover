@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "bm25",
+  "intent": "No other locations found in the provided repository excerpts.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 24359,
+    "completion_tokens": 6224,
+    "seconds": 63.35
+  },
+  "locations": []
+}

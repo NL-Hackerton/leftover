@@ -1,0 +1,31 @@
+{
+  "case": "rich-aa092929",
+  "strategy": "bm25_128k",
+  "intent": "find missing code fix",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 83266,
+    "completion_tokens": 3912,
+    "seconds": 39.22
+  },
+  "locations": [
+    {
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))\n\n        before = text[:pos]\n        cell_pos = cell_len(before)\n        if cell_pos == cut:\n            return (\n                _Segment(before, style, control),\n                _Segment(text[pos:], style, control),\n            )",
+      "kind": "other",
+      "reason": "Segment._split_cells still estimates the split index from character count and then only walks forward. With mixed single- and double-cell text this can overshoot the requested cell cut, so the method itself must be corrected for the new test case.",
+      "suggested_change": "Find the exact cell boundary by accumulating character widths from the start (or adjust pos when cell_pos overshoots) instead of returning a space-padded segment.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 130
+    }
+  ]
+}

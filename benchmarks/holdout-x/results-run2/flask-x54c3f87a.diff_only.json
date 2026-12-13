@@ -1,0 +1,27 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "diff_only",
+  "intent": "The change only adds a changelog entry. The actual type hint fix for cli_runner.invoke is missing from the code that defines the override.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 18707,
+    "completion_tokens": 4092,
+    "seconds": 48.96
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore[override]\n        self, cli: cli.Command, args: t.Any, **kwargs: t.Any\n    ) -> Result:",
+      "kind": "types",
+      "reason": "FlaskCliRunner.invoke is the method named by the changelog entry, but its signature still uses args: t.Any and suppresses the override error. It must be updated to a signature compatible with click.testing.CliRunner.invoke.",
+      "suggested_change": "Change the args annotation/default to match the base class (for example args: t.Sequence[str] | None = None) and remove the now-unneeded type: ignore if possible.",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

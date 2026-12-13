@@ -1,0 +1,16 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "diff_only",
+  "intent": "completeness check of socket cleanup change",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 62073,
+    "completion_tokens": 18686,
+    "seconds": 373.35
+  },
+  "locations": []
+}

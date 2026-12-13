@@ -1,0 +1,31 @@
+{
+  "case": "typer-d731a358",
+  "strategy": "bm25_128k",
+  "intent": "The diff removed the `sync-dependencies` config key from `pyproject.toml` and stopped using the `sync_dependencies` variable in the dependency loop, but `pdm_build.py` still reads that now-missing key, which raises a `KeyError` on every build.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88641,
+    "completion_tokens": 2712,
+    "seconds": 51.24
+  },
+  "locations": [
+    {
+      "path": "pdm_build.py",
+      "quote": "    # Get package names to keep in sync with the same main version\n    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n        \"_internal-slim-build\"\n    ][\"sync-dependencies\"]",
+      "kind": "config",
+      "reason": "The change deletes the `sync-dependencies` key from `pyproject.toml`, but this block still reads it (and the variable is no longer used anywhere), so building any package would fail with a `KeyError`.",
+      "suggested_change": "Remove the `sync_dependencies` lookup and its comment, since dependencies are now always pinned to the package version.",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 13,
+      "line_end": 16
+    }
+  ]
+}

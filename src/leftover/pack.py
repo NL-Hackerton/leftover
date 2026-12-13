@@ -70,7 +70,7 @@ def _tracked_files(root: Path) -> list[str]:
             ["git", "-C", str(root), "ls-files", "-z"],
             check=True, capture_output=True,
         ).stdout
-        return sorted(p for p in out.decode().split("\0") if p)
+        return sorted(p for p in out.decode("utf-8", errors="replace").split("\0") if p)
     except (subprocess.CalledProcessError, FileNotFoundError):
         return sorted(
             str(p.relative_to(root)) for p in root.rglob("*") if p.is_file()
@@ -118,13 +118,21 @@ def pack_repository(
             pack.skipped.append((rel, "type"))
             continue
         path = root / rel
+        # Never follow links: a tracked symlink could point outside the checkout (for example
+        # at credentials) or at a device file, and its target would be sent to the API.
+        if path.is_symlink() or not path.resolve().is_relative_to(root):
+            pack.skipped.append((rel, "symlink"))
+            continue
         try:
+            if not path.is_file():
+                pack.skipped.append((rel, "missing"))
+                continue
+            if path.stat().st_size > max_file_bytes:
+                pack.skipped.append((rel, "size"))
+                continue
             raw = path.read_bytes()
         except OSError:
             pack.skipped.append((rel, "unreadable"))
-            continue
-        if len(raw) > max_file_bytes:
-            pack.skipped.append((rel, "size"))
             continue
         if b"\0" in raw[:4096]:
             pack.skipped.append((rel, "binary"))

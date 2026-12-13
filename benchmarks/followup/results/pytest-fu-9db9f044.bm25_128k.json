@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-9db9f044",
+  "strategy": "bm25_128k",
+  "intent": "Remove obsolete internal _pytest._code.source APIs (Source() deindent/multi-arg/str-equality, isparseable, putaround, Source.compile, _pytest._code.compile, getsource) and update remaining references, especially the skipping condition compiler.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 107355,
+    "completion_tokens": 18582,
+    "seconds": 180.06
+  },
+  "locations": []
+}

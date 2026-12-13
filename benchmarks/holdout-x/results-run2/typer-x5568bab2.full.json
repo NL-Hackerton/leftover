@@ -1,0 +1,31 @@
+{
+  "case": "typer-x5568bab2",
+  "strategy": "full",
+  "intent": "TyperOption.value_from_envvar now splits env var values for options with nargs != 1 or multiple=True, fixing list/tuple options fed from an environment variable.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 426560,
+    "completion_tokens": 8445,
+    "seconds": 100.54
+  },
+  "locations": [
+    {
+      "confidence": 0.75,
+      "kind": "tests",
+      "path": "tests/test_core.py",
+      "quote": "    assert option.resolve_envvar_value(ctx) is None",
+      "reason": "The new branch `if self.nargs != 1 or self.multiple:` and its `self.type.split_envvar_value(rv)` return are not exercised anywhere in the suite (only resolve_envvar_value is tested, plus a single-value required option in test_others.py). The project enforces `coverage report --fail-under=100`, so a unit test for TyperOption.value_from_envvar with a multiple option (and/or a tuple option) reading an env var must be added next to the existing envvar tests, asserting the value is split on whitespace.",
+      "suggested_change": "Add a test such as: create a TyperOption with envvar=\"NAMES\" and multiple=True, set the env var to \"Rick Morty\", call option.value_from_envvar(ctx) and assert it returns [\"Rick\", \"Morty\"] (and a tuple/nargs case asserting the same split).",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 208,
+      "line_end": 208
+    }
+  ]
+}

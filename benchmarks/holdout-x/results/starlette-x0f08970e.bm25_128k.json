@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "bm25_128k",
+  "intent": "The test exercises functools.partial endpoints (both a function and an HTTPEndpoint class) through SchemaGenerator.get_endpoints, but the implementation only recognizes plain functions/methods and plain endpoint classes, so partials are silently skipped.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 87503,
+    "completion_tokens": 747,
+    "seconds": 11.6
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "tests",
+      "reason": "get_endpoints classifies the endpoint here; a functools.partial wrapping a function or an HTTPEndpoint class matches neither this branch (not a function) nor the else branch (a partial exposes no get/post/... attributes), so the new test test_schema_includes_partial_endpoints fails until the endpoint is unwrapped (e.g. via inspect.unwrap-style loop over partial.func) before this check.",
+      "suggested_change": "Unwrap functools.partial endpoints before the isfunction/ismethod check (and before the class-method lookup in the else branch), e.g. inspect the underlying `.func`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73
+    }
+  ]
+}

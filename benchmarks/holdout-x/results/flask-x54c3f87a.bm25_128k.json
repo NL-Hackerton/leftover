@@ -1,0 +1,31 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "bm25_128k",
+  "intent": "The changelog entry says `cli_runner.invoke`'s type hint was fixed, but the only file changed is CHANGES.rst; the actual signature in src/flask/testing.py still uses `t.Any` for `cli` and `args`.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 82691,
+    "completion_tokens": 809,
+    "seconds": 5.8
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any",
+      "kind": "types",
+      "reason": "FlaskCliRunner.invoke is the method named in the changelog entry. Its parameters are still annotated `t.Any` (with a blanket `# type: ignore`), so the claimed type hint fix is not actually implemented. The signature must be updated to match CliRunner.invoke, e.g. `cli: BaseCommand | None = None, args: str | Sequence[str] | None = None`, and the `# type: ignore` removed or narrowed.",
+      "suggested_change": "def invoke(\n        self,\n        cli: BaseCommand | None = None,\n        args: str | Sequence[str] | None = None,\n        **kwargs: t.Any,\n    ) -> Result[Any]:",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 275,
+      "line_end": 275
+    }
+  ]
+}

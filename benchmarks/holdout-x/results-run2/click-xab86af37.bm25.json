@@ -1,0 +1,31 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "bm25",
+  "intent": "Add a cross-reference to an exit-code section in the exception docs",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 20299,
+    "completion_tokens": 7185,
+    "seconds": 83.34
+  },
+  "locations": [
+    {
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?\n-------------------------",
+      "kind": "docs",
+      "reason": "The new cross-reference `{ref}`exception-handling-exit-codes`` has no matching target anywhere in the documentation. The exit-code behavior it points to is described in the \"Where are Errors Handled?\" section of docs/exceptions.rst, so a `(exception-handling-exit-codes)=` target (or equivalent RST label) must be added there for the reference to resolve.",
+      "suggested_change": "Add `(exception-handling-exit-codes)=` immediately above the \"Where are Errors Handled?\" heading.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 11
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "httpx-b7dc0c3d",
+  "strategy": "bm25_128k",
+  "intent": "The change makes IteratorByteStream/AsyncIteratorByteStream treat SyncByteStream/AsyncByteStream subclasses as streams even when they expose read()/aread(). The repository has no test exercising that new branch (a stream subclass that also has read/aread), so regression coverage is missing alongside the existing content-encoding tests.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 94835,
+    "completion_tokens": 20627,
+    "seconds": 376.19
+  },
+  "locations": [
+    {
+      "path": "tests/test_content.py",
+      "quote": "import httpx\nfrom httpx._content import encode_request, encode_response\n\n\n@pytest.mark.asyncio\nasync def test_empty_content():\n    headers, stream = encode_request()",
+      "kind": "tests",
+      "reason": "The fix adds an isinstance(SyncByteStream)/isinstance(AsyncByteStream) guard, but no test covers a stream subclass that also defines read()/aread(). Custom sync/async stream helper classes and their encode_request tests are missing here; without them the new True/True branch of the guard is untested (the project enforces 100% coverage).",
+      "suggested_change": "Add CustomSyncStream(httpx.SyncByteStream) and CustomAsyncStream(httpx.AsyncByteStream) helpers (with read()/aread() that would fail if called) plus tests asserting encode_request(content=...) iterates them instead of calling read()/aread().",
+      "confidence": 0.4,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 12
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "click-xb1d172a5",
+  "strategy": "bm25_128k",
+  "intent": "replace the old logo artwork with the new SVG assets",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 97131,
+    "completion_tokens": 3292,
+    "seconds": 85.92
+  },
+  "locations": [
+    {
+      "path": "docs/index.rst",
+      "quote": ".. image:: _static/click-logo.png\n    :align: center\n    :scale: 50%",
+      "kind": "docs",
+      "reason": "The logo artwork is being replaced: artwork/logo.svg was deleted, new SVG logos were added, and README plus docs/conf.py were updated. The documentation index still embeds the old _static/click-logo.png, so it will keep showing the previous logo (or break if that PNG was removed). It should reference one of the new SVG assets instead.",
+      "suggested_change": "Point the image at the new logo SVG (for example _static/click-horizontal.svg or _static/click-vertical.svg) and adjust the scale/alignment options accordingly.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 8
+    }
+  ]
+}

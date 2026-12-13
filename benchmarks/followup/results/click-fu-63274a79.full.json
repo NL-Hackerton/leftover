@@ -1,0 +1,59 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "full",
+  "intent": "not needed",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 290600,
+    "completion_tokens": 14102,
+    "seconds": 176.93
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "CHANGES.rst",
+      "quote": "-   Document short option stacking (``-abc`` is parsed as ``-a -b -c``) and\n    clarify that multi-character short option names are not supported.\n    :issue:`2779` :pr:`3431`",
+      "reason": "The new changelog entry was added to the released 8.2.0 section instead of the unreleased 8.4.0 section at the top of the file, which is where new changes for the current development version are collected.",
+      "suggested_change": "-   Add ``click.get_pager_file`` for file-like access to an output\n    pager. :pr:`1572`",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 92,
+      "line_end": 94
+    },
+    {
+      "confidence": 0.85,
+      "kind": "tests",
+      "path": "tests/test_utils.py",
+      "quote": "    assert err == expected_stderr, (\n        f\"Unexpected stderr in test case '{test.description}'\"\n    )",
+      "reason": "The diff introduces the public `click.get_pager_file` context manager and rewrites the pager internals, but no test was added. The existing pager coverage lives in `test_echo_via_pager` here, so a runner test for `get_pager_file` belongs right after it.",
+      "suggested_change": "\n\ndef test_get_pager_file(runner, monkeypatch, tmp_path):\n    ...",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 444,
+      "line_end": 446
+    },
+    {
+      "confidence": 0.75,
+      "kind": "tests",
+      "path": "tests/test_compat.py",
+      "quote": "    if expected_override is not None:\n        expected = expected_override\n    assert click._compat.should_strip_ansi(stream=stream, color=color) == expected",
+      "reason": "`should_strip_ansi` gained a new branch returning False for streams that expose a `.color` attribute (the new `MaybeStripAnsi`), but `test_should_strip_ansi` only parametrizes None/stdin/stdout/stderr. A stream stub with a `.color` attribute should be added to the test matrix.",
+      "suggested_change": "    # A stream that manages its own ANSI stripping (e.g.\n    # MaybeStripAnsi) exposes a .color attribute.\n    assert not click._compat.should_strip_ansi(stream=stream_with_color, color=None)",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 53,
+      "line_end": 55
+    }
+  ]
+}

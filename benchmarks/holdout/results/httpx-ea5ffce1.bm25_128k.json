@@ -1,0 +1,16 @@
+{
+  "case": "httpx-ea5ffce1",
+  "strategy": "bm25_128k",
+  "intent": "Fix docs claiming HEAD requests don't follow redirects",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 90629,
+    "completion_tokens": 2025,
+    "seconds": 23.31
+  },
+  "locations": []
+}

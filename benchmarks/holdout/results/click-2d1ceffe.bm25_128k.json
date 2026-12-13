@@ -1,0 +1,31 @@
+{
+  "case": "click-2d1ceffe",
+  "strategy": "bm25_128k",
+  "intent": "The diff reworks handle_parse_result so that default and default_map values now go through process_value, meaning defaults are type-cast and callbacks run for them. This is a user-visible behavior change, so it must be reflected in the changelog.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 96239,
+    "completion_tokens": 18744,
+    "seconds": 342.35
+  },
+  "locations": [
+    {
+      "path": "CHANGES.rst",
+      "quote": "-   Custom ``callback`` function are now allowed to receive the ``UNSET`` sentinel\n    value.  :pr:`3030`",
+      "kind": "docs",
+      "reason": "The existing unreleased entry covers the related UNSET callback change from the same PR, but there is no entry for the new behavior that defaults are processed through the parameter type and callback. A changelog entry belongs next to this bullet.",
+      "suggested_change": "Add an entry such as: '-   Default values are now processed through the parameter type and callback, like values from other sources. :pr:`3030`'.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 15,
+      "line_end": 16
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "bm25",
+  "intent": "placeholder",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 2,
+    "prompt_tokens": 25130,
+    "completion_tokens": 20828,
+    "seconds": 213.19
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_error(self) -> bool:\n        return codes.is_error(self.status_code)\n\n    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers",
+      "kind": "sibling_implementation",
+      "reason": "The updated response tests call response.is_informational, response.is_client_error and response.is_server_error (and the PR adds is_success), but Response only exposes is_error/is_redirect here. Also, _client.py now calls response.has_redirect_location, which is not defined, and is_redirect should delegate to the new 3xx-wide codes.is_redirect while has_redirect_location performs the Location-header check.",
+      "suggested_change": "Add is_informational, is_success, is_client_error and is_server_error properties; make is_redirect return codes.is_redirect(status_code); add has_redirect_location returning is_redirect and \"location\" in headers.",
+      "confidence": 0.96,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1402,
+      "line_end": 1408
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        message = (\n            \"{0.status_code} {error_type}: {0.reason_phrase} for url: {0.url}\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )",
+      "kind": "sibling_implementation",
+      "reason": "The new tests assert messages such as \"Informational response '101 Switching Protocols' for url 'https://example.org'\" and \"Client error '403 Forbidden' for url 'https://example.org'\", and expect raise_for_status to raise for 1xx and 3xx responses (including a Redirect location line). The current message template and the client/server-only branches do not implement that.",
+      "suggested_change": "Use the new status-based message format and add branches for is_informational and is_redirect (with location) in addition to is_client_error/is_server_error.",
+      "confidence": 0.94,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1414,
+      "line_end": 1417
+    },
+    {
+      "path": "httpx/_exceptions.py",
+      "quote": "    The response had an error HTTP status of 4xx or 5xx.",
+      "kind": "docs",
+      "reason": "raise_for_status now raises HTTPStatusError for informational (1xx) and redirect (3xx) responses as well, as the updated tests show, so the docstring is no longer accurate.",
+      "suggested_change": "Document that HTTPStatusError may be raised for non-success responses, including informational, redirect, client-error and server-error statuses.",
+      "confidence": 0.72,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 226,
+      "line_end": 226
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "We can raise an exception for any Client or Server error responses (4xx or 5xx status codes):",
+      "kind": "docs",
+      "reason": "raise_for_status now also raises for 1xx informational and 3xx redirect responses, not only 4xx/5xx client/server errors.",
+      "suggested_change": "Update the wording to say that raise_for_status raises for non-success responses, including informational, redirect, client-error and server-error statuses.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 280,
+      "line_end": 280
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404",
+      "kind": "docs",
+      "reason": "This example output shows the old HTTPStatusError message. The new format asserted by the tests is e.g. \"Client error '403 Forbidden' for url 'https://example.org'\", so the documented traceback is stale.",
+      "suggested_change": "Update the example traceback to the new message format, e.g. \"Client error '404 Not Found' for url 'https://httpbin.org/status/404'\".",
+      "confidence": 0.64,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 290,
+      "line_end": 290
+    }
+  ]
+}

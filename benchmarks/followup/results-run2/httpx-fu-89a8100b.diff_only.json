@@ -1,0 +1,31 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "diff_only",
+  "intent": "Migrate httpx from its internal dispatch layer to the httpcore transport interface, deleting the old _dispatch package.",
+  "score": {
+    "held_out": 70,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88775,
+    "completion_tokens": 17649,
+    "seconds": 124.97
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "kind": "types",
+      "reason": "The change deletes httpx/_dispatch/base.py, but this TYPE_CHECKING import still references the removed module, so type checking will fail until it is removed or updated.",
+      "suggested_change": "Delete the stale TYPE_CHECKING import.",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 58,
+      "line_end": 58
+    }
+  ]
+}

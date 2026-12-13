@@ -1,0 +1,31 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "bm25",
+  "intent": "fix type hint for cli_runner.invoke",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22343,
+    "completion_tokens": 690,
+    "seconds": 20.34
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:",
+      "kind": "types",
+      "reason": "The change claims to fix the type hint for cli_runner.invoke, but the diff only adds a changelog entry. The actual signature in FlaskCliRunner.invoke still uses t.Any with a type: ignore; it needs the corrected click types.",
+      "suggested_change": "Match Click's CliRunner.invoke signature using Command and typed args.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 274,
+      "line_end": 276
+    }
+  ]
+}

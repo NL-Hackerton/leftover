@@ -1,0 +1,87 @@
+{
+  "case": "starlette-6ad24bb7",
+  "strategy": "bm25_128k",
+  "intent": "fix",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 5,
+    "verified": 4,
+    "matching": 2,
+    "prompt_tokens": 96576,
+    "completion_tokens": 34727,
+    "seconds": 515.96
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "_HOST_RE = re.compile(r\"^([a-z0-9._~%!$&'()*+,;=-]+|\\[[a-f0-9]*:[a-f0-9.:]+\\])(?::[0-9]+)?$\", re.IGNORECASE)",
+      "kind": "other",
+      "reason": "The change moves host-header validation into `_utils` and makes `TrustedHostMiddleware` import `parse_host_header` from `starlette._utils`, and `URL` calls it too, but `parse_host_header` is never defined. Only `_HOST_RE` was moved; the parsing helper (which must use this regex and return the host without its port) has to be added next to it.",
+      "suggested_change": "Add a `parse_host_header(host: str) -> str | None` helper here that full-matches `_HOST_RE` and returns the host portion (bracketed IPv6 address included, port excluded), or `None` when the header is invalid.",
+      "confidence": 0.87,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 35,
+      "line_end": 35
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from urllib.parse import SplitResult, parse_qsl, urlencode, urlsplit\n\nfrom starlette.concurrency import run_in_threadpool",
+      "kind": "other",
+      "reason": "`URL.__init__` now calls `parse_host_header(host_header)`, but the module never imports it, so the code raises `NameError` at runtime. The local `_HOST_RE` was removed from this file, so the helper has to come from `starlette._utils`.",
+      "suggested_change": "Import `parse_host_header` from `starlette._utils` (isort position: before the `starlette.concurrency` import).",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 7,
+      "line_end": 9
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "import re\nfrom collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "kind": "other",
+      "reason": "`_HOST_RE` was the only use of the `re` module in this file and it has been moved to `starlette._utils.py`, leaving `import re` unused (ruff F401 would fail).",
+      "suggested_change": "Remove `import re`.",
+      "confidence": 0.85,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 4
+    },
+    {
+      "path": "starlette/routing.py",
+      "quote": "host = headers.get(\"host\", \"\").split(\":\")[0]",
+      "kind": "other",
+      "reason": "`Host.matches` still strips the port with `split(\":\")[0]`, which mangles bracketed IPv6 hosts (`[::1]:8000` becomes `[`). This is the same host-parsing concern the change centralizes in `parse_host_header` for `URL` and `TrustedHostMiddleware`; leaving it here makes IPv6 host routing inconsistent with the rest of the change.",
+      "suggested_change": "Use `parse_host_header(headers.get(\"host\", \"\"))` and treat `None` as no match, mirroring the new `TrustedHostMiddleware` logic.",
+      "confidence": 0.47,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 481,
+      "line_end": 481
+    },
+    {
+      "path": "starlette/routing.py",
+      "quote": "if is_host:\n        # Align with `Host.matches()` behavior, which ignores port.\n        hostname = path[idx:].split(\":\")[0]",
+      "kind": "other",
+      "reason": "`compile_path` has the parallel host-parsing implementation (its comment explicitly says it aligns with `Host.matches`). Splitting on `:` compiles `Host(\"[::1]\")` to a regex matching only `[`, so IPv6 host routes cannot match correctly.",
+      "suggested_change": "Derive the hostname with `parse_host_header(path[idx:])` (falling back appropriately) instead of `split(\":\")[0]`.",
+      "confidence": 0.44,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 155,
+      "line_end": 157
+    }
+  ]
+}

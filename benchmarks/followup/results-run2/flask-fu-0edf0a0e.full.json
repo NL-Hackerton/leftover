@@ -1,0 +1,31 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "full",
+  "intent": "find what the change forgot",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 229712,
+    "completion_tokens": 5552,
+    "seconds": 84.81
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security\n-------------",
+      "kind": "docs",
+      "reason": "The change adds references to :ref:`json_security` in CHANGES and in the jsonify docstring, but the existing section label in security.rst is `json-security` (hyphen). The new references are therefore unresolved; the label and references must be made consistent.",
+      "suggested_change": "Rename the label to `.. _json_security:` (or change the new references to `json-security`).",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 96
+    }
+  ]
+}

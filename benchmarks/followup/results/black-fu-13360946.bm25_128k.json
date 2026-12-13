@@ -1,0 +1,31 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "bm25_128k",
+  "intent": "test",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 97460,
+    "completion_tokens": 4961,
+    "seconds": 53.5
+  },
+  "locations": [
+    {
+      "path": "README.md",
+      "quote": "* *Black* is now able to format Python code that uses positional-only\n  arguments (`/` as described in PEP-570) (#946)",
+      "kind": "docs",
+      "reason": "This is a user-visible formatting change and needs an entry in the README changelog's unreleased section.",
+      "suggested_change": "Add a bullet describing that long lines ending in a `type: ignore` comment are no longer split.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1051,
+      "line_end": 1052
+    }
+  ]
+}

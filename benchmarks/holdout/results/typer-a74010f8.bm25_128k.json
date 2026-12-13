@@ -1,0 +1,31 @@
+{
+  "case": "typer-a74010f8",
+  "strategy": "bm25_128k",
+  "intent": "Escape terminal control characters in error messages",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 100142,
+    "completion_tokens": 11876,
+    "seconds": 231.19
+  },
+  "locations": [
+    {
+      "path": "typer/_click/core.py",
+      "quote": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")",
+      "kind": "call_site",
+      "reason": "The change escapes user-controlled values in error messages (NoSuchOption, FuncParamType, File), and its new test covers the unexpected-extra-argument error. The diff also adds the _escape_control_characters import to this module, but this message still interpolates the raw argument values. Escape the joined args before passing them to ctx.fail().",
+      "suggested_change": "ctx.fail(\n                f\"Got unexpected extra argument(s) ({_escape_control_characters(' '.join(map(str, args)))})\"\n            )",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 722,
+      "line_end": 722
+    }
+  ]
+}

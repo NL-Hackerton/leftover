@@ -1,0 +1,31 @@
+{
+  "case": "click-a3321c9c",
+  "strategy": "bm25_128k",
+  "intent": "report missing regression test for the new byte-based completion output",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 99356,
+    "completion_tokens": 26523,
+    "seconds": 482.8
+  },
+  "locations": [
+    {
+      "path": "tests/test_shell_completion.py",
+      "quote": "    assert f\"_CLI_COMPLETE={shell}_complete\" in result.output",
+      "kind": "tests",
+      "reason": "The diff adds the `io` and `shell_complete` imports, but no test in this file uses them. A regression test for the Windows line-ending fix is missing. Add a test (for example right after `test_full_source`) that monkeypatches stdout to a text stream with `newline=\"\\r\\n\"`, calls `shell_complete(...)` directly, and asserts that no `\\r\\n` is written. Otherwise neither the source nor the complete output path is covered, and the two new imports are unused.",
+      "suggested_change": "def test_shell_complete_unix_newlines(monkeypatch):\n    out = io.BytesIO()\n    monkeypatch.setattr(\"sys.stdout\", io.TextIOWrapper(out, newline=\"\\r\\n\"))\n    shell_complete(Command(\"cli\"), {}, \"cli\", \"_CLI_COMPLETE\", \"bash_source\")\n    assert b\"\\r\\n\" not in out.getvalue()",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 352,
+      "line_end": 352
+    }
+  ]
+}

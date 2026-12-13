@@ -1,0 +1,45 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "diff_only",
+  "intent": "The diff adds AF_UNIX to SUPPORTED_SOCKET_FAMILIES, but both address extractors still assume the socket address is an (host, port) pair.",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1412,
+    "completion_tokens": 23426,
+    "seconds": 200.84
+  },
+  "locations": [
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "            return (str(info[0]), int(info[1]))\n\n        return None\n    info = transport.get_extra_info(\"peername\")",
+      "kind": "sibling_implementation",
+      "reason": "AF_UNIX was added to SUPPORTED_SOCKET_FAMILIES, but for a unix-domain socket getpeername() returns a path string (or ''), not a 2-tuple. Indexing info[0]/info[1] and calling int() will raise IndexError/ValueError as soon as a unix socket is used. This socket branch must first check isinstance(info, tuple) and len(info) == 2 (exactly as the peername fallback below already does) before unpacking the address.",
+      "suggested_change": "if isinstance(info, tuple) and len(info) == 2: return (str(info[0]), int(info[1]))",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 24,
+      "line_end": 27
+    },
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "            return (str(info[0]), int(info[1]))\n        return None\n    info = transport.get_extra_info(\"sockname\")",
+      "kind": "sibling_implementation",
+      "reason": "The same AF_UNIX problem exists in get_local_addr: getsockname() on a unix-domain socket returns a path string, so the SUPPORTED_SOCKET_FAMILIES branch will index the first characters and try int() on the second one. It needs the same isinstance(info, tuple) and len(info) == 2 guard before unpacking, otherwise every connection accepted on a unix socket raises.",
+      "suggested_change": "if isinstance(info, tuple) and len(info) == 2: return (str(info[0]), int(info[1]))",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 39,
+      "line_end": 41
+    }
+  ]
+}

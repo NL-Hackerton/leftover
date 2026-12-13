@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "full",
+  "intent": "Make redirect Location headers relative in tests and docs.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 275113,
+    "completion_tokens": 1028,
+    "seconds": 19.39
+  },
+  "locations": [
+    {
+      "confidence": 0.97,
+      "kind": "tests",
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "reason": "The change makes redirect Location headers relative; this assertion in test_register still expects the absolute URL, just like the docs/tutorial/tests.rst copy that was updated. Change it to \"/auth/login\".",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "confidence": 0.97,
+      "kind": "tests",
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "reason": "test_login still asserts an absolute redirect URL. The matching assertion in docs/tutorial/tests.rst was changed to a relative path, so this example test must be updated too.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-acad1d26",
+  "strategy": "bm25",
+  "intent": "drop Python 3.7 support",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 22787,
+    "completion_tokens": 2528,
+    "seconds": 51.33
+  },
+  "locations": [
+    {
+      "path": "tox.ini",
+      "quote": "[testenv:py37,py3.7]\ndeps = -r requirements/tests37.txt",
+      "kind": "config",
+      "reason": "The Python 3.7 tox environment (and its 3.7-specific requirements file) is obsolete once support for 3.7 is dropped; only the envlist was updated in the diff.",
+      "suggested_change": "Remove the [testenv:py37,py3.7] section.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 18,
+      "line_end": 19
+    },
+    {
+      "path": "tox.ini",
+      "quote": "[testenv:update-requirements37]\nbase_python = 3.7",
+      "kind": "config",
+      "reason": "This tox environment pins Python 3.7 and generates requirements/tests37.txt; both are obsolete after dropping 3.7 support.",
+      "suggested_change": "Remove the [testenv:update-requirements37] section (and the generated tests37.txt).",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 60,
+      "line_end": 61
+    }
+  ]
+}

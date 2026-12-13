@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4f940b1b",
+  "strategy": "bm25_128k",
+  "intent": "Documenting URL paths in templates",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88252,
+    "completion_tokens": 2064,
+    "seconds": 15.58
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "You can also use `url_for()` inside of the template, it takes as arguments the same arguments that would be used by your *path operation function*.",
+      "kind": "docs",
+      "reason": "The change adds `docs_src/templates/tutorial002_py310.py` and `docs_src/templates/templates/item_path.html` to document using `.path` on `url_for()` results (so links respect `root_path`/mounts), but the Templates page only got frontmatter (`render_macros: false`) and never explains the `.path` attribute nor includes the new tutorial/template. A reader of the page cannot learn what the new example demonstrates.",
+      "suggested_change": "Add a section (near the existing `url_for` arguments explanation) explaining that `url_for(...)` returns a URL object and that using `url_for(...).path` gives the path with the correct prefix behind proxies/mounts, including `{* ../../docs_src/templates/tutorial002_py310.py ... *}` and the `item_path.html` template (which is why `render_macros: false` is needed).",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 92,
+      "line_end": 92
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "pydantic-49b415e1",
+  "strategy": "bm25_128k",
+  "intent": "Fix typographical errors in comments and in the names of internal helpers: `get_formated_url` \u2192 `get_formatted_url` in validation_exception.rs, `LookupPath::from_mulitiple_list` \u2192 `LookupPath::from_multiple_list` in lookup_key.rs (both the `#[pyo3(from_py_with = ...)]` attribute and the function definition), and a comment in mypy.py.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 102790,
+    "completion_tokens": 3340,
+    "seconds": 62.53
+  },
+  "locations": []
+}

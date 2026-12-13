@@ -1,0 +1,27 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "diff_only",
+  "intent": "Validate ServerSentEvent fields",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 3404,
+    "completion_tokens": 5942,
+    "seconds": 47.92
+  },
+  "locations": [
+    {
+      "path": "fastapi/sse.py",
+      "quote": "id: str | None = None",
+      "kind": "types",
+      "reason": "The new tests expect ServerSentEvent to reject newlines in 'event' and 'id' with the message \"SSE '<field>' must be a single line\", but the diff only adds tests. The model in fastapi/sse.py must add a validator for these single-line fields (alongside the existing id null check) for the change to be complete.",
+      "suggested_change": "Add a field validator for 'event' and 'id' rejecting \\n, \\r and \\r\\n with ValueError(f\"SSE '{field_name}' must be a single line\")",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

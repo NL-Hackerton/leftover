@@ -1,0 +1,31 @@
+{
+  "case": "starlette-fd662b17",
+  "strategy": "bm25_128k",
+  "intent": "report all locations that must change for the identity implementation to be complete",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 94549,
+    "completion_tokens": 3846,
+    "seconds": 33.12
+  },
+  "locations": [
+    {
+      "path": "tests/test_authentication.py",
+      "quote": "        {\n            \"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,\n        }",
+      "kind": "tests",
+      "reason": "The updated test_user_interface assertion expects an 'identity' key in the JSON returned by the '/' endpoint, but homepage still serializes only 'authenticated' and 'user'; it must include request.user.identity.",
+      "suggested_change": "Add \"identity\": request.user.identity to the JSONResponse payload.",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 47,
+      "line_end": 50
+    }
+  ]
+}

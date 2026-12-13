@@ -1,0 +1,31 @@
+{
+  "case": "starlette-5d98cd52",
+  "strategy": "bm25_128k",
+  "intent": "Add Python 3.14 to the supported/tested Python versions.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 82978,
+    "completion_tokens": 999,
+    "seconds": 20.54
+  },
+  "locations": [
+    {
+      "path": "pyproject.toml",
+      "quote": "    \"Programming Language :: Python :: 3.13\",\n]",
+      "kind": "config",
+      "reason": "The test matrix now includes Python 3.14, so the package classifiers in pyproject.toml must also declare \"Programming Language :: Python :: 3.14\" (after the 3.13 entry) to keep advertised support consistent with CI.",
+      "suggested_change": "    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "fuzzy",
+      "score": 97.7,
+      "line_start": 25,
+      "line_end": 26
+    }
+  ]
+}

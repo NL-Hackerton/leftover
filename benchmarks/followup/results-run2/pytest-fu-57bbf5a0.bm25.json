@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "bm25",
+  "intent": "LOCATE MISSING CHANGE",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24194,
+    "completion_tokens": 13812,
+    "seconds": 258.14
+  },
+  "locations": [
+    {
+      "path": "testing/code/test_code.py",
+      "quote": "    assert fr4.getargs(var=True) == [(\"x\", \"a\"), (\"y\", (\"b\",)), (\"z\", {\"c\": \"d\"})]",
+      "kind": "tests",
+      "reason": "The diff adds kwonly/varargs cases f5 and f6 to the parallel test_code_getargs, but test_frame_getargs still stops at f4. Frame.getargs delegates to the changed Code.getargs, so the sibling test should also cover a keyword-only argument to lock in the new behavior.",
+      "suggested_change": "Add a function with a keyword-only argument (e.g. def f5(x, *y, kw=1, **z)) to test_frame_getargs and assert its getargs(var=True) output.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 156,
+      "line_end": 156
+    }
+  ]
+}

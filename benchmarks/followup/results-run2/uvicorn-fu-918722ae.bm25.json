@@ -1,0 +1,59 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "bm25",
+  "intent": "support AF_UNIX in socket family handling",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 3,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 22600,
+    "completion_tokens": 15899,
+    "seconds": 311.31
+  },
+  "locations": [
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "        if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))\n\n        return None\n    info = transport.get_extra_info(\"peername\")",
+      "kind": "other",
+      "reason": "AF_UNIX addresses are filesystem paths (str/bytes), not (host, port) pairs. Now that AF_UNIX is in SUPPORTED_SOCKET_FAMILIES this branch is reachable for unix sockets, and indexing info[0]/info[1] raises (IndexError on an empty peer name, ValueError when the second character of a path is not a digit). The AF_UNIX case must be handled (e.g. return None or parse the path) before the family can be listed as supported.",
+      "suggested_change": "Handle AF_UNIX separately: if family == socket.AF_UNIX: return None (or a path-based value), and only index info when it is a 2-tuple.",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 23,
+      "line_end": 27
+    },
+    {
+      "path": "uvicorn/protocols/utils.py",
+      "quote": "        if family in SUPPORTED_SOCKET_FAMILIES:\n            return (str(info[0]), int(info[1]))\n        return None\n    info = transport.get_extra_info(\"sockname\")",
+      "kind": "other",
+      "reason": "Same problem in get_local_addr: getsockname() on an AF_UNIX socket returns the bound path string, so int(info[1]) fails once AF_UNIX is accepted by the family check. The address parsing must be made AF_UNIX-aware (this is called on every connection in connection_made, so unix-socket servers would break).",
+      "suggested_change": "Guard the tuple unpacking with an isinstance(info, (list, tuple)) check or return None for AF_UNIX.",
+      "confidence": 0.75,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 38,
+      "line_end": 41
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, peername=[\"123.45.6.7\", 123])}\n    )\n    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "The new AF_UNIX entry in SUPPORTED_SOCKET_FAMILIES has no test coverage. Add a MockSocket(family=socket.AF_UNIX, peername/sockname=<path>) case (and an empty/OSError peer name case) asserting the intended result, so the unix-socket behaviour is pinned rather than left to the unsafe indexing above.",
+      "suggested_change": "Add AF_UNIX cases to test_get_remote_addr_with_socket and test_get_local_addr_with_socket.",
+      "confidence": 0.6,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 54
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "diff_only",
+  "intent": "The `TruncationBudget` fields gained defaults (`DEFAULT_MAX_LINES`/`DEFAULT_MAX_CHARS`) in `_typing.py`, so the parallel budget defaults in `util.py` should be updated to use them instead of the old no-cap default.",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 60863,
+    "completion_tokens": 45829,
+    "seconds": 288.34
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/assertion/util.py",
+      "quote": "    truncation_budget: TruncationBudget = NO_TRUNCATION_BUDGET,",
+      "kind": "types",
+      "reason": "With `TruncationBudget` now carrying the default line/char limits, this default argument still bypasses them via `NO_TRUNCATION_BUDGET`.",
+      "suggested_change": "Use `TruncationBudget()` (or `TruncationBudget.DEFAULT_MAX_LINES`/`DEFAULT_MAX_CHARS`) for the default budget instead of the no-cap sentinel.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 116,
+      "line_end": 116
+    }
+  ]
+}

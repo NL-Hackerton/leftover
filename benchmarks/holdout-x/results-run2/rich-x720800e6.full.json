@@ -1,0 +1,59 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "full",
+  "intent": "release 13.5.2 with a fix for the Text.expand_tabs assertion error",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 1182984,
+    "completion_tokens": 6378,
+    "seconds": 99.03
+  },
+  "locations": [
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "CHANGELOG.md",
+      "quote": "## [13.5.2] - 2023-08-01",
+      "reason": "The changelog entry for 13.5.2 documents a fix that is not present in the code, so the release notes are inconsistent with the shipped source.",
+      "suggested_change": "Either land the expand_tabs fix in rich/text.py or drop the 13.5.2 entry until it is fixed.",
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 8
+    },
+    {
+      "confidence": 0.95,
+      "kind": "tests",
+      "path": "tests/test_text.py",
+      "quote": "def test_tabs_to_spaces():",
+      "reason": "There is no regression test exercising Text.expand_tabs() with Text.tab_size unset (the default), so nothing guards the assertion error announced in the changelog.",
+      "suggested_change": "Add a test that calls Text(\"foo\\tbar\").expand_tabs() without an explicit tab size and asserts it renders correctly.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 587,
+      "line_end": 587
+    },
+    {
+      "confidence": 0.95,
+      "kind": "config",
+      "path": "pyproject.toml",
+      "quote": "version = \"13.5.2\"",
+      "reason": "The package version was bumped for this fix, so any version references that are expected to track the release need to agree with it.",
+      "suggested_change": "Confirm the version bump is intentional and matches the changelog section; no further edit required if so.",
+      "id": "L003",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 5
+    }
+  ]
+}

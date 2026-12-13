@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "full",
+  "intent": "fix Segment.split_cells for mixed single and double cell widths",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1173808,
+    "completion_tokens": 7258,
+    "seconds": 100.89
+  },
+  "locations": [
+    {
+      "confidence": 0.97,
+      "kind": "call_site",
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))\n\n        before = text[:pos]\n        cell_pos = cell_len(before)",
+      "reason": "Segment._split_cells estimates the starting character position from a cell/cell ratio. With mixed single- and double-width characters this estimate can overshoot the cut, so the loop never lands exactly on the cut and returns a split padded with spaces instead. The new test case (\"a1\u3042\uff11\uff11bcdaef\", 9) fails against this code and only passes once the position calculation is corrected (e.g. using len(text) - 1), so the actual source fix is missing from this change.",
+      "suggested_change": "pos = int((cut / cell_length) * (len(text) - 1))",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 125
+    }
+  ]
+}

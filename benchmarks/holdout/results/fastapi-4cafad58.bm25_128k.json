@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-4cafad58",
+  "strategy": "bm25_128k",
+  "intent": "Add the TutorCruncher sponsor to the documentation sponsor data (silver tier) and to the sponsors badge login list.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 92676,
+    "completion_tokens": 1391,
+    "seconds": 12.97
+  },
+  "locations": [
+    {
+      "path": "README.md",
+      "quote": "<a href=\"https://www.bairesdev.com/\" target=\"_blank\" title=\"BairesDev | Nearshore Software Development & Staff Augmentation Company\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/bairesdev.svg\"></a>",
+      "kind": "docs",
+      "reason": "README.md is generated from docs/en/docs/index.md and docs/en/data/sponsors.yml by `scripts/docs.py generate_readme` (the pre-commit `generate-readme` hook runs whenever sponsors.yml changes) and contains a static copy of the silver sponsors list. The new TutorCruncher silver sponsor must be added here, right after the BairesDev entry, otherwise README.md is stale.",
+      "suggested_change": "Add `<a href=\"https://tutorcruncher.com/?utm_source=fastapi\" target=\"_blank\" title=\"TutorCruncher\"><img src=\"https://fastapi.tiangolo.com/img/sponsors/tutorcruncher.png\"></a>` after the BairesDev line in the Silver Sponsors section.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 69,
+      "line_end": 69
+    }
+  ]
+}

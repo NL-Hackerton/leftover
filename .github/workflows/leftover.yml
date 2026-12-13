@@ -1,0 +1,43 @@
+# Leftover reviews its own pull requests: add the `leftover` label to a PR.
+# This repository runs the PR's own code; other repositories should pin a release,
+# see examples/github-action.yml.
+name: leftover
+on:
+  pull_request:
+    types: [labeled, synchronize]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  leftover:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'leftover') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'leftover') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Find what this PR forgot
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+          SOURCE_URL: https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha }}
+        run: |
+          uvx --from . leftover pr . --base "origin/$BASE_REF" --exclude 'benchmarks/**' \
+            --source-url "$SOURCE_URL" --out leftover-report
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file leftover-report/leftover.md --edit-last --create-if-none
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leftover-report
+          path: leftover-report/

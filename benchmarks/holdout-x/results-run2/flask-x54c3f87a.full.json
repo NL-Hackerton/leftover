@@ -1,0 +1,31 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 283845,
+    "completion_tokens": 1365,
+    "seconds": 21.7
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "types",
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:",
+      "reason": "The CHANGES entry announces a type hint fix for `cli_runner.invoke`, but `FlaskCliRunner.invoke` in testing.py still has untyped `t.Any` parameters/return and a `# type: ignore` to silence the mismatch with Click's `CliRunner.invoke`. The actual code change is missing; the override should be annotated to match Click's signature (e.g. `cli: click.Command | None`, `args: str | cabc.Sequence[str] | None`, returning `click.testing.Result`, or the appropriate overloads) so the ignore can be removed.",
+      "suggested_change": "",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 274,
+      "line_end": 276
+    }
+  ]
+}

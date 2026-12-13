@@ -150,6 +150,9 @@ def verify_locations(locations: list[dict], pack: Pack, diff: str) -> list[dict]
                 item.update(path=owners[0].path, corrected_from=path)
         if hit:
             item.update(hit)
+            lines = files[item["path"]].text.split("\n")
+            # Reports show the file's own text, not the model's (possibly fuzzy-matched) quote.
+            item["text"] = "\n".join(lines[hit["line_start"] - 1 : hit["line_end"]])
             span = set(range(hit["line_start"], hit["line_end"] + 1))
             item["status"] = "already_changed" if span & touched.get(item["path"], set()) else "verified"
         out.append(item)
@@ -157,8 +160,19 @@ def verify_locations(locations: list[dict], pack: Pack, diff: str) -> list[dict]
 
 
 def git_diff(repo: Path, base: str, head: str | None = None) -> str:
-    args = ["git", "-C", str(repo), "diff", "--unified=5", base] + ([head] if head else [])
-    return subprocess.run(args, check=True, capture_output=True, text=True).stdout
+    """The change since the branch left ``base``: ``base...head``, or merge-base..working tree.
+
+    Diffing against the tip of ``base`` would also show newer commits on ``base`` as reverted.
+    Output options are pinned so user git configuration cannot change the patch format.
+    """
+    git = ["git", "-C", str(repo), "-c", "core.quotePath=false"]
+    fmt = ["--unified=5", "--no-color", "--no-ext-diff", "--src-prefix=a/", "--dst-prefix=b/"]
+    if head:
+        args = [*git, "diff", *fmt, f"{base}...{head}"]
+    else:
+        start = subprocess.run([*git, "merge-base", base, "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        args = [*git, "diff", *fmt, start]
+    return subprocess.run(args, check=True, capture_output=True, text=True, errors="replace").stdout
 
 
 def estimated_tokens(pack: Pack, diff: str) -> int:
@@ -177,7 +191,12 @@ def run_leftover(pack: Pack, diff: str, *, reasoning_effort: str = "high", log_p
         {"role": "user", "content": USER_TEMPLATE.format(repository=pack.render(), diff=diff)},
     ]
     c = savant.complete(messages, reasoning_effort=reasoning_effort, response_format=RESPONSE_FORMAT, log_path=log_path, label=label)
-    data = parse_json(c.content)
+    try:
+        data = parse_json(c.content)
+    except ValueError as exc:
+        if log_path is not None:
+            (log_path.parent / "raw-response.txt").write_text(c.content, encoding="utf-8")
+        raise SystemExit(f"Savant returned an answer that is not the expected JSON ({exc}); it was saved next to the report.") from exc
     return LeftoverResult(
         repository=pack.root.name,
         intent=data.get("intent", ""),

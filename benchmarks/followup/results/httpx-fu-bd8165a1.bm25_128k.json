@@ -1,0 +1,59 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "bm25_128k",
+  "intent": "I'll now output the final JSON answer.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 91887,
+    "completion_tokens": 5716,
+    "seconds": 121.13
+  },
+  "locations": [
+    {
+      "path": "httpx/_api.py",
+      "quote": "`HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "kind": "docs",
+      "reason": "The head() docstring still documents allow_redirects as defaulting to False, contradicting the new signature.",
+      "suggested_change": "Remove or update the sentence so it no longer says allow_redirects defaults to False.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 239,
+      "line_end": 240
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "By default, HTTPX will follow redirects for anything except `HEAD` requests.",
+      "kind": "docs",
+      "reason": "Quickstart still documents HEAD as the exception to default redirect following.",
+      "suggested_change": "Update the sentence to say HTTPX follows redirects by default for all requests, including HEAD.",
+      "confidence": 0.97,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "If you\u2019re making a `HEAD` request, you can use this to enable redirection:",
+      "kind": "docs",
+      "reason": "The HEAD example prose implies redirection must be enabled explicitly, which is no longer true.",
+      "suggested_change": "Remove the HEAD-specific enabling prose or rephrase it to show that redirects are already enabled by default.",
+      "confidence": 0.9,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 421
+    }
+  ]
+}

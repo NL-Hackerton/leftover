@@ -78,19 +78,18 @@ def cmd_pr(args: argparse.Namespace) -> int:
     if args.head and _rev(pack.root, args.head) != _rev(pack.root, "HEAD"):
         # Replay mode: the change is base..head, the repository is today's checkout. Useful for
         # asking what an already merged PR still left behind; locations refer to the checkout.
-        print(f"[leftover] note: the checkout is not at --head; reviewing {args.base}..{args.head} against the current checkout", file=sys.stderr)
+        print(f"[leftover] note: the checkout is not at --head; reviewing {args.base}...{args.head} against the current checkout", file=sys.stderr)
     diff = git_diff(pack.root, args.base, args.head)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if not diff.strip():
         result = LeftoverResult(pack.root.name, f"No changes between {args.base} and {args.head or 'the working tree'}.", {}, 0.0, None)
-        write_leftover_reports(result, out)
+        write_leftover_reports(result, out, args.source_url)
         print(f"[leftover] {result.intent} Nothing to review.")
         return 0
     print(f"[leftover] {pack.root.name}: change of {diff.count(chr(10)):,} diff lines + {len(pack.files)} files (~{pack.estimated_tokens():,} tokens) in one request", flush=True)
     result = run_leftover(pack, diff, reasoning_effort=args.effort, log_path=out / "requests.jsonl")
-    (out / "leftover.json").write_text(json.dumps(result.to_json(), indent=2), encoding="utf-8")
-    paths = write_leftover_reports(result, out)
+    paths = write_leftover_reports(result, out, args.source_url)
     verified = [loc for loc in result.locations if loc["status"] == "verified"]
     print(json.dumps({
         "intent": result.intent,
@@ -122,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pr.add_argument("--out", default="leftover-report", help="output directory")
     p_pr.add_argument("--effort", default="high", choices=["low", "high", "max"], help="Savant reasoning effort")
     p_pr.add_argument("--fail-on-leftover", action="store_true", help="exit 1 when a verified leftover is found (for CI)")
+    p_pr.add_argument("--source-url", help="link locations in the comment, e.g. https://github.com/org/repo/blob/<sha>")
     p_pr.set_defaults(func=cmd_pr)
 
     p_audit = sub.add_parser("audit", help="whole-repository audit: documentation that contradicts the code")

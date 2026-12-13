@@ -1,0 +1,31 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "bm25_128k",
+  "intent": "The change documents and tests a fix for the --extra-files/--exclude-patterns options, but the actual fix is not present in the code.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 91366,
+    "completion_tokens": 2118,
+    "seconds": 53.16
+  },
+  "locations": [
+    {
+      "path": "src/flask/cli.py",
+      "quote": "        items = self.split_envvar_value(value)\n        return [super().convert(item, param, ctx) for item in items]",
+      "kind": "other",
+      "reason": "SeparatedPathType.convert still calls zero-argument super() inside a list comprehension, which fails on Python < 3.12 because the comprehension's implicit function passes the iterator as super's first argument. The described fix (bind super().convert to a local before the comprehension) must be applied here; the added test test_run_exclude_patterns exercises this path.",
+      "suggested_change": "        items = self.split_envvar_value(value)\n        # can't call super in a list comprehension\n        super_convert = super().convert\n        return [super_convert(item, param, ctx) for item in items]",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 860,
+      "line_end": 861
+    }
+  ]
+}

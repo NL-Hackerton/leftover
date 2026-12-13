@@ -1,0 +1,31 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "bm25",
+  "intent": "The diff now closes the raw socket in _wrap_create_connection's finally block, and the proxies/connectors tests were adapted to return a socket mock from start_connection. The proxy connection-error test received the socket return_value but never verifies the socket was closed, unlike the newly added test_tcp_connector_closes_socket_on_error.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23388,
+    "completion_tokens": 50796,
+    "seconds": 378.07
+  },
+  "locations": [
+    {
+      "path": "tests/test_proxy.py",
+      "quote": "                        connector.connect(req, [], aiohttp.ClientTimeout())\n                    )",
+      "kind": "tests",
+      "reason": "test_proxy_connection_error was changed to make start_connection return a socket mock, but it never asserts that the socket was closed when create_connection raises OSError. The counterpart assertion (as added in test_tcp_connector_closes_socket_on_error) is missing right after this assertRaises block.",
+      "suggested_change": "start_connection.return_value.close.assert_called()",
+      "confidence": 0.35,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 251,
+      "line_end": 252
+    }
+  ]
+}

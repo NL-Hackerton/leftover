@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "full",
+  "intent": "Fix Code.getargs() so *args/**kwargs flags are counted as one each and keyword-only arguments are included, with regression tests.",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 1172478,
+    "completion_tokens": 61653,
+    "seconds": 579.72
+  },
+  "locations": [
+    {
+      "confidence": 0.4,
+      "kind": "tests",
+      "path": "testing/code/test_code.py",
+      "quote": "    fr4 = Frame(f4(\"a\", \"b\", c=\"d\"))\n    assert fr4.getargs(var=True) == [(\"x\", \"a\"), (\"y\", (\"b\",)), (\"z\", {\"c\": \"d\"})]",
+      "reason": "Frame.getargs() is the consumer of the fixed Code.getargs() used by traceback arg display, but test_frame_getargs only covers functions with no keyword-only arguments and no extra locals, so it would pass even with the old bitmask bug. A kwonly/varargs case mirroring the new Code-level tests belongs here.",
+      "suggested_change": "Add a Frame-level case such as `def f5(x, *y, kw=1, **z) -> FrameType` with a few local assignments, asserting getargs(var=True) == [(\"x\", ...), (\"kw\", ...), (\"y\", ...), (\"z\", ...)].",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 155,
+      "line_end": 156
+    }
+  ]
+}

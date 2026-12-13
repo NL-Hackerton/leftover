@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-b5529479",
+  "strategy": "diff_only",
+  "intent": "The change switches pager/editor commands to POSIX shlex.split argv lists and removes shell=True. I looked for sibling code paths and public documentation that still assume the old single-command string or discard parsed arguments.",
+  "score": {
+    "held_out": 9,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 34643,
+    "completion_tokens": 18768,
+    "seconds": 370.86
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        subprocess.call([str(cmd_path), filename])",
+      "kind": "sibling_implementation",
+      "reason": "_tempfilepager receives the same shlex-split cmd_parts as _pipepager, but still drops cmd_parts[1:]. With the new POSIX splitting, pager arguments such as 'less -R' would be parsed and then silently ignored on Windows, where _tempfilepager is the primary strategy. This sibling implementation must pass the parsed parameters through, just as _pipepager does.",
+      "suggested_change": "subprocess.call([str(cmd_path), *cmd_parts[1:], filename])",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 574,
+      "line_end": 574
+    },
+    {
+      "path": "src/click/termui.py",
+      "quote": "should be the full path to the executable",
+      "kind": "docs",
+      "reason": "The editor command is now explicitly split with shlex.split, and the new tests pass commands with arguments such as 'myeditor --wait --flag' and 'less -FRSX'. The public edit() docstring still says the editor should be only the full path to the executable, which contradicts the new supported behavior and leaves users without the quoting guidance added to the internal docstrings.",
+      "suggested_change": "Document that editor may be a command line with arguments, split using shlex.split, and that paths containing spaces must be quoted.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 733,
+      "line_end": 733
+    }
+  ]
+}

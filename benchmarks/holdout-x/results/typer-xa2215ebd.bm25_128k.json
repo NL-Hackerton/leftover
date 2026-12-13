@@ -1,0 +1,31 @@
+{
+  "case": "typer-xa2215ebd",
+  "strategy": "bm25_128k",
+  "intent": "The diff adds a needs_rich marker to tests/utils.py but the corresponding regression test for the optional variadic argument metavar is missing; MetavarHighlighter was moved to module level so it can be imported by that test, which belongs in the rich-utils test module.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 87350,
+    "completion_tokens": 30890,
+    "seconds": 574.76
+  },
+  "locations": [
+    {
+      "path": "tests/test_rich_utils.py",
+      "quote": "import typer\nimport typer.completion\nfrom typer.testing import CliRunner\n\nrunner = CliRunner()",
+      "kind": "tests",
+      "reason": "The needs_rich skip marker added in tests/utils.py is never imported or used anywhere in the repository after this change. The regression test for the fixed optional variadic argument metavar highlighting should be added in this module (MetavarHighlighter was moved to module level precisely so it can be imported by tests), using `from .utils import needs_rich` alongside the existing imports.",
+      "suggested_change": "Add `from .utils import needs_rich` after the typer imports and add a test decorated with `@needs_rich` that exercises MetavarHighlighter on a metavar such as `[NAME]...`.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 7
+    }
+  ]
+}

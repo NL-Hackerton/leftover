@@ -1,0 +1,31 @@
+{
+  "case": "typer-91724860",
+  "strategy": "bm25_128k",
+  "intent": "Find every other location that must also change for this change to be complete and consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 63778,
+    "completion_tokens": 16573,
+    "seconds": 141.44
+  },
+  "locations": [
+    {
+      "path": "typer/core.py",
+      "quote": "class TyperGroup(_click.Command):\n    allow_extra_args = True\n    allow_interspersed_args = False",
+      "kind": "other",
+      "reason": "The new regression test asserts that hidden decorated commands, hidden commands registered by name, and hidden subgroups are absent from `--help` when `HAS_RICH` is false. `TyperGroup` is the non-Rich help formatter for commands; its command-listing/formatting path still needs to skip entries whose `hidden` attribute is true (the Rich path already does).",
+      "suggested_change": "In TyperGroup's command help formatting, skip commands where `cmd.hidden` is true before adding them to the rendered command list.",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 987,
+      "line_end": 989
+    }
+  ]
+}

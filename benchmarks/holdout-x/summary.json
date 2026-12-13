@@ -1,0 +1,365 @@
+{
+  "cases": 21,
+  "held_out": 34,
+  "strategies": {
+    "full": {
+      "found": 20,
+      "held_out": 34,
+      "recall": 0.588,
+      "macro_recall": 0.659,
+      "cases_with_a_hit": 18,
+      "verified_predictions": 33,
+      "matching_predictions": 22,
+      "precision_lower_bound": 0.667,
+      "mean_prompt_tokens": 506951,
+      "max_prompt_tokens": 1303287,
+      "by_kind": {
+        "code": "9/13",
+        "docs": "3/5",
+        "tests": "8/16"
+      },
+      "by_reach": {
+        "file the diff does not touch": "20/34"
+      }
+    },
+    "diff_only": {
+      "found": 3,
+      "held_out": 34,
+      "recall": 0.088,
+      "macro_recall": 0.095,
+      "cases_with_a_hit": 2,
+      "verified_predictions": 11,
+      "matching_predictions": 3,
+      "precision_lower_bound": 0.273,
+      "mean_prompt_tokens": 13676,
+      "max_prompt_tokens": 39495,
+      "by_kind": {
+        "code": "0/13",
+        "docs": "0/5",
+        "tests": "3/16"
+      },
+      "by_reach": {
+        "file the diff does not touch": "3/34"
+      }
+    },
+    "bm25": {
+      "found": 15,
+      "held_out": 34,
+      "recall": 0.441,
+      "macro_recall": 0.444,
+      "cases_with_a_hit": 13,
+      "verified_predictions": 24,
+      "matching_predictions": 16,
+      "precision_lower_bound": 0.667,
+      "mean_prompt_tokens": 23395,
+      "max_prompt_tokens": 31369,
+      "by_kind": {
+        "code": "7/13",
+        "docs": "3/5",
+        "tests": "5/16"
+      },
+      "by_reach": {
+        "file the diff does not touch": "15/34"
+      }
+    },
+    "bm25_128k": {
+      "found": 18,
+      "held_out": 34,
+      "recall": 0.529,
+      "macro_recall": 0.563,
+      "cases_with_a_hit": 15,
+      "verified_predictions": 32,
+      "matching_predictions": 19,
+      "precision_lower_bound": 0.594,
+      "mean_prompt_tokens": 90483,
+      "max_prompt_tokens": 99433,
+      "by_kind": {
+        "code": "9/13",
+        "docs": "3/5",
+        "tests": "6/16"
+      },
+      "by_reach": {
+        "file the diff does not touch": "18/34"
+      }
+    }
+  },
+  "per_case": [
+    {
+      "id": "click-xab86af37",
+      "title": "Add section for help page and exit codes and cross link",
+      "commit": "ab86af37cb820f1df17087e08eae595f31d3d623",
+      "held_out": 3,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 242383
+    },
+    {
+      "id": "click-xb1d172a5",
+      "title": "new logo",
+      "commit": "b1d172a5dfc017bbd51b9a7b12d00e984109601f",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 226931
+    },
+    {
+      "id": "click-xb36e3ede",
+      "title": "allow multiple=True with flags",
+      "commit": "b36e3ede781b388ae8135af61e83269e211acdf1",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 201652
+    },
+    {
+      "id": "fastapi-x32d711f6",
+      "title": "\ud83d\udd28 Update sponsors script to simplify previews (#15786)",
+      "commit": "32d711f6d24224f2aed3395cac428222cbe9b1fb",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 1043298
+    },
+    {
+      "id": "fastapi-x4713a344",
+      "title": "\ud83d\udd27 Update sponsors: remove Render (#16457)",
+      "commit": "4713a34407de223dc37b171c5fd058168602fb5e",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 1110283
+    },
+    {
+      "id": "fastapi-xc7fb7851",
+      "title": "\u267b\ufe0f Validate Server Sent Event fields to avoid applications from sending broken data (#15588)",
+      "commit": "c7fb7851b3389f24c51701d705458989be53ccbb",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 2,
+      "full_prompt_tokens": 1021643
+    },
+    {
+      "id": "flask-x1af8f957",
+      "title": "fix super call in list comprehension",
+      "commit": "1af8f95785b85d0937153ee63d504c0b51934d80",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 277703
+    },
+    {
+      "id": "flask-x54c3f87a",
+      "title": "fix type hint for `cli_runner.invoke`",
+      "commit": "54c3f87af9f6c0d6622cec2c3d9695b0229fb8fa",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 283845
+    },
+    {
+      "id": "flask-x81c7ff7f",
+      "title": "update tests for relative redirects",
+      "commit": "81c7ff7f8db09b5d609a09722785f70ec6f7af68",
+      "held_out": 2,
+      "full": 2,
+      "diff_only": 2,
+      "bm25": 2,
+      "bm25_128k": 2,
+      "full_prompt_tokens": 275113
+    },
+    {
+      "id": "httpx-x54f7708e",
+      "title": "Event hooks (#1246)",
+      "commit": "54f7708e2b8bc9bbd5f4ea9f1e4386b8acbf3811",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 148760
+    },
+    {
+      "id": "httpx-xa761e17a",
+      "title": "is_informational / is_success / is_redirect / is_client_error / is_server_error (#1854)",
+      "commit": "a761e17abc9649d62dd1ff4c9df975c5ed1c6f99",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 2,
+      "bm25_128k": 2,
+      "full_prompt_tokens": 177288
+    },
+    {
+      "id": "httpx-xe1f7791e",
+      "title": "Requests from transport API (#1293)",
+      "commit": "e1f7791e97cf7908b24eafdee70b4aa240609efe",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 146973
+    },
+    {
+      "id": "rich-x720800e6",
+      "title": "fix tab size issue",
+      "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 1182984
+    },
+    {
+      "id": "rich-xaa092929",
+      "title": "fix issue splitting segments",
+      "commit": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 1173808
+    },
+    {
+      "id": "rich-xba2806e7",
+      "title": "don't strip whitespace when soft_wrap is True",
+      "commit": "ba2806e7f472d6c8e0118ce143562594be7f747b",
+      "held_out": 1,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 1303287
+    },
+    {
+      "id": "starlette-x0f08970e",
+      "title": "Include `functools.partial` endpoints in the generated schema (#3736)",
+      "commit": "0f08970e5cce0aec4fc1cea7447c262d741795eb",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 270813
+    },
+    {
+      "id": "starlette-x7349c60a",
+      "title": "Fixed import error when exceptiongroup isn't available (#2231)",
+      "commit": "7349c60a813972b902a7be6daa7b9916668201ab",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 1,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 185048
+    },
+    {
+      "id": "starlette-xe160a17c",
+      "title": "Don't group duplicated headers on a single string on the `TestClient` (#2219)",
+      "commit": "e160a17c0897f359552ede70e827cc3fefaf1b22",
+      "held_out": 1,
+      "full": 1,
+      "diff_only": 1,
+      "bm25": 1,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 182895
+    },
+    {
+      "id": "typer-x06fce7dc",
+      "title": "\ud83d\udc1b Ensure that the default of a list argument is used correctly (#1821)",
+      "commit": "06fce7dc851de662792c840320abe990ddd3566e",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 430831
+    },
+    {
+      "id": "typer-x5568bab2",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "held_out": 2,
+      "full": 1,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 0,
+      "full_prompt_tokens": 426560
+    },
+    {
+      "id": "typer-xa2215ebd",
+      "title": "\ud83d\udc1b Fix highlighting of optional variadic argument metavars (#1508)",
+      "commit": "a2215ebdcd50d2010576d492ee0ef89321e8eab3",
+      "held_out": 2,
+      "full": 0,
+      "diff_only": 0,
+      "bm25": 0,
+      "bm25_128k": 1,
+      "full_prompt_tokens": 333871
+    }
+  ],
+  "full_only": [
+    {
+      "id": "httpx-x54f7708e",
+      "repo": "httpx",
+      "commit": "54f7708e2b8bc9bbd5f4ea9f1e4386b8acbf3811",
+      "title": "Event hooks (#1246)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0,
+        "bm25_128k": 0
+      },
+      "held_out": 1,
+      "hits": [
+        {
+          "path": "tests/client/test_properties.py",
+          "line_start": 51,
+          "kind": "tests",
+          "reason": "The new `event_hooks` property getter and setter on `BaseClient` are never exercised: the added tests only pass hooks through the constructor, while the documented usage `client.event_hooks['request'] = ...` / `client.event_hooks = {...}` is untested. Since the project enforces 100% coverage, these uncovered lines will fail CI unless a property test is added.",
+          "quote": "    assert client.timeout.pool == expected_timeout"
+        }
+      ]
+    },
+    {
+      "id": "typer-x5568bab2",
+      "repo": "typer",
+      "commit": "5568bab22f9de34dbcd25e02a566505a11349d35",
+      "title": "\ud83d\udc1b Ensure that an envvar set for a `typer.Option` list is split on whitespace (#1791)",
+      "found": {
+        "full": 1,
+        "diff_only": 0,
+        "bm25": 0,
+        "bm25_128k": 0
+      },
+      "held_out": 2,
+      "hits": [
+        {
+          "path": "tests/test_others.py",
+          "line_start": 337,
+          "kind": "tests",
+          "reason": "The envvar fix for list Options adds a new `self.multiple` path in `TyperOption.value_from_envvar()`, but no existing test drives that path. The adjacent `test_option_uses_envvar_when_required` covers only a scalar Option, so a list-Option envvar test belongs right after it to keep the repository's 100% coverage requirement satisfied.",
+          "quote": "    assert \"Hello rick\" in result.output"
+        }
+      ]
+    }
+  ]
+}

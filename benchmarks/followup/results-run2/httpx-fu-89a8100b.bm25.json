@@ -1,0 +1,73 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "bm25",
+  "intent": "Find every location in the current repository that must also change for this change to be complete and consistent. Use the whole repository: the places that matter usually look nothing like the diff text.",
+  "score": {
+    "held_out": 70,
+    "found": 3,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 3,
+    "prompt_tokens": 63249,
+    "completion_tokens": 28290,
+    "seconds": 367.03
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "kind": "types",
+      "reason": "httpx._dispatch.base was removed as part of the httpcore transport migration; this TYPE_CHECKING-only import still points at the deleted dispatcher module and should be removed or replaced with the corresponding httpcore transport types.",
+      "suggested_change": "Remove the import or replace it with an import of the httpcore transport type used by the remaining annotations.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 58,
+      "line_end": 58
+    },
+    {
+      "path": "docs/environment_variables.md",
+      "quote": "TRACE [2019-11-06 19:18:56] httpx._dispatch.connection_pool - acquire_connection origin=Origin(scheme='https' host='google.com' port=443)",
+      "kind": "docs",
+      "reason": "The documented trace output still references httpx._dispatch.connection_pool (and later httpx._dispatch.connection / httpx._dispatch.http2), but those dispatch modules are removed. The example log output should be updated to the new transport/httpcore logging names.",
+      "suggested_change": "Update the sample trace lines to use the current transport/httpcore logger names instead of httpx._dispatch.*.",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 43,
+      "line_end": 43
+    },
+    {
+      "path": "httpx/_transports/asgi.py",
+      "quote": "    client = httpx.AsyncClient(dispatch=dispatch)",
+      "kind": "docs",
+      "reason": "This docstring still describes and uses the deprecated dispatch alias. Since the change promotes the Transport API, the example should create the transport and pass it with transport= rather than dispatch=.",
+      "suggested_change": "Rename the local to transport and use httpx.AsyncClient(transport=transport); update the surrounding 'dispatch instance' wording to 'transport instance'.",
+      "confidence": 0.7,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 47,
+      "line_end": 47
+    },
+    {
+      "path": "httpx/_transports/wsgi.py",
+      "quote": "    client = httpx.Client(dispatch=dispatch)",
+      "kind": "docs",
+      "reason": "The WSGI transport docstring still uses the deprecated dispatch alias and calls the object a dispatch instance. It should follow the Transport API and use transport=.",
+      "suggested_change": "Use httpx.Client(transport=transport) and describe the object as a transport.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 38,
+      "line_end": 38
+    }
+  ]
+}

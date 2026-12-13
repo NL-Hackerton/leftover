@@ -2,7 +2,7 @@
 
 **Find what your pull request forgot.** Leftover reads your change *and the entire repository* in one SubQ Savant request, then lists every other place that still needs the same change: the sibling implementation you did not update, the async twin of the sync method, the docs page that still shows the old parameter, the test that pins the old behaviour, the config that still names the removed option.
 
-Every location comes with a verbatim quote of the current file. Leftover finds that quote on disk, attaches the line number, and drops anything it cannot find or that the diff already edits, so the PR comment only contains places you can click.
+Every location must come with a verbatim quote of the current file. Leftover finds that quote on disk, attaches the line numbers, and drops anything it cannot find or that the diff already edits. The comment shows the file's own text at those lines and, in CI, links straight to them.
 
 A real case. pytest PR [#9363](https://github.com/pytest-dev/pytest/pull/9363) renamed the `fspath` hook parameters. Three days later [#9373](https://github.com/pytest-dev/pytest/pull/9373) had to fix an example plugin that still used the old name. Given only that PR's diff, Leftover reads the whole pytest repository (974,865 tokens) in one request and points at the same file:
 
@@ -21,33 +21,35 @@ $ leftover pr . --base a335ade1^ --head a335ade1          # the diff of PR #9363
 >   ```
 > - **`src/_pytest/hookspec.py:357`** (docs) Stale hook documentation: after this change the new parameter is module_path, not fspath.
 
-The same model given the diff plus the touched files, or the diff plus BM25-retrieved chunks, missed it ([benchmark result](benchmarks/followup/results/)).
+The whole-repository request found it in both benchmark runs. The same model given the diff plus the touched files, or the diff plus BM25-retrieved chunks (about 25K or 95K tokens), missed it every time ([results](benchmarks/followup/results/), [second run](benchmarks/followup/results-run2/)).
 
-**Measured on real git history** (same model, prompt and verifier; only the context differs):
+**Measured on real git history** (same model, prompt, schema and verifier; only the context differs):
 
-| | Whole repo, one request | Diff + touched files | Diff + BM25 retrieval |
-|---|---|---|---|
-| Real follow-up commits: PRs where it found an edit maintainers later had to make | **8 / 18** | 4 / 18 | 4 / 18 |
-| Held-out hunks of real commits: mean recall per change | **58%** | 35% | 45% |
-| …of edits in files the diff never touches | **29 / 54** | 6 / 54 | 20 / 54 |
-| Mean prompt tokens per request | 569K-659K | 17K-56K | 24K-29K |
+| | Whole repo, one request | Diff + touched files | Diff + BM25, ~25K tokens | Diff + BM25, ~95K tokens |
+|---|---|---|---|---|
+| 19 real PRs that later needed a follow-up fix: PRs where it found an edit from that fix (run 1 / run 2) | **8 / 8** | 4 / 5 | 4 / 5 | 5 / – |
+| 68 half-finished real commits: mean share of the missing edits found | **58%** | 35% | 45% | 54% |
+| 21 of them where the missing edit is in a file the diff never touches (run 1 / run 2) | **66% / 61%** | 10% / 14% | 44% / 42% | 56% / – |
+| Mean prompt tokens per request | 570K-640K | 17K-56K | 23K-29K | 91K-101K |
 
-<p>Table 1. Headline results. Details, per-case data and the cases where retrieval wins are in Benchmarks.</p>
+<p>Table 1. Headline results. Per-case data, a second run, and the cases where retrieval wins are under Benchmarks.</p>
+
+Whole-repository context was best on every set. A larger retrieval budget narrows the gap on synthetic held-out hunks, but on the real follow-up PRs four times the retrieval budget still found the forgotten edit in 5 PRs versus 8.
 
 ## Why this needs a long context
 
 An incomplete change is a needle you cannot search for. The places a PR forgot rarely share text with the diff: a renamed hook parameter is still used in a plugin example three directories away, a new option is wired into `Client` but not `AsyncClient`, a behaviour change is still described in a how-to page. A retrieval pipeline has to guess what to retrieve from the diff alone; a model with the whole repository in view can check the change against everything.
 
-Leftover therefore never chunks, summarises or retrieves. It packs every tracked text file (docs first, then code and config) into one prompt, adds the diff, and asks Savant for the locations that must change too. Repositories up to Savant's 4M-token window fit; our benchmark requests range from 0.14M to 3.0M prompt tokens.
+Leftover therefore never chunks, summarises or retrieves. It packs every tracked text file (docs first, then code and config) into one prompt, adds the diff, and asks Savant for the locations that must change too. Repositories up to Savant's 4M-token window fit; our benchmark requests range from 0.07M to 3.0M prompt tokens.
 
 ## How it uses SubQ Savant
 
 | Step | What happens |
 |---|---|
-| Pack | `git ls-files` → every doc, source and config file, wrapped as `<file path=… kind=doc|code>`; lockfiles, binaries, vendored and translated copies are skipped. Token estimate is checked against the 4M limit before sending. |
+| Pack | `git ls-files` → every doc, source and config file, wrapped as `<file path=… kind=doc|code>`; lockfiles, binaries, vendored and translated copies are skipped, and symlinks are never followed. The token estimate is checked against the 4M limit before sending. |
 | One request | `subq-savant-1.4` via the OpenAI-compatible Chat Completions API (`https://api.subq.ai/v1`), streamed, `reasoning_effort: high`, strict JSON Schema output: `{intent, locations[{path, quote, kind, reason, suggested_change, confidence}]}`. |
-| Verify | Each quote is located in the file (exact, whitespace-tolerant, then fuzzy ≥ 92). Unfound quotes are `unverified`; quotes inside lines the diff already changed are `already_changed`. Only `verified` locations reach the report. |
-| Report | `leftover.md` (PR comment), `leftover.html`, `leftover.sarif` (GitHub code scanning), `leftover.json`, and `requests.jsonl` with the real `usage.prompt_tokens` of every request. |
+| Verify | Each quote is located in the file (exact, whitespace-tolerant, then fuzzy ≥ 92). Unfound quotes are `unverified`; quotes inside lines the diff already changed are `already_changed`. Only `verified` locations reach the report, shown with the file's own text at those lines. |
+| Report | `leftover.md` (PR comment; model text is stripped of mentions and links), `leftover.html`, `leftover.sarif` (GitHub code scanning), `leftover.json`, and `requests.jsonl` with the real `usage.prompt_tokens` of every request. |
 
 <p>Table 2. The pipeline</p>
 
@@ -57,26 +59,26 @@ Savant is the only model used. No embedding model, no reranker, no agent loop.
 
 ```bash
 export SUBQ_API_KEY=...            # https://console.subq.ai
-uvx --from git+https://github.com/NL-Hackerton/leftover leftover pr path/to/repo --base origin/main
+uvx --from git+https://github.com/NL-Hackerton/leftover@v0.1.0 leftover pr path/to/repo --base origin/main
 ```
 
 | Command | Purpose |
 |---|---|
-| `leftover pr <repo> --base <rev> [--head <rev>]` | What the change between `base` and `head` (default: working tree) still has to touch. `--fail-on-leftover` exits 1 for CI. |
+| `leftover pr <repo> --base <rev> [--head <rev>]` | What the change still has to touch. The change is `base...head`, or everything since the branch left `base` up to the working tree. `--source-url` links locations, `--fail-on-leftover` exits 1 for CI. |
 | `leftover audit <repo>` | Whole-repository audit: documentation that contradicts the implementation (same packing and verification engine). |
 | `leftover pack <repo>` | Show what would be sent and the token estimate, without calling the API. |
 
 <p>Table 3. Commands</p>
 
-GitHub Actions: [`examples/github-action.yml`](examples/github-action.yml) runs on PRs labelled `leftover` (not on forks, which have no secrets), keeps one PR comment up to date and uploads SARIF.
+GitHub Actions: [`examples/github-action.yml`](examples/github-action.yml) runs on PRs labelled `leftover` (not on forks, which have no secrets), pins the release, keeps one PR comment up to date with links to the lines, and uploads SARIF.
 
-`--head` replays history: if the checkout is not at `--head`, Leftover reviews `base..head` against the current checkout and says so. That is how the pytest example above asks what PR #9363 still left behind three days later.
+`--head` also replays history: if the checkout is not at `--head`, Leftover reviews `base...head` against the current checkout and says so. That is how the pytest example above asks what PR #9363 still left behind three days later.
 
-**Time and size.** Measured over the 86 whole-repository benchmark requests (time of the successful request, reasoning `high`):
+**Time and size.** Measured over the 87 whole-repository benchmark requests (time of the successful request, reasoning `high`):
 
 | Prompt tokens | Requests | Median time | 90th percentile | Median output tokens |
 |---|---|---|---|---|
-| up to 300K | 46 | 67 s | 251 s | 5,290 |
+| up to 300K | 47 | 73 s | 251 s | 6,001 |
 | 300K-700K | 11 | 81 s | 309 s | 5,890 |
 | 700K-1.5M | 26 | 214 s | 522 s | 14,804 |
 | 1.5M-3.0M | 3 | 390 s | 430 s | 25,068 |
@@ -91,68 +93,71 @@ Two benchmarks built from real git history. In both, Leftover sees the diff and 
 
 - **Whole repository, one request**: every tracked text file plus the diff.
 - **Diff + touched files**: the diff plus the complete current text of every file it touches (what a diff-aware reviewer sees).
-- **Diff + BM25 retrieval**: the diff plus the 24 repository chunks (about 4,000 characters each, ~25K tokens) that BM25 ranks highest for the diff and PR title, the usual short-context retrieval setup.
+- **Diff + BM25, ~25K tokens**: the diff plus the 24 repository chunks (about 4,000 characters each) that BM25 ranks highest for the diff and PR title, sized for a 32K-token model.
+- **Diff + BM25, ~95K tokens**: the same with 100 chunks, sized for a 128K-token model.
 
-A prediction counts only if it is `verified` (its quote exists in the named file and is not inside lines the diff already changed) and overlaps a ground-truth hunk within ±3 lines. "Precision" is a lower bound: a verified suggestion outside the ground truth may still be a real leftover that maintainers never fixed.
+A prediction counts only if it is `verified` (its quote exists in the named file and is not inside lines the diff already changed) and overlaps a ground-truth hunk within ±3 lines. "Precision" is a lower bound: a verified suggestion outside the ground truth may still be a real leftover. Whole-repository runs made 99 such suggestions; we reviewed 24 sampled at random: 12 are edits the change really needs, 2 optional, 1 unclear, 9 wrong, all 9 from one typing-config change ([review](benchmarks/extras-review.md)).
+
+The whole-repository, diff-only and 25K-retrieval conditions were run twice on the follow-up set and the cross-file set (Savant samples at temperature 1); the 95K-retrieval condition once.
 
 ### Benchmark 1: real follow-up commits
 
 Commits whose message says they finish an earlier PR ("Fix hook param name in nonpython example" after "Rename pathlib hook parameters", "Cleanup docstring leftover for #1183", "Remove support for Python 3.7 in tox.ini" after "drop support for python 3.7", ...). Mined with `python -m leftover.followups mine` and kept after reading each pair. The repository state is the parent of the follow-up commit; the change shown is the original PR's diff; the ground truth is every hunk of the follow-up commit.
 
-18 PR/follow-up pairs from httpx, click, flask, pytest, black, uvicorn and aiohttp ([cases](benchmarks/followup/cases/), [answers](benchmarks/followup/results/)):
+19 PR/follow-up pairs from httpx, click, flask, pytest, black, uvicorn and aiohttp ([cases](benchmarks/followup/cases/), [run 1](benchmarks/followup/results/), [run 2](benchmarks/followup/results-run2/)):
 
-| Context given to Savant | Locations found | Mean recall per PR | PRs with a hit | Precision (lower bound) | Mean prompt tokens |
-|---|---|---|---|---|---|
-| Whole repository, one request | 10/149 | **28%** | **8/18** | 29% | 659,283 |
-| Diff + touched files | 5/149 | 13% | 4/18 | 23% | 56,226 |
-| Diff + BM25 top-24 chunks | 5/149 | 13% | 4/18 | 22% | 29,252 |
+| Context given to Savant | PRs with a hit, run 1 / run 2 | Mean recall per PR, run 1 / run 2 | Precision (lower bound), run 1 | Mean prompt tokens |
+|---|---|---|---|---|
+| Whole repository, one request | **8/19 / 8/19** | **27% / 28%** | 27% | 639,879 |
+| Diff + touched files | 4/19 / 5/19 | 12% / 13% | 22% | 55,805 |
+| Diff + BM25, ~25K tokens | 4/19 / 5/19 | 12% / 14% | 21% | 29,258 |
+| Diff + BM25, ~95K tokens | 5/19 / – | 17% / – | 29% | 100,616 |
 
-<p>Table 4. Real follow-up commits</p>
+<p>Table 5. Real follow-up commits</p>
 
-Location-level recall is low for every condition because two follow-ups are large sweeps (70 and 35 hunks, e.g. "Replace remaining occurrences of dispatch with transport") that also touch unrelated lines; per-PR recall is the fairer view. Split by where the missed edit lives: in files the original diff never touched, whole-repo context found 6 of 21, diff-only 0, BM25 1; in files the diff touched, all three found 4-5 of 128.
+Location-level recall is low for every condition (10 of 153 locations at best) because two follow-ups are large sweeps (70 and 35 hunks, e.g. "Replace remaining occurrences of dispatch with transport"); per-PR numbers are the fairer view. Where the forgotten edit is in a file the original diff never touched, run 1 found 6 of 23 with the whole repository, 0 with diff-only, 1 and 3 with the two retrieval budgets.
 
 ### Benchmark 2: held-out hunks of real commits
 
-Random recent multi-file commits (2-10 files, 3-20 hunks) from httpx, click, flask, starlette, typer, rich, FastAPI and pydantic. One or two hunks are removed and the rest is applied to the parent commit, which yields a realistic half-finished change. A second set (`-x` cases) removes every hunk of one file, so the diff never touches the file that still needs editing. Built with `python -m leftover.holdout build` (fixed seeds, corpus heads in `benchmarks/corpora.txt`).
+Random recent multi-file commits (2-10 files, 3-20 hunks) from httpx, click, flask, starlette, typer, rich, FastAPI and pydantic. One or two hunks are removed and the rest is applied to the parent commit, which yields a realistic half-finished change (47 cases). A second set of 21 cross-file cases (`-x`) removes every hunk of one file, so the diff never touches the file that still needs editing. Built with `python -m leftover.holdout build` (fixed seeds, corpus heads in `benchmarks/corpora.txt`).
 
-68 half-finished changes: 47 with one or two random hunks removed, and 21 cross-file cases (`-x`) where every hunk of one file was removed ([cases](benchmarks/holdout/cases/), [cross-file cases](benchmarks/holdout-x/cases/)):
+| Context given to Savant | All 68: mean recall per change | All 68: changes with a hit | 47 random | 21 cross-file, run 1 / run 2 | Precision (lower bound), all 68 | Mean prompt tokens |
+|---|---|---|---|---|---|---|
+| Whole repository, one request | **58%** | **46/68** | **54%** | **66% / 61%** | 44% | 569,480 |
+| Diff + touched files | 35% | 27/68 | 47% | 10% / 14% | 64% | 16,903 |
+| Diff + BM25, ~25K tokens | 45% | 38/68 | 46% | 44% / 42% | 55% | 23,524 |
+| Diff + BM25, ~95K tokens | 54% | 43/68 | 53% | 56% / – | 44% | 91,702 |
 
-| Context given to Savant | Locations found | Mean recall per change | Changes with a hit | Precision (lower bound) | Mean prompt tokens |
+<p>Table 6. Held-out hunks (mean recall per change unless stated)</p>
+
+When the missing edit sits in a file the diff already shows, the smaller contexts are as good (diff-only finds 24 of 40 such locations, whole repository 21) and more precise; whole-repository runs suggest more extra locations. With a 95K-token retrieval budget, BM25 comes close on the random set; the gap that remains is in edits outside the diff's files (whole repository 29 of 54, 95K retrieval 25, 25K retrieval 20, diff-only 6).
+
+| Prompt tokens of the whole-repository request | Cases | Whole repository | Diff + touched files | BM25 ~25K | BM25 ~95K |
 |---|---|---|---|---|---|
-| Whole repository, one request | 50/94 | **58%** | **46/68** | 44% | 569,480 |
-| Diff + touched files | 30/94 | 35% | 27/68 | 64% | 16,903 |
-| Diff + BM25 top-24 chunks | 40/94 | 45% | 38/68 | 55% | 23,524 |
+| under 300K | 47 | **33** | 22 | 31 | 31 |
+| 300K-1M | 17 | **10** | 4 | 3 | 5 |
+| 1M-3M | 23 | 11 | 5 | 8 | **12** |
 
-<p>Table 5. Held-out hunks, all 68 changes</p>
+<p>Table 7. Cases with a hit by repository size, both benchmarks, run 1</p>
 
-| Where the missing edit lives | Whole repository | Diff + touched files | Diff + BM25 |
-|---|---|---|---|
-| A file the diff never touches | **29/54** | 6/54 | 20/54 |
-| A file the diff already touches | 21/40 | **24/40** | 20/40 |
-| Code | **25/43** | 16/43 | 20/43 |
-| Docs | **7/14** | 1/14 | 6/14 |
-| Tests | **18/37** | 13/37 | 14/37 |
-
-<p>Table 6. Held-out hunks by location of the missing edit</p>
-
-On the 21 cross-file changes alone, whole-repo context found an edit in 18, BM25 in 13 and diff-only in 2. When the missing edit sits in a file the diff already shows, the smaller contexts are as good or slightly better, and they are more precise: whole-repo runs suggest more extra locations. Those extras are not all wrong (precision is a lower bound), but it is the main cost of the approach.
+The advantage is largest for repositories of 300K-1M tokens. Above 1M tokens (pytest and pydantic cases) the whole-repository request is no better than a 95K retrieval budget in this sample.
 
 ### What retrieval misses
 
-Cases where only the whole-repository request found the edit maintainers made (all verified on disk; full list in `full_only` of [`benchmarks/followup/summary.json`](benchmarks/followup/summary.json) and [`benchmarks/holdout-summary.json`](benchmarks/holdout-summary.json)):
+Cases where the whole-repository request found an edit the maintainers made and every reduced context missed it (run 1; full list in `full_only` of [`benchmarks/followup/summary.json`](benchmarks/followup/summary.json) and [`benchmarks/holdout-summary.json`](benchmarks/holdout-summary.json)):
 
 | Change | What Leftover pointed at | Was that file in the reduced contexts? |
 |---|---|---|
-| pytest #9363 "Rename pathlib hook parameters" | `doc/en/example/nonpython/conftest.py:5` still implements `pytest_collect_file(parent, fspath)`; fixed 3 days later in #9373 | Not among the diff's files, not among BM25's 24 chunks |
-| pytest #7438 "source-cleanups" (removes `_pytest._code.compile`) | `doc/en/example/assertion/failure_demo.py:200` still calls the removed alias; fixed later in "Use builtin compile in doc example" | Not among the diff's files, not among BM25's 24 chunks |
-| pytest #9118 "deprecate hookmarkers" | `src/_pytest/config/__init__.py:514`: the `tryfirst`/`trylast` marker help text still presents the deprecated mechanism; fixed later in "Mark tryfirst/trylast as deprecated in their docs" | In both, yet neither reduced run flagged it |
-| httpx #804 "Httpcore interface" (renames `dispatch` to `transport`) | Docstrings in `httpx/_transports/asgi.py` and `wsgi.py` still show `dispatch=`; fixed later in #1010 "Replace remaining occurrences of dispatch with transport" | A 70-hunk sweep; each reduced context found 1 of the 70 |
-| black #1040 "Don't break long lines when `type: ignore` is present" | Test fixture `tests/data/comments2.py:238` whose expected output changes; fixed in #1059 "Fix missed cases in the `# type: ignore` logic" | Not among the diff's files; part of the file was among BM25's chunks, not flagged |
-| FastAPI "Validate Server Sent Event fields" (cross-file case) | `fastapi/sse.py:87` and `:98`: `event` has no validator and `id` only rejects NUL, so the new tests would fail | Not among the diff's files; BM25 retrieved part of the file and found one of the two |
+| pytest #9363 "Rename pathlib hook parameters" | `doc/en/example/nonpython/conftest.py:5` still implements `pytest_collect_file(parent, fspath)`; fixed 3 days later in #9373 | In none of them |
+| pytest #7438 "source-cleanups" (removes `_pytest._code.compile`) | `doc/en/example/assertion/failure_demo.py:200` still calls the removed alias; fixed later in "Use builtin compile in doc example" | In none of them |
+| black #1040 "Don't break long lines when `type: ignore` is present" | Test fixture `tests/data/comments2.py:238` whose expected output changes; fixed in #1059 "Fix missed cases in the `# type: ignore` logic" | Retrieved by both BM25 budgets, not flagged |
+| typer "Ensure that an envvar set for a `typer.Option` list is split on whitespace" | `typer/core.py:669`: `TyperOption.value_from_envvar` returns the raw string, so list options are not split | In none of them |
+| httpx #1246 "Event hooks" (cross-file case) | `tests/client/test_properties.py:51`: the new `event_hooks` property is never exercised | In none of them |
+| click "Implement Unix line endings for shell completion output" | `tests/test_shell_completion.py:371` asserts on `result.output`, which normalises CRLF, so it cannot catch the regression | In all of them (a touched file), not flagged |
 
-<p>Table 7. Edits found only with the whole repository in context</p>
+<p>Table 8. Edits found only with the whole repository in context</p>
 
-Retrieval wins too: in 8 of the 68 held-out changes BM25 or diff-only found an edit the whole-repo request missed (for example flask "Preserve HttpOnly flag when deleting session cookie" and starlette "Ignore malformed `Host` header"). All cases are listed in `per_case` of the summary files.
+Retrieval wins too: in 9 of the 68 held-out changes and 1 of the 19 follow-ups a reduced context found an edit the whole-repository request missed (for example flask "Preserve HttpOnly flag when deleting session cookie" and starlette "Ignore malformed `Host` header"). All cases are listed in `per_case` of the summary files.
 
 ### Reproduce
 
@@ -161,17 +166,18 @@ git clone https://github.com/encode/httpx corpora/httpx   # see benchmarks/corpo
 python -m leftover.holdout build corpora/httpx --cases 7 --scan 600 --work cases/       # seed 11
 python -m leftover.holdout build corpora/httpx --cases 3 --scan 800 --seed 23 --cross-file --work cases-x/
 python -m leftover.followups build corpora/pytest 3a479db1 a335ade1 --work followup/
-python -m leftover.holdout run cases/ --out results/                                     # full, diff_only, bm25
-python -m leftover.holdout summarize cases/:results/ --markdown table.md
+python -m leftover.holdout run cases/ --out results/ --strategies full,diff_only,bm25,bm25_128k
+python -m leftover.holdout summarize cases/:results/ --strategies full,diff_only,bm25,bm25_128k --markdown table.md
 ```
 
 All cases, model answers, scores and the `usage` of every request are in [`benchmarks/`](benchmarks/).
 
 ### Limits
 
-- One run per case and condition; Savant samples at temperature 1, so individual cases can flip between runs.
+- Two runs at most per condition; individual cases flip between runs (the per-set totals above moved by 0-2 cases).
 - Held-out hunks are sometimes inferable from the rest of the diff (a renamed name, a repeated pattern), and popular repositories are partly memorised by the model, which helps the reduced-context conditions too.
-- Follow-up pairs were selected by reading commit messages; the follow-up commit can contain edits unrelated to the original PR, which lowers every condition's recall equally.
+- Follow-up pairs were selected by reading commit messages; a follow-up commit can contain edits unrelated to the original PR, which lowers every condition's recall equally.
+- When the same quote occurs more than once in a file, the reported line is its first occurrence.
 
 ## Appendix: `leftover audit` on real repositories
 
@@ -183,7 +189,7 @@ All cases, model answers, scores and the `usage` of every request are in [`bench
 | [pallets/click](benchmarks/audit/click/report.md) (`656c391`) | 349,282 | 850 s | 7 | Docs still describe the argument parser as optparse-based; locale docs promise a `RuntimeError` the code no longer raises |
 | [fastapi/fastapi](benchmarks/audit/fastapi/report.md) (`a11076c`, English docs) | 1,259,981 | 842 s | 2 | The versions guide says any Pydantic above 1.0.0 works, while `pyproject.toml` requires `pydantic>=2.9.0` |
 
-<p>Table 4. Whole-repository audits. Findings are model output checked for quote existence, not confirmed by the maintainers.</p>
+<p>Table 9. Whole-repository audits. Findings are model output checked for quote existence, not confirmed by the maintainers.</p>
 
 ## Related work
 
@@ -198,7 +204,7 @@ Checked on 2026-12-14. Leftover asks a narrower question than most whole-reposit
 | [driftread](https://github.com/shaglama/driftread), [crosscheck](https://github.com/diontatsuya/crosscheck), [NegSpace](https://github.com/Beetroit/NegSpace), [context-autopsy](https://github.com/bO-05/context-autopsy) | Whole-repository documentation/spec drift audits with planted faults | Same family as `leftover audit`; Leftover's main mode is change-driven and uses real history as ground truth |
 | [Greptile](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context), [PR-Agent](https://github.com/The-PR-Agent/pr-agent) | PR review bots (graph index / diff-centric) | Retrieval or diff context; no single-request whole-repository view; no published missing-edit benchmark |
 
-<p>Table 5. Related projects. No code from these projects is used.</p>
+<p>Table 10. Related projects. No code from these projects is used.</p>
 
 ## Credits and licenses
 

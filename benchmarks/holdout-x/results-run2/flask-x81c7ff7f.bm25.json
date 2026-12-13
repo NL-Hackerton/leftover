@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "bm25",
+  "intent": "The change makes redirect Location headers relative, updating tests and docs that asserted absolute URLs. The tutorial example test for auth still asserts absolute redirect URLs, so it is inconsistent with the new behavior and with the already-updated tutorial docs.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 22301,
+    "completion_tokens": 1146,
+    "seconds": 25.18
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "    assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "kind": "tests",
+      "reason": "This test still expects an absolute redirect URL after registration. The same assertion was changed to \"/auth/login\" in docs/tutorial/tests.rst, so the example project's test must be updated too.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "    assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "This login test still expects an absolute redirect URL. The parallel assertion in docs/tutorial/tests.rst was updated to \"/\", so the example test should match the new relative redirect behavior.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.97,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "bm25_128k",
+  "intent": "The diff extends get_local_addr/get_remote_addr to treat AF_UNIX sockets as supported address families, but the protocol utility tests still only exercise AF_IPX/AF_INET/AF_INET6 socket families. Both socket-based tests need an AF_UNIX case to cover the new branch.",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 72964,
+    "completion_tokens": 25959,
+    "seconds": 452.0
+  },
+  "locations": [
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    assert get_local_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "test_get_local_addr_with_socket checks the family branch that the diff changed; it has no AF_UNIX case.",
+      "suggested_change": "Append a MockTransport/MockSocket case using family=socket.AF_UNIX and assert get_local_addr returns the expected address.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 39,
+      "line_end": 39
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "test_get_remote_addr_with_socket checks the family branch that the diff changed; it has no AF_UNIX case.",
+      "suggested_change": "Append a MockTransport/MockSocket case using family=socket.AF_UNIX and assert get_remote_addr returns the expected address.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 54,
+      "line_end": 54
+    }
+  ]
+}

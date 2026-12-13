@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "full",
+  "intent": "Add the missing `collapse_excgroups` helper to `starlette/_utils.py`, which `starlette/middleware/base.py` and `tests/middleware/test_wsgi.py` now import from there.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 185048,
+    "completion_tokens": 5629,
+    "seconds": 72.01
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "    async def __aexit__(self, *args: typing.Any) -> typing.Union[None, bool]:\n        await self.entered.close()\n        return None",
+      "kind": "sibling_implementation",
+      "reason": "The diff replaces the local `_convert_excgroups` context manager with `collapse_excgroups` imported from `starlette._utils` (and updates the WSGI test to import it too), but `starlette/_utils.py` does not define `collapse_excgroups`. The helper must be added there (along with the needed `contextlib`/`BaseExceptionGroup` imports), otherwise both the middleware and the test fail with an ImportError.",
+      "suggested_change": "Define `collapse_excgroups()` in `starlette/_utils.py` as a `@contextlib.contextmanager` that unwraps single-element `BaseExceptionGroup`s and re-raises the inner exception, importing `contextlib` and `BaseExceptionGroup` (guarded for Python < 3.11).",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 66,
+      "line_end": 68
+    }
+  ]
+}

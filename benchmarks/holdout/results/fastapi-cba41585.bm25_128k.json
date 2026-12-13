@@ -1,0 +1,16 @@
+{
+  "case": "fastapi-cba41585",
+  "strategy": "bm25_128k",
+  "intent": "empty",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 98425,
+    "completion_tokens": 34979,
+    "seconds": 262.57
+  },
+  "locations": []
+}

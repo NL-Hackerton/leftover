@@ -1,0 +1,31 @@
+{
+  "case": "typer-f35ae0da",
+  "strategy": "bm25_128k",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 81566,
+    "completion_tokens": 4081,
+    "seconds": 81.86
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "def _has_ansi_character(text: str) -> bool:\n    return ANSI_PREFIX in text",
+      "kind": "types",
+      "reason": "`_has_ansi_character` references `ANSI_PREFIX`, but no `ANSI_PREFIX` constant is defined anywhere in the repository (it is not imported or declared in `rich_utils.py` or elsewhere). The diff adds the helper without adding the constant, so the new code path raises `NameError` instead of fixing the help alignment. Define it (e.g. `ANSI_PREFIX = \"\\x1b[\"`) alongside the other module constants.",
+      "suggested_change": "ANSI_PREFIX = \"\\x1b[\"\n\n\ndef _has_ansi_character(text: str) -> bool:\n    return ANSI_PREFIX in text",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 127,
+      "line_end": 128
+    }
+  ]
+}

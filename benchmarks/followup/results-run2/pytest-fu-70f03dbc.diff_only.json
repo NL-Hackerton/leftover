@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "diff_only",
+  "intent": "Find unchanged locations that must change for the pytest.raises documentation improvement to be consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 31311,
+    "completion_tokens": 36672,
+    "seconds": 667.88
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/python_api.py",
+      "quote": "        representation of the exception and its `PEP-678 <https://peps.python.org/pep-0678/>` `__notes__`",
+      "kind": "docs",
+      "reason": "The same PEP-678 link markup is fixed later in this docstring, but this occurrence still lacks the trailing double underscore and uses single backticks around __notes__, so it renders as a title reference rather than a link to the PEP and a literal __notes__.",
+      "suggested_change": "        representation of the exception and its `PEP-678 <https://peps.python.org/pep-0678/>`__ ``__notes__``",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 817,
+      "line_end": 817
+    }
+  ]
+}

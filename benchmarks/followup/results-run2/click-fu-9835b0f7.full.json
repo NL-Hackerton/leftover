@@ -1,0 +1,16 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "full",
+  "intent": "Refactor pager stream handling so every pager backend yields a text stream wrapped by _PagerWriter, which strips ANSI when color is disabled and never closes the underlying stream; the temp-file backend now opens text with the chosen encoding and errors='replace'.",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 322920,
+    "completion_tokens": 19045,
+    "seconds": 186.61
+  },
+  "locations": []
+}

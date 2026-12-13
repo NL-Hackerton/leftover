@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "bm25",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 28596,
+    "completion_tokens": 28985,
+    "seconds": 511.41
+  },
+  "locations": [
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "The new hook-marking deprecation section was inserted immediately after this label, so existing references to legacy-path-hooks-deprecated (for example in changelog.rst) now resolve to the wrong section. Give the new section its own label or move this label back to the py.path.local hooks section.",
+      "suggested_change": "add a separate label for the new section and keep legacy-path-hooks-deprecated attached to the py.path.local hooks section",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    }
+  ]
+}

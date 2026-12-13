@@ -1,0 +1,31 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "bm25",
+  "intent": "Move `_convert_excgroups` into `starlette/_utils.py` as the reusable `collapse_excgroups`, and stop importing `exceptiongroup` unconditionally.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21681,
+    "completion_tokens": 4522,
+    "seconds": 65.86
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "if sys.version_info >= (3, 10):  # pragma: no cover\n    from typing import TypeGuard\nelse:  # pragma: no cover\n    from typing_extensions import TypeGuard",
+      "kind": "other",
+      "reason": "The diff now imports `collapse_excgroups` from `starlette._utils` (and tests import it too), but `_utils.py` neither imports `contextlib`/`exceptiongroup` nor defines `collapse_excgroups`. The function and the guarded `BaseExceptionGroup` import must be added here, or every import of `starlette.middleware.base`/the WSGI test will fail.",
+      "suggested_change": "Add `import contextlib`, a guarded `if sys.version_info < (3, 11): from exceptiongroup import BaseExceptionGroup`, and the `collapse_excgroups()` context manager that unwraps single-exception `BaseExceptionGroup`s.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 9
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "bm25_128k",
+  "intent": "The diff switches sponsor image URLs in `docs/en/data/sponsors.yml` from absolute `https://fastapi.tiangolo.com/img/...` URLs to root-relative `/img/...` paths so previews resolve locally. The README's sponsors section is generated from that same data by the template in `scripts/docs.py`, and the README is rendered on GitHub/PyPI where root-relative image paths don't resolve, so the template must prepend the site URL (or otherwise keep absolute URLs for the README output).",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 90889,
+    "completion_tokens": 2510,
+    "seconds": 45.77
+  },
+  "locations": [
+    {
+      "path": "scripts/docs.py",
+      "quote": "{% for sponsor in sponsors.keystone -%}\n<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>\n{% endfor %}",
+      "kind": "other",
+      "reason": "`index_sponsors_template` renders the README sponsors section directly from `sponsors.yml`. Now that `img` values are root-relative (`/img/sponsors/...`), regenerating the README would emit `<img src=\"/img/sponsors/...\">`, which is broken on GitHub and PyPI. The template needs to prefix the site URL (e.g. `https://fastapi.tiangolo.com{{ sponsor.img }}`) or the data needs a separate absolute URL field for README generation. The same applies to the `gold` and `silver` loops in this template.",
+      "suggested_change": "Prefix the image source with the public site URL in the README template, e.g. `<img src=\"https://fastapi.tiangolo.com{{ sponsor.img }}\">`, for the keystone, gold and silver loops.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 313,
+      "line_end": 315
+    }
+  ]
+}

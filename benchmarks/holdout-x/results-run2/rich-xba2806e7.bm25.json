@@ -1,0 +1,31 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "bm25",
+  "intent": "find leftover locations",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 22747,
+    "completion_tokens": 26092,
+    "seconds": 448.01
+  },
+  "locations": [
+    {
+      "path": "tests/test_text.py",
+      "quote": "    console.print(text, no_wrap=True, crop=False, overflow=\"ignore\")",
+      "kind": "tests",
+      "reason": "Text.wrap now short-circuits for no_wrap (the path used by soft_wrap), preserving whitespace and skipping truncation. This test still passes overflow=\"ignore\", which already suppressed truncation before the change, so it does not exercise the new behaviour. Remove the explicit overflow (or add a trailing-whitespace case) and keep the existing assertion so the regression is covered.",
+      "suggested_change": "-    console.print(text, no_wrap=True, crop=False, overflow=\"ignore\")\n+    console.print(text, no_wrap=True, crop=False)",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 657,
+      "line_end": 657
+    }
+  ]
+}

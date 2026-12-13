@@ -1,0 +1,31 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "bm25",
+  "intent": "Reviewer output",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 25255,
+    "completion_tokens": 21667,
+    "seconds": 264.62
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security",
+      "kind": "docs",
+      "reason": "The diff adds :ref:`json_security` references in CHANGES and in flask/json.py's jsonify docstring, but this section is labelled `json-security` (hyphen). The label (or the new references) must be made consistent, otherwise the new cross-references will not resolve.",
+      "suggested_change": "Rename the label to `.. _json_security:` (or change the new references to `json-security`).",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 95
+    }
+  ]
+}

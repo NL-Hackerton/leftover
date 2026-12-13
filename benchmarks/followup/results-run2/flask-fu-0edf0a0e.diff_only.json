@@ -1,0 +1,31 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "diff_only",
+  "intent": "review",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 20332,
+    "completion_tokens": 11349,
+    "seconds": 241.32
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security\n-------------",
+      "kind": "docs",
+      "reason": "The diff adds cross-references to :ref:`json_security` in CHANGES and flask/json.py, but this section is still labeled `_json-security`, so those references are broken. Align the label (or the new references) so the JSON Security section resolves.",
+      "suggested_change": "Rename the label to `.. _json_security:` (or change the new references back to `json-security`).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 96
+    }
+  ]
+}

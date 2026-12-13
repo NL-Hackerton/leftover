@@ -1,0 +1,31 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "full",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 201652,
+    "completion_tokens": 2531,
+    "seconds": 45.74
+  },
+  "locations": [
+    {
+      "confidence": 0.99,
+      "kind": "tests",
+      "path": "tests/test_options.py",
+      "quote": "        (\n            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\",\n        ),",
+      "reason": "The change removes the TypeError for multiple=True with is_flag, so this parametrized case still expects an error that can no longer occur and must be removed or replaced with a valid-usage assertion.",
+      "suggested_change": "Remove this case from test_invalid_flag_combinations, or assert that the option is created successfully.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 914,
+      "line_end": 917
+    }
+  ]
+}

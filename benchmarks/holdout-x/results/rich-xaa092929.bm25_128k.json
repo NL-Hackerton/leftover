@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "bm25_128k",
+  "intent": "Fix Segment.split_cells for mixed single and double cell widths",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 83266,
+    "completion_tokens": 9016,
+    "seconds": 122.9
+  },
+  "locations": [
+    {
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))\n\n        before = text[:pos]\n        cell_pos = cell_len(before)\n        if cell_pos == cut:",
+      "kind": "sibling_implementation",
+      "reason": "The diff adds the regression test for mixed single/double cell widths and the changelog entry, but the implementation of _split_cells is unchanged. Its proportional starting `pos` can land past the cut and the loop only scans forward, so for the new case ('a1\u3042\uff11\uff11bcdaef', cut 9) it returns a wrong split. The algorithm must be corrected to handle this case so the new test passes.",
+      "suggested_change": "Correct _split_cells so that it finds the requested cell boundary when the initial position estimate overshoots (e.g. back up to the cut or adjust the position calculation), rather than only scanning forward.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 126
+    }
+  ]
+}

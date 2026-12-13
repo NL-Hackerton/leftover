@@ -1,0 +1,27 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "bm25",
+  "intent": "test_the_testclient_duplicate_headers",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 21706,
+    "completion_tokens": 17083,
+    "seconds": 130.49
+  },
+  "locations": [
+    {
+      "path": "starlette/testclient.py",
+      "quote": "\"headers\": [(k.lower(), v) for (k, v) in request.headers.items()],",
+      "kind": "other",
+      "reason": "The new test_with_duplicate_headers test sends two x-token headers and expects both to reach the ASGI scope. Building the scope headers from httpx's grouped mapping (request.headers.items()) collapses duplicates into a single 'foo, bar' value; the transport must use the ungrouped raw/multi-item headers instead so duplicated headers are preserved.",
+      "suggested_change": "\"headers\": request.headers.raw,",
+      "confidence": 0.65,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

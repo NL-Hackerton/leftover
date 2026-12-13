@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "bm25_128k",
+  "intent": "Allow int values for truncation_limit_lines/truncation_limit_chars in TOML while keeping string compatibility.",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 96627,
+    "completion_tokens": 63732,
+    "seconds": 1134.5
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/assertion/__init__.py",
+      "quote": "    config.getini(\"assertion_text_diff_style\")",
+      "kind": "config",
+      "reason": "The newly typed truncation_limit_lines/truncation_limit_chars options are read lazily from assertion formatting just like assertion_text_diff_style, but pytest_configure only eagerly validates the latter. An invalid TOML value for the truncation options would therefore raise UsageError deep inside assertion reporting instead of a clean startup error; they should be validated here too.",
+      "suggested_change": "Also call config.getini(\"truncation_limit_lines\") and config.getini(\"truncation_limit_chars\") in pytest_configure (and adjust the comment to cover all three).",
+      "confidence": 0.3,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 86,
+      "line_end": 86
+    }
+  ]
+}

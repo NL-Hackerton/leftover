@@ -1,0 +1,45 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "bm25_128k",
+  "intent": "unused",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 89121,
+    "completion_tokens": 5650,
+    "seconds": 46.48
+  },
+  "locations": [
+    {
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?\n-------------------------",
+      "kind": "docs",
+      "reason": "`docs/command-line-reference.md` now links to `{ref}`exception-handling-exit-codes``, but no `(exception-handling-exit-codes)=` target exists. The section explaining Click's exit codes is \"Where are Errors Handled?\" (ClickException.exit_code, Abort -> 1, success -> 0), so the missing label belongs here (or at the document title) to make the new cross-reference resolve.",
+      "suggested_change": "Add `(exception-handling-exit-codes)=` before the section heading.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 11
+    },
+    {
+      "path": "docs/command-line-reference.md",
+      "quote": "            > echo %ERRORLEVEL%",
+      "kind": "docs",
+      "reason": "The `{eval-rst}` directive opened above the tabs block lost its closing ``` fence in this change. As a result the newly added paragraph `For Click specific behavior on exit codes, see {ref}`exception-handling-exit-codes`.` is parsed as part of the eval-rst directive instead of as Markdown, so the cross-reference will not render (and the doc build may fail). Restore the closing ``` before the new paragraph.",
+      "suggested_change": "Re-add a closing ``` line after the tabs directive and before the new paragraph.",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 47,
+      "line_end": 47
+    }
+  ]
+}

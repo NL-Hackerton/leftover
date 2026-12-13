@@ -1,0 +1,45 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "bm25_128k",
+  "intent": "derp",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 93575,
+    "completion_tokens": 2257,
+    "seconds": 20.46
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "kind": "tests",
+      "reason": "This assertion still expects an absolute redirect URL, but the change makes redirect Location headers relative by default. It should assert \"/auth/login\" instead.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "This assertion still expects an absolute redirect URL, but the change makes redirect Location headers relative by default. It should assert \"/\" instead.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.98,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

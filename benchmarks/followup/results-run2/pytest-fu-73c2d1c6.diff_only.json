@@ -1,0 +1,32 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "diff_only",
+  "intent": "The deleted Python 2.7/3.4 support page is still referenced from the deprecations documentation, so that link needs to be updated or removed.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 93907,
+    "completion_tokens": 27346,
+    "seconds": 595.26
+  },
+  "locations": [
+    {
+      "path": "doc/en/changelog.rst",
+      "quote": "py27-py34-deprecation",
+      "kind": "docs",
+      "reason": "This page still points at the deleted py27-py34-deprecation document; it must be updated to the archived URL or removed.",
+      "suggested_change": "Replace the stale reference with the archived Python 2.7/3.4 support URL (or remove it).",
+      "confidence": 0.45,
+      "id": "L001",
+      "status": "already_changed",
+      "corrected_from": "doc/en/deprecations.rst",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2622,
+      "line_end": 2622
+    }
+  ]
+}

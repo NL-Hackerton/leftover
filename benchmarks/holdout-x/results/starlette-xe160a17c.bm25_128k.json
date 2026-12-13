@@ -1,0 +1,27 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "bm25_128k",
+  "intent": "The added test expects duplicate request headers to reach the application as separate values, but the TestClient transport still collapses them through httpx's Headers.items().",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 87787,
+    "completion_tokens": 2986,
+    "seconds": 28.84
+  },
+  "locations": [
+    {
+      "path": "starlette/testclient.py",
+      "quote": "\"headers\": [(k.lower(), v) for (k, v) in request.headers.items()],",
+      "kind": "other",
+      "reason": "This builds the ASGI request scope from httpx Headers.items(), which groups duplicated headers into one comma-separated value. To satisfy the new test (and the PR intent), it must preserve duplicates, e.g. by iterating request.headers.raw / multi_items() instead.",
+      "suggested_change": "Use the raw header pairs (e.g. `request.headers.raw`) so duplicate header names remain separate entries in the ASGI scope.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "starlette-764dab0d",
+  "strategy": "bm25_128k",
+  "intent": "Ignore a malformed Host header when building URL(scope=...) so request.url falls back to the scope server tuple.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 91364,
+    "completion_tokens": 5889,
+    "seconds": 106.84
+  },
+  "locations": [
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope\n\n\nclass Address(NamedTuple):",
+      "kind": "other",
+      "reason": "The diff now calls `_HOST_RE.fullmatch(host_header)`, but `_HOST_RE` is never defined anywhere in this module (or imported). A module-level compiled regex accepting valid Host values (hostname or bracketed IPv6 literal, with optional port) must be added here; otherwise URL(scope=...) raises NameError.",
+      "suggested_change": "Define `_HOST_RE = re.compile(...)` near the top of the module (after imports), allowing hostnames/IPv6 literals with an optional port.",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 13
+    }
+  ]
+}

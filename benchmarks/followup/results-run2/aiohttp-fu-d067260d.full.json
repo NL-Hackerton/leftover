@@ -1,0 +1,16 @@
+{
+  "case": "aiohttp-fu-d067260d",
+  "strategy": "full",
+  "intent": "complete",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 825851,
+    "completion_tokens": 13549,
+    "seconds": 217.17
+  },
+  "locations": []
+}

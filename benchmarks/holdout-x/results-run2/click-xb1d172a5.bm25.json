@@ -1,0 +1,31 @@
+{
+  "case": "click-xb1d172a5",
+  "strategy": "bm25",
+  "intent": "new logo",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 31369,
+    "completion_tokens": 1914,
+    "seconds": 18.77
+  },
+  "locations": [
+    {
+      "path": "docs/index.rst",
+      "quote": ".. image:: _static/click-logo.png",
+      "kind": "docs",
+      "reason": "The welcome page still references the old logo asset. The change introduces new logo SVGs under docs/_static and updates other logo references, so this image directive must be updated to the new asset as well.",
+      "suggested_change": ".. image:: _static/click-horizontal.svg",
+      "confidence": 0.94,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 6
+    }
+  ]
+}

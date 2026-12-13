@@ -1,0 +1,59 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "full",
+  "intent": "noop",
+  "score": {
+    "held_out": 70,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 160537,
+    "completion_tokens": 22219,
+    "seconds": 269.99
+  },
+  "locations": [
+    {
+      "confidence": 1,
+      "kind": "sibling_implementation",
+      "path": "httpx/_models.py",
+      "quote": "from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "reason": "This TYPE_CHECKING import still references the deleted httpx._dispatch.base module. The diff removes the whole _dispatch package in favour of httpcore transports, so this import is now a dangling reference.",
+      "suggested_change": "Delete the TYPE_CHECKING block that imports AsyncDispatcher from ._dispatch.base.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 58,
+      "line_end": 58
+    },
+    {
+      "confidence": 1,
+      "kind": "docs",
+      "path": "docs/advanced.md",
+      "quote": "raise a `TimeoutException` after 5 seconds of",
+      "reason": "TimeoutException was removed from the public API by this change (httpx/_exceptions.py now aliases the httpcore timeout exceptions). The advanced-usage docs still promise it.",
+      "suggested_change": "Describe the httpcore-derived timeout errors (e.g. ConnectTimeout/ReadTimeout/WriteTimeout/PoolTimeout) instead of TimeoutException.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 332,
+      "line_end": 332
+    },
+    {
+      "confidence": 1,
+      "kind": "docs",
+      "path": "docs/environment_variables.md",
+      "quote": "TRACE [2019-11-06 19:18:56] httpx._dispatch.connection_pool - acquire_connection origin=Origin(scheme='https' host='google.com' port=443)",
+      "reason": "The trace-log sample documents log records emitted by httpx._dispatch.connection_pool, a module deleted by this change. None of these lines can be produced anymore.",
+      "suggested_change": "Replace the _dispatch.* trace lines with the corresponding httpcore transport log output.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 43,
+      "line_end": 43
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "case": "flask-28d5a4d7",
+  "strategy": "bm25_128k",
+  "intent": "add encoding parameter to open_resource",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 5,
+    "prompt_tokens": 95326,
+    "completion_tokens": 7460,
+    "seconds": 61.16
+  },
+  "locations": [
+    {
+      "path": "src/flask/app.py",
+      "quote": "        return open(os.path.join(self.root_path, resource), mode)",
+      "kind": "call_site",
+      "reason": "Flask.open_resource now accepts an encoding argument but never passes it to open(), so the new parameter has no effect. The body must open in binary mode without encoding and pass encoding for text modes, mirroring Blueprint.open_resource.",
+      "suggested_change": "        path = os.path.join(self.root_path, resource)\n\n        if mode == \"rb\":\n            return open(path, mode)\n\n        return open(path, mode, encoding=encoding)",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 349,
+      "line_end": 349
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "    def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:",
+      "kind": "sibling_implementation",
+      "reason": "CHANGES.rst states that Flask.open_instance_resource also takes the new encoding parameter, but its signature was not updated, so callers cannot pass an encoding.",
+      "suggested_change": "    def open_instance_resource(\n        self, resource: str, mode: str = \"rb\", encoding: str | None = None\n    ) -> t.IO[t.AnyStr]:",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 351
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        return open(os.path.join(self.instance_path, resource), mode)",
+      "kind": "call_site",
+      "reason": "Once open_instance_resource accepts encoding, its body must forward it to open() for text modes (and omit it for binary mode), just like open_resource.",
+      "suggested_change": "        path = os.path.join(self.instance_path, resource)\n\n        if mode == \"rb\":\n            return open(path, mode)\n\n        return open(path, mode, encoding=encoding)",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 361,
+      "line_end": 361
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        :param mode: Open the file in this mode. Only reading is\n            supported, valid values are \"r\" (or \"rt\") and \"rb\".",
+      "kind": "docs",
+      "reason": "The docstring for Flask.open_resource was only partially updated: the new encoding parameter is undocumented and there is no versionchanged note, unlike the Blueprint implementation changed in the same diff.",
+      "suggested_change": "        :param mode: Open the file in this mode. Only reading is\n            supported, valid values are \"r\" (or \"rt\") and \"rb\".\n        :param encoding: Open the file with this encoding when opening in text\n            mode. This is ignored when opening in binary mode.\n\n        .. versionchanged:: 3.1\n            Added the ``encoding`` parameter.",
+      "confidence": 0.8,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 339,
+      "line_end": 340
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        :param mode: resource file opening mode, default is 'rb'.",
+      "kind": "docs",
+      "reason": "open_instance_resource gains an encoding parameter, so its docstring must document it as well.",
+      "suggested_change": "        :param mode: resource file opening mode, default is 'rb'.\n        :param encoding: Open the file with this encoding when opening in text\n            mode. This is ignored when opening in binary mode.",
+      "confidence": 0.75,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 359,
+      "line_end": 359
+    }
+  ]
+}

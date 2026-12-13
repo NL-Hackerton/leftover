@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "bm25",
+  "intent": "fix issue splitting segments",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 24390,
+    "completion_tokens": 13456,
+    "seconds": 118.04
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "kind": "docs",
+      "reason": "A new 13.0.1 section was added at the top, but the matching reference link for 13.0.1 is missing from the link list at the bottom of CHANGELOG.md.",
+      "suggested_change": "Add `[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1` next to the existing version reference links.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

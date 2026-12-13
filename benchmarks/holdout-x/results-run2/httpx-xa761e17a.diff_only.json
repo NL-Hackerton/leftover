@@ -1,0 +1,81 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "diff_only",
+  "intent": "Find the locations outside the shown diff that the status-code change still requires.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 6,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24591,
+    "completion_tokens": 24361,
+    "seconds": 447.62
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "        return 100 <= self.status_code <= 199",
+      "kind": "call_site",
+      "reason": "`codes.is_informational` is added by this change, but `Response.is_informational` still duplicates the 1xx range check instead of delegating to the new helper. The updated response tests exercise `response.is_informational`.",
+      "suggested_change": "        return codes.is_informational(self.status_code)",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "unverified"
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        return 200 <= self.status_code <= 299",
+      "kind": "call_site",
+      "reason": "`codes.is_success` is added by this change, but `Response.is_success` still uses an inline 2xx range check rather than the new helper; `raise_for_status` also needs this property to be the success check.",
+      "suggested_change": "        return codes.is_success(self.status_code)",
+      "confidence": 0.75,
+      "id": "L002",
+      "status": "unverified"
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code)",
+      "kind": "call_site",
+      "reason": "Both changed redirect loops in `_client.py` now call `response.has_redirect_location`, and `raise_for_status` needs it to distinguish redirects with a Location header. `Response` must define `has_redirect_location` (alongside `is_redirect`) or the client change raises AttributeError.",
+      "suggested_change": "    @property\n    def has_redirect_location(self) -> bool:\n        return self.is_redirect and \"location\" in self.headers",
+      "confidence": 0.8,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1406,
+      "line_end": 1408
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        if self.status_code < 400:\n            return",
+      "kind": "call_site",
+      "reason": "The new tests expect `raise_for_status()` to raise for 101 and 303 responses, but the `< 400` guard returns early for all 1xx/3xx. It must return only for successful responses.",
+      "suggested_change": "        if self.is_success:\n            return",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "unverified"
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        message = (\n            \"{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )",
+      "kind": "call_site",
+      "reason": "The new 303 redirect test expects the error message to include a `Redirect location: '...'` line. The message must be built conditionally on `has_redirect_location` instead of always using the plain form.",
+      "suggested_change": "Branch the message on `self.has_redirect_location`, adding `Redirect location: '{0.headers[location]}'` for redirect responses.",
+      "confidence": 0.8,
+      "id": "L005",
+      "status": "unverified"
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        error_types = {\n            4: \"Client error\",\n            5: \"Server error\",\n        }",
+      "kind": "call_site",
+      "reason": "The new tests assert the labels `Informational response` for 101 and `Redirect response` for 303, so the error-type mapping must also cover status classes 1 and 3.",
+      "suggested_change": "        error_types = {\n            1: \"Informational response\",\n            3: \"Redirect response\",\n            4: \"Client error\",\n            5: \"Server error\",\n        }",
+      "confidence": 0.85,
+      "id": "L006",
+      "status": "unverified"
+    }
+  ]
+}

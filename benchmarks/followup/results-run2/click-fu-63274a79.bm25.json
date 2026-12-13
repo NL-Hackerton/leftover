@@ -1,0 +1,45 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "bm25",
+  "intent": "no",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 2,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 29375,
+    "completion_tokens": 39873,
+    "seconds": 721.53
+  },
+  "locations": [
+    {
+      "path": "src/click/termui.py",
+      "quote": "    .. versionadded:: 8.2",
+      "kind": "docs",
+      "reason": "CHANGES.rst lists get_pager_file under 8.4.0 (Unreleased), but the public docstring claims it was added in 8.2. The versionadded directive must match the release the feature ships in.",
+      "suggested_change": ".. versionadded:: 8.4.0",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 308
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "    .. versionadded:: 8.2",
+      "kind": "docs",
+      "reason": "Same stale version marker in the internal implementation: the feature is recorded in CHANGES.rst under 8.4.0, so the versionadded note should not say 8.2.",
+      "suggested_change": ".. versionadded:: 8.4.0",
+      "confidence": 0.75,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 421
+    }
+  ]
+}

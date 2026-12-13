@@ -1,0 +1,31 @@
+{
+  "case": "click-5fc3423a",
+  "strategy": "bm25_128k",
+  "intent": "fix UNSET defaults leaking through Context.invoke",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 103047,
+    "completion_tokens": 2713,
+    "seconds": 21.23
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "                    kwargs[param.name] = param.type_cast_value(  # type: ignore\n                        ctx, param.get_default(ctx)\n                    )",
+      "kind": "sibling_implementation",
+      "reason": "The production side of the change is missing: Context.invoke still passes Parameter.get_default()'s UNSET sentinel straight into type_cast_value. The new parametrized test cases (click.STRING with no default, required=False, count=True, etc.) expect None, so invoke must normalize UNSET to None before casting, just as consume_value does before exposing values to callbacks.",
+      "suggested_change": "default = param.get_default(ctx)\nif default is UNSET:\n    default = None\nkwargs[param.name] = param.type_cast_value(ctx, default)",
+      "confidence": 0.93,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 802,
+      "line_end": 804
+    }
+  ]
+}

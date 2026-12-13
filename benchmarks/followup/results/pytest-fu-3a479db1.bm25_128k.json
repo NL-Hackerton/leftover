@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-3a479db1",
+  "strategy": "bm25_128k",
+  "intent": "The diff renames pathlib hook parameters; this hookspec documentation still refers to the old `fspath` parameter.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 108401,
+    "completion_tokens": 6193,
+    "seconds": 63.02
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/hookspec.py",
+      "quote": "The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "kind": "docs",
+      "reason": "The `pytest_pycollect_makemodule` pathlib parameter was renamed from `fspath` to `module_path`; this sentence still names the old parameter.",
+      "suggested_change": "The ``path`` parameter has been deprecated in favor of ``module_path``.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "diff_only",
+  "intent": "no leftover locations found in the provided repository state",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 852,
+    "completion_tokens": 7662,
+    "seconds": 113.26
+  },
+  "locations": []
+}

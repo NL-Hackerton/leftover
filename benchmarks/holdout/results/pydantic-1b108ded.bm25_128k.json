@@ -1,0 +1,31 @@
+{
+  "case": "pydantic-1b108ded",
+  "strategy": "bm25_128k",
+  "intent": "The diff adds `Any` to the test module's typing imports but the accompanying regression test for the smart-union field-count behavior is not present, leaving the import unused and the fix untested.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 92739,
+    "completion_tokens": 30243,
+    "seconds": 570.27
+  },
+  "locations": [
+    {
+      "path": "tests/types/unions/test_union.py",
+      "quote": "from typing_extensions import TypedDict",
+      "kind": "tests",
+      "reason": "The change adds `Any` to the typing imports, but no test using it is added. The regression test for the smart-union field-count fix (validated model fields counted once, extras excluded) must be added here; otherwise the new import is unused and the behavior change is untested.",
+      "suggested_change": "Add the regression test that uses `Any` and asserts the smart-union selection based on validated model-field counts.",
+      "confidence": 0.45,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 7,
+      "line_end": 7
+    }
+  ]
+}

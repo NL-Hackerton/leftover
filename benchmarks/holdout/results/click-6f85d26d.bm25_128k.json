@@ -1,0 +1,45 @@
+{
+  "case": "click-6f85d26d",
+  "strategy": "bm25_128k",
+  "intent": "Avoid bytes/str comparisons that raise BytesWarning under python -bb",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 95274,
+    "completion_tokens": 19136,
+    "seconds": 259.86
+  },
+  "locations": [
+    {
+      "path": "src/click/types.py",
+      "quote": "        if self.lazy is not None:\n            return self.lazy\n        if os.fspath(value) == \"-\":\n            return False",
+      "kind": "sibling_implementation",
+      "reason": "File.resolve_lazy_flag performs the same dash check as Path but compares os.fspath(value) (which can be bytes for a bytes path) directly to the str \"-\". Under -bb this raises BytesWarning, so it must be updated to decode first (os.fsdecode) like open_stream does.",
+      "suggested_change": "if os.fsdecode(value) == \"-\":",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 918,
+      "line_end": 921
+    },
+    {
+      "path": "src/click/utils.py",
+      "quote": "        if self.name == \"-\":\n            self._f, self.should_close = open_stream(filename, mode, encoding, errors)",
+      "kind": "sibling_implementation",
+      "reason": "LazyFile stores os.fspath(filename) in self.name, which can be bytes. Comparing it to the str \"-\" triggers BytesWarning under -bb (and fails to recognize a bytes dash as stdin/stdout). It must use os.fsdecode(self.name) like open_stream does.",
+      "suggested_change": "if os.fsdecode(self.name) == \"-\":",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 142,
+      "line_end": 143
+    }
+  ]
+}

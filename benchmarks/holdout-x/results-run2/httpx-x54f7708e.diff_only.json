@@ -1,0 +1,45 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "diff_only",
+  "intent": "nope",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 27495,
+    "completion_tokens": 8674,
+    "seconds": 76.6
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "Client.__init__ now accepts event_hooks, but its parameter docstring still omits it; add an event_hooks entry in this parameter list.",
+      "suggested_change": "    * **event_hooks** - *(optional)* A dictionary of event hooks, mapping\n    event names to lists of callables.",
+      "confidence": 0.86,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "AsyncClient.__init__ now accepts event_hooks, but its parameter docstring still omits it; add an event_hooks entry in this parameter list.",
+      "suggested_change": "    * **event_hooks** - *(optional)* A dictionary of event hooks, mapping\n    event names to lists of callables.",
+      "confidence": 0.86,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    }
+  ]
+}

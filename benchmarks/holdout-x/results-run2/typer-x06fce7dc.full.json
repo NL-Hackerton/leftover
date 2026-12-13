@@ -1,0 +1,31 @@
+{
+  "case": "typer-x06fce7dc",
+  "strategy": "full",
+  "intent": "This change makes an empty tuple for a variadic argument (nargs == -1) resolve to None unconditionally, so that not only env vars but also default_map and the parameter default are consulted, instead of only when the parameter has an envvar set.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 430831,
+    "completion_tokens": 288,
+    "seconds": 18.95
+  },
+  "locations": [
+    {
+      "confidence": 0.2,
+      "kind": "tests",
+      "path": "tests/test_core.py",
+      "quote": "    result = runner.invoke(app, [], default_map={\"names\": \"not-a-list\"})\n    assert result.exit_code == 2\n    assert \"Invalid value\" in result.output",
+      "reason": "This test asserts that a default_map value 'not-a-list' for a variadic list option results in an invalid-value error. The diff makes default_map values reachable for variadic arguments even when the parsed tuple is empty, so the behaviour this test pins down should be re-checked and likely extended with a case where the default_map/parameter default is actually used (the intended new behaviour), otherwise the new parser branch is only covered by the envvar tests.",
+      "suggested_change": "Add/extend tests that assert a variadic argument's parameter default (and a list default_map value) is used when no values are passed on the command line, and keep a separate test for the invalid default_map error.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 377,
+      "line_end": 379
+    }
+  ]
+}

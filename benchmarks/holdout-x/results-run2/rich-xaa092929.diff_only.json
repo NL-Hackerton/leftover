@@ -1,0 +1,31 @@
+{
+  "case": "rich-xaa092929",
+  "strategy": "diff_only",
+  "intent": "The change adds a 13.0.1 section to the changelog, so the trailing link definitions must also get a 13.0.1 entry (they currently stop at 13.0.0).",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23064,
+    "completion_tokens": 1846,
+    "seconds": 16.36
+  },
+  "locations": [
+    {
+      "path": "CHANGELOG.md",
+      "quote": "[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "kind": "docs",
+      "reason": "The changelog header now references [13.0.1], but the link reference list at the bottom of the file has no [13.0.1] entry, so the new version heading renders without a link. A [13.0.1] compare link must be added above the [13.0.0] line.",
+      "suggested_change": "[13.0.1]: https://github.com/textualize/rich/compare/v13.0.0...v13.0.1\n[13.0.0]: https://github.com/textualize/rich/compare/v12.6.0...v13.0.0",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1863,
+      "line_end": 1863
+    }
+  ]
+}

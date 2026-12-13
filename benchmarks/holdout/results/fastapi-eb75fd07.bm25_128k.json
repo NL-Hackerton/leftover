@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-eb75fd07",
+  "strategy": "bm25_128k",
+  "intent": "no",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 91071,
+    "completion_tokens": 35866,
+    "seconds": 254.16
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/tutorial/frontend.md",
+      "quote": "**FastAPI** uses this fallback only for `GET` and `HEAD` requests that look like browser navigation. Missing files like JavaScript, CSS, and images still return `404`.",
+      "kind": "docs",
+      "reason": "The diff removes the file-extension check, so a path that looks like a file (e.g. `/assets/missing.js`) now receives the `index.html` fallback whenever the client accepts HTML. The documented guarantee that missing JavaScript/CSS/image files still return 404 is no longer true, and the docs should describe the new Accept-header-based behavior.",
+      "suggested_change": "**FastAPI** uses this fallback only for `GET` and `HEAD` requests that accept HTML (`text/html` or `application/xhtml+xml`). Requests that don't accept HTML, like those for JavaScript, CSS, and images, still return `404`.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 55,
+      "line_end": 55
+    }
+  ]
+}

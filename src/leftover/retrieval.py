@@ -12,6 +12,8 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
+from .pack import PackedFile
+
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]+")
 
 
@@ -74,3 +76,67 @@ class BM25:
                     s += self.idf[t] * f * (self.k1 + 1) / (f + norm)
             scores.append(s)
         return sorted(range(len(scores)), key=scores.__getitem__, reverse=True)[:k]
+
+
+_COMMON = {
+    "self", "return", "import", "from", "none", "true", "false", "class", "def", "async", "await",
+    "with", "else", "elif", "while", "for", "pass", "raise", "yield", "lambda", "assert", "print",
+    "str", "int", "bool", "dict", "list", "tuple", "type", "typing", "optional", "any", "args", "kwargs",
+    "value", "name", "test", "this", "that", "the", "and", "not",
+}
+
+
+def changed_identifiers(diff: str) -> list[str]:
+    """Identifiers on added or removed diff lines, removed ones first (old names are what
+    a forgotten place still uses)."""
+    removed: list[str] = []
+    added: list[str] = []
+    for row in diff.split("\n"):
+        if row.startswith(("+++", "---")) or not row[:1] in ("+", "-"):
+            continue
+        target = removed if row[0] == "-" else added
+        for tok in _TOKEN.findall(row[1:]):
+            if len(tok) >= 4 and tok.lower() not in _COMMON and tok not in target:
+                target.append(tok)
+    return removed + [t for t in added if t not in removed]
+
+
+def grep_context(files: list, diff: str, budget_chars: int = 340_000, window: int = 25, max_files_per_name: int = 40) -> list:
+    """What an agent with grep would read: for each changed identifier, rarest first, the
+    lines around every whole-word occurrence in the repository, until the budget is spent."""
+
+    names = changed_identifiers(diff)
+    owners = {n: [f for f in files if re.search(rf"\b{re.escape(n)}\b", f.text)] for n in names}
+    ranked = sorted((n for n in names if 0 < len(owners[n]) <= max_files_per_name), key=lambda n: len(owners[n]))
+    spans: dict[str, set[int]] = {}
+    by_path = {f.path: f for f in files}
+    used = 0
+    for name in ranked:
+        pattern = re.compile(rf"\b{re.escape(name)}\b")
+        for f in owners[name]:
+            lines = f.text.split("\n")
+            for i, line in enumerate(lines):
+                if not pattern.search(line):
+                    continue
+                new = set(range(max(0, i - window), min(len(lines), i + window + 1))) - spans.get(f.path, set())
+                cost = sum(len(lines[j]) + 1 for j in new)
+                if used + cost > budget_chars:
+                    return _snippets(spans, by_path)
+                spans.setdefault(f.path, set()).update(new)
+                used += cost
+    return _snippets(spans, by_path)
+
+
+def _snippets(spans: dict, by_path: dict) -> list[PackedFile]:
+    out = []
+    for path in sorted(spans):
+        lines = by_path[path].text.split("\n")
+        keep = sorted(spans[path])
+        parts, prev = [], None
+        for j in keep:
+            if prev is not None and j != prev + 1:
+                parts.append("...")
+            parts.append(lines[j])
+            prev = j
+        out.append(PackedFile(path, by_path[path].kind, "\n".join(parts)))
+    return out

@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "diff_only",
+  "intent": "Convert sponsor image URLs to root-relative paths so the sponsors script can build previews; every remaining absolute fastapi.tiangolo.com image URL in the same data file is inconsistent.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 2572,
+    "completion_tokens": 2664,
+    "seconds": 32.67
+  },
+  "locations": [
+    {
+      "path": "docs/en/data/sponsors.yml",
+      "quote": "  #   img: https://fastapi.tiangolo.com/img/sponsors/testdriven.svg",
+      "kind": "config",
+      "reason": "This is the only remaining fastapi.tiangolo.com sponsor image URL in the file. All active entries were converted to /img/sponsors/... paths; when this bronze entry is re-enabled it would reintroduce the absolute URL the change is removing, so it should be converted too (or dropped).",
+      "suggested_change": "  #   img: /img/sponsors/testdriven.svg",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 52,
+      "line_end": 52
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "typer-x5568bab2",
+  "strategy": "bm25",
+  "intent": "fix envvar splitting for multiple options",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 23254,
+    "completion_tokens": 5218,
+    "seconds": 49.53
+  },
+  "locations": [
+    {
+      "path": "tests/test_core.py",
+      "quote": "    assert option.resolve_envvar_value(ctx) is None",
+      "kind": "tests",
+      "reason": "The existing list-envvar test only covers resolve_envvar_value; it should also assert that value_from_envvar splits the value for a multiple TyperOption, otherwise the behavior change has no regression coverage.",
+      "suggested_change": "Extend the test (or add a new one) to assert option.value_from_envvar(ctx) == ('my', 'precious') for envvar='APP_NAME' with multiple=True.",
+      "confidence": 0.78,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 208,
+      "line_end": 208
+    }
+  ]
+}

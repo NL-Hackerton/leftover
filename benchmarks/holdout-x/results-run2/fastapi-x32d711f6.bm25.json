@@ -1,0 +1,31 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 21663,
+    "completion_tokens": 7834,
+    "seconds": 71.31
+  },
+  "locations": [
+    {
+      "path": "scripts/docs.py",
+      "quote": "{% for sponsor in sponsors.keystone -%}\n<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>\n{% endfor %}",
+      "kind": "other",
+      "reason": "`docs/en/data/sponsors.yml` now stores root-relative image paths (`/img/sponsors/...`) so docs previews resolve images against the preview deployment. But `index_sponsors_template` (used by `generate_readme_content`) renders `sponsor.img` verbatim into the GitHub README, where root-relative paths like `/img/sponsors/...` resolve against github.com and break. The template (keystone, gold and silver loops) or the render step must prefix the site base URL, e.g. `https://fastapi.tiangolo.com{{ sponsor.img }}`, to keep README images working while the docs site uses relative paths.",
+      "suggested_change": "<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"https://fastapi.tiangolo.com{{ sponsor.img }}\"></a>",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 313,
+      "line_end": 315
+    }
+  ]
+}

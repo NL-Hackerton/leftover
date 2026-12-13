@@ -1,0 +1,73 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "bm25_128k",
+  "intent": "Find locations that must also change for the status-code helper change to be consistent.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 3,
+    "prompt_tokens": 98728,
+    "completion_tokens": 21593,
+    "seconds": 218.26
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_error(self) -> bool:\n        return codes.is_error(self.status_code)\n\n    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers",
+      "kind": "sibling_implementation",
+      "reason": "The diff makes codes.is_redirect a pure 3xx range check and switches Client/AsyncClient redirect handling to response.has_redirect_location. Response therefore needs the is_informational / is_success / is_client_error / is_server_error properties (asserted by the new tests), a has_redirect_location property, and is_redirect reduced to the status-code check.",
+      "suggested_change": "Add the is_* properties mirroring codes, and has_redirect_location = self.is_redirect and \"location\" in self.headers; make is_redirect return codes.is_redirect(self.status_code).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1402,
+      "line_end": 1408
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        message = (\n            \"{0.status_code} {error_type}: {0.reason_phrase} for url: {0.url}\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )",
+      "kind": "sibling_implementation",
+      "reason": "The added tests expect the new format \"{error_type} '{status} {reason}' for url '{url}'\" (plus a 'Redirect location:' line for redirects), so the format string used by raise_for_status must be rewritten.",
+      "suggested_change": "Replace with a format string matching the new expected messages, e.g. \"{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\\nFor more information check: https://httpstatuses.com/{0.status_code}\".",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1414,
+      "line_end": 1417
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        if codes.is_client_error(self.status_code):\n            message = message.format(self, error_type=\"Client Error\")\n            raise HTTPStatusError(message, request=request, response=self)\n        elif codes.is_server_error(self.status_code):",
+      "kind": "sibling_implementation",
+      "reason": "The new tests require raise_for_status to return quietly for 2xx and to raise for 1xx and 3xx as well, with error types 'Informational response', 'Redirect response', 'Client error' and 'Server error' selected from the status class.",
+      "suggested_change": "Return early when self.is_success, then derive error_type from status_code // 100 (with 'Invalid status code' fallback) and raise HTTPStatusError with the formatted message.",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1426,
+      "line_end": 1429
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404",
+      "kind": "docs",
+      "reason": "This documented exception output reflects the old raise_for_status message format, which the change replaces with \"Client error '404 Not Found' for url '...'\".",
+      "suggested_change": "Update the shown traceback message to the new format.",
+      "confidence": 0.6,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 290,
+      "line_end": 290
+    }
+  ]
+}

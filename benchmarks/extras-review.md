@@ -1,6 +1,6 @@
 # Review of verified suggestions outside the ground truth
 
-The benchmarks count a suggestion as correct only when it overlaps a ground-truth hunk. Whole-repository runs made 96 verified suggestions that do not; 24 of them (random sample, seed 5) were reviewed against the change and the repository. Labels:
+The benchmarks count a suggestion as correct only when it overlaps a ground-truth hunk. Whole-repository runs made 99 verified suggestions that do not; 24 of them were reviewed against the change and the repository (random sample, seed 5, drawn before one re-run case added 3 more). Labels:
 
 - **valid**: the change really should touch this place too (the maintainers did not, or did it in a commit outside the ground truth, such as a changelog entry);
 - **optional**: a reasonable improvement, not required;

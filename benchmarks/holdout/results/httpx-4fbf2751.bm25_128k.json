@@ -1,0 +1,59 @@
+{
+  "case": "httpx-4fbf2751",
+  "strategy": "bm25_128k",
+  "intent": "no",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 96605,
+    "completion_tokens": 14779,
+    "seconds": 188.76
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "            self._prepare({})",
+      "kind": "call_site",
+      "reason": "The stream branch still auto-populates request headers via `_prepare({})`, contradicting the new comment that `stream=...` should not include any auto-populated headers. Remove this call so the stream branch only assigns `self.stream`.",
+      "suggested_change": "Remove `self._prepare({})` from the `stream is not None` branch.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1114,
+      "line_end": 1114
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_request(content, data, files, json)\n            self._prepare(headers)\n            self.stream = stream\n            # Load the request body, except for streaming content.\n            if isinstance(stream, ByteStream):",
+      "kind": "other",
+      "reason": "This is the old `else` branch left behind after the constructor was restructured. It duplicates the new `if stream is None` branch and leaves two `else` clauses on the same `if`, so it must be removed.",
+      "suggested_change": "Delete the trailing old `else` block, including its body through `self.read()`.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1115,
+      "line_end": 1120
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        else:\n            headers, stream = encode_response(content, text, html, json)\n            self._prepare(headers)\n            self.stream = stream\n            if isinstance(stream, ByteStream):\n                # Load the response body, except for streaming content.",
+      "kind": "other",
+      "reason": "The old `else` branch remains after the new `if stream is None` branch was inserted, producing a duplicate `else` and re-running response encoding/header preparation for stream-based responses. It must be removed.",
+      "suggested_change": "Delete the trailing old `else` block, including its body through `self.read()`.",
+      "confidence": 0.95,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1246,
+      "line_end": 1251
+    }
+  ]
+}

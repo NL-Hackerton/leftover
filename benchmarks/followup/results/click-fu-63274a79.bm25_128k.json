@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "bm25_128k",
+  "intent": "Add the public click.get_pager_file() context manager and refactor the pager internals (context-manager pager implementations plus MaybeStripAnsi) so callers can write to a pager file-like object while ANSI handling stays consistent.",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 102867,
+    "completion_tokens": 31690,
+    "seconds": 744.08
+  },
+  "locations": [
+    {
+      "path": "tests/test_utils.py",
+      "quote": "def test_echo_via_pager(monkeypatch, capfd, pager_cmd, test, tmp_path):",
+      "kind": "tests",
+      "reason": "The new public get_pager_file API and the pager refactor (MaybeStripAnsi, _pipepager/_tempfilepager/_nullpager context managers) have no test coverage. Extend the existing pager test area to exercise writing through get_pager_file, ANSI stripping/color behavior, and the fallback streams.",
+      "suggested_change": "Add a companion pager-file test alongside the existing echo_via_pager test, covering color=True/False and the stdout fallback.",
+      "confidence": 0.7,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 411,
+      "line_end": 411
+    }
+  ]
+}

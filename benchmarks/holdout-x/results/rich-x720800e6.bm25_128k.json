@@ -1,0 +1,31 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "bm25_128k",
+  "intent": "The change advertises a fix for a Text.expand_tab assertion error but only bumps the version and changelog; the actual Text tab-expansion code is unchanged.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 81218,
+    "completion_tokens": 21519,
+    "seconds": 380.71
+  },
+  "locations": [
+    {
+      "path": "rich/text.py",
+      "quote": "assert tab_size is not None",
+      "kind": "sibling_implementation",
+      "reason": "Text.expand_tabs() resolves tab_size from Text.tab_size, which defaults to None since 13.5.0. When both are None the assertion fires; the fix described in the changelog must land here (fall back to 8 or to Console.tab_size) rather than only in the release metadata.",
+      "suggested_change": "Replace the assertion with a fallback such as `tab_size = tab_size or 8` (or pass the console's tab size from the render path).",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 822,
+      "line_end": 822
+    }
+  ]
+}

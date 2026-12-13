@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "bm25_128k",
+  "intent": "Find every other location that must also change for this change to be complete and consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 111168,
+    "completion_tokens": 36293,
+    "seconds": 703.65
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/pathlib.py",
+      "quote": "                    parent_module = ModuleType(\n                        module_name,\n                        doc=\"Empty module created by pytest's importmode=importlib.\",\n                    )",
+      "kind": "sibling_implementation",
+      "reason": "This placeholder is stored under `parent_module_name`, so it must be created with `ModuleType(parent_module_name, ...)`. Using `module_name` gives the intermediate module the child's `__name__`, which breaks module identity and relative-import/attribute traversal for importlib mode.",
+      "suggested_change": "Replace the placeholder's `module_name` argument with `parent_module_name`.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 814,
+      "line_end": 817
+    }
+  ]
+}

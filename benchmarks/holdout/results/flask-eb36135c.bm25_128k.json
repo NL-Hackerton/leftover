@@ -1,0 +1,45 @@
+{
+  "case": "flask-eb36135c",
+  "strategy": "bm25_128k",
+  "intent": "Find every location in the current repository that must also change for this change to be complete and consistent.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 95543,
+    "completion_tokens": 18617,
+    "seconds": 144.66
+  },
+  "locations": [
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "    def endpoint(self, endpoint: str) -> t.Callable:",
+      "kind": "sibling_implementation",
+      "reason": "The change adds @setupmethod to Scaffold.route so that setup calls after a blueprint is registered are guarded. Scaffold.endpoint is the remaining setup method in the same class that mutates self.view_functions but still lacks @setupmethod, so bp.endpoint(...) after registration is silently ignored.",
+      "suggested_change": "Add @setupmethod above the endpoint method.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 514
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:",
+      "kind": "sibling_implementation",
+      "reason": "This is the Blueprint counterpart of Flask.register_blueprint, which is decorated with @setupmethod. It mutates self._blueprints, which is only consumed while Blueprint.register runs, but it neither goes through record() (the path that now warns after registration) nor has the setup guard, so calling it after the blueprint was registered is silently ignored.",
+      "suggested_change": "Add @setupmethod above register_blueprint (or route it through record() so the post-registration warning applies).",
+      "confidence": 0.5,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 254,
+      "line_end": 254
+    }
+  ]
+}

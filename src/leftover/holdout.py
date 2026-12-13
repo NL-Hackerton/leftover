@@ -37,7 +37,7 @@ from .pr import (
     parse_json,
     verify_locations,
 )
-from .retrieval import BM25, chunk_file, terms
+from .retrieval import BM25, chunk_file, grep_context, terms
 
 SKIP_MESSAGE = re.compile(
     r"\b(release|bump|version|typo|format\w*|lint\w*|black|isort|pre-commit|revert|merge|ci|deps?|dependenc\w+|dependabot|"
@@ -258,6 +258,10 @@ def context_pack(strategy: str, full: Pack, case: dict, chunk_chars: int = 4000)
         sub = Pack(root=full.root)
         sub.files = [files[p] for p in sorted(touched) if p in files]
         return sub
+    if strategy == "grep":
+        sub = Pack(root=full.root)
+        sub.files = grep_context(full.files, case["diff"])
+        return sub
     chunks = []
     for f in full.files:
         chunks += chunk_file(f.path, f.kind, f.text, chunk_chars)
@@ -426,6 +430,7 @@ STRATEGY_LABELS = {
     "diff_only": "Diff + touched files only",
     "bm25": "Diff + BM25 top-24 chunks",
     "bm25_128k": "Diff + BM25 top-100 chunks",
+    "grep": "Diff + grep of changed identifiers",
 }
 
 

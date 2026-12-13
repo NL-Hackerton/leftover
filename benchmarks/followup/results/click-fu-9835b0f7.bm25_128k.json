@@ -1,0 +1,59 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "bm25_128k",
+  "intent": "The pager stream refactor replaced the TextIOWrapper-based MaybeStripAnsi with _PagerWriter and made every pager backend yield a text stream. These test references still describe or support the removed binary/TextIOWrapper design.",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 105296,
+    "completion_tokens": 25738,
+    "seconds": 488.07
+  },
+  "locations": [
+    {
+      "path": "tests/test_termui.py",
+      "quote": "def test_get_pager_file_with_real_pager_binary_stream(\n    monkeypatch, capfd, writer, color, expected\n):\n    \"\"\"A real pager should exercise the BinaryIO branch.\"\"\"",
+      "kind": "tests",
+      "reason": "The BinaryIO branch no longer exists: _pipepager now yields subprocess's text stdin. The test name and docstring should be updated to describe the text stream path.",
+      "suggested_change": "Rename the test to describe the text stream and update the docstring accordingly.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 726,
+      "line_end": 729
+    },
+    {
+      "path": "tests/test_termui.py",
+      "quote": "    # Drop the wrapper reference and force finalization: the old bug closed the\n    # borrowed buffer when the TextIOWrapper built by get_pager_file was\n    # garbage-collected.",
+      "kind": "tests",
+      "reason": "get_pager_file no longer builds a TextIOWrapper; it yields a _PagerWriter. The comment refers to an implementation that this change removed.",
+      "suggested_change": "Update the comment to name _PagerWriter instead of TextIOWrapper.",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 863,
+      "line_end": 865
+    },
+    {
+      "path": "tests/test_termui.py",
+      "quote": "        def __init__(self):\n            super().__init__()\n            self.color = None",
+      "kind": "tests",
+      "reason": "ANSI color handling now lives in _PagerWriter, so RecordingStream's color attribute is no longer consulted. The same dead attribute was removed from FlushableTextStream in this change.",
+      "suggested_change": "Remove the unused self.color attribute from RecordingStream.",
+      "confidence": 0.75,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 769,
+      "line_end": 771
+    }
+  ]
+}

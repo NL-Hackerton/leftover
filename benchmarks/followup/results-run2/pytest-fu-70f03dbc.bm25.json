@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "bm25",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 26644,
+    "completion_tokens": 18027,
+    "seconds": 204.13
+  },
+  "locations": [
+    {
+      "path": "doc/en/how-to/skipping.rst",
+      "quote": "Then the test will be reported as a regular failure if it fails with an\nexception not mentioned in ``raises``.",
+      "kind": "docs",
+      "reason": "The updated pytest.mark.xfail reference now documents that subclasses of the classes passed in ``raises`` also match. This tutorial sentence still implies exact matches only, so it contradicts the reference and would mislead users whose test raises a subclass.",
+      "suggested_change": "Reword to say the test is reported as a failure only if the exception does not match any of the classes in ``raises`` (subclasses count as matches).",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 309
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "diff_only",
+  "intent": "Requests from transport API (#1293) lets URL and Request accept raw URL tuples and byte methods, but the URL constructor's TypeError message still claims only str or httpx.URL are valid inputs.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 11398,
+    "completion_tokens": 5268,
+    "seconds": 99.26
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "f\"Invalid type for url.  Expected str or httpx.URL, got {type(url)}\"",
+      "kind": "types",
+      "reason": "URL.__init__ now accepts a RawURL tuple, so this error message is stale and must mention tuple/RawURL input.",
+      "suggested_change": "f\"Invalid type for url.  Expected str, tuple or httpx.URL, got {type(url)}\"",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 89,
+      "line_end": 89
+    }
+  ]
+}

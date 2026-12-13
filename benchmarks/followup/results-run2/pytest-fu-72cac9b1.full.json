@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "full",
+  "intent": "deprecate configuring hook specs/impls with legacy marks or attributes, warning whenever they are used",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 985382,
+    "completion_tokens": 44639,
+    "seconds": 459.33
+  },
+  "locations": [
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "reason": "The new 'Configuring hook specs/impls using markers' section was inserted directly below this label, so the label now points at the hook-markers section instead of the py.path.local hooks section. The existing :ref:`... <legacy-path-hooks-deprecated>` in doc/en/changelog.rst (7.0.0rc1 notes) and the new changelog/4562.deprecation.rst reference therefore resolve to the wrong section. Give the new section its own label (the warning message already links to #configuring-hook-specs-impls-using-markers) and leave this label on the py.path hooks section.",
+      "suggested_change": "Add a distinct label such as '.. _hookmarkers-deprecated:' before the new section and keep 'legacy-path-hooks-deprecated' attached to the py.path.local hooks section.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79
+    },
+    {
+      "confidence": 0.6,
+      "kind": "config",
+      "path": "testing/plugins_integration/pytest.ini",
+      "quote": "filterwarnings =\n    error::pytest.PytestWarning\n    ignore:.*.fspath is deprecated and will be replaced by .*.path.*:pytest.PytestDeprecationWarning",
+      "reason": "The new HOOK_LEGACY_MARKING warning is a PytestDeprecationWarning, i.e. a PytestWarning. This integration project promotes every PytestWarning to an error, and it runs exactly the third-party plugins that are most likely to still configure hooks via marks/attributes. Unless the offending plugin pins are updated, the 'plugins' tox environment will fail at plugin registration; an ignore for the new warning (as added to the main pyproject.toml) is required here too.",
+      "suggested_change": "Add an ignore filter for the hook legacy-marking deprecation (or bump the offending plugin versions).",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 4,
+      "line_end": 6
+    }
+  ]
+}

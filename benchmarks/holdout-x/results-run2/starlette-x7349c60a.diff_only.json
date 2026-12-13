@@ -1,0 +1,16 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "diff_only",
+  "intent": "Find repository locations that must also change for the exceptiongroup import fix, excluding what the diff already changed.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 4716,
+    "completion_tokens": 17967,
+    "seconds": 332.8
+  },
+  "locations": []
+}

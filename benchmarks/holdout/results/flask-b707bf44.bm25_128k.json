@@ -1,0 +1,45 @@
+{
+  "case": "flask-b707bf44",
+  "strategy": "bm25_128k",
+  "intent": "Preserve the HttpOnly flag when deleting the session cookie",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 93044,
+    "completion_tokens": 8386,
+    "seconds": 158.31
+  },
+  "locations": [
+    {
+      "path": "src/flask/sessions.py",
+      "quote": "name, domain=domain, path=path, secure=secure, samesite=samesite",
+      "kind": "call_site",
+      "reason": "The session cookie is deleted without the httponly flag, so the HttpOnly attribute is not preserved when removing the cookie. The value must come from self.get_cookie_httponly(app) and be passed as httponly=httponly to response.delete_cookie, matching the set_cookie path.",
+      "suggested_change": "name, domain=domain, path=path, secure=secure, samesite=samesite, httponly=httponly",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 392,
+      "line_end": 392
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "quote": "expires=expires,\n            httponly=httponly,",
+      "kind": "docs",
+      "reason": "The diff removed the `httponly = self.get_cookie_httponly(app)` assignment, but this set_cookie call still references httponly, so it is now undefined and raises NameError. Restore the assignment before the empty-session deletion block so both delete_cookie and set_cookie can use it.",
+      "suggested_change": "Restore `httponly = self.get_cookie_httponly(app)` before the `if not session:` block.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 409,
+      "line_end": 410
+    }
+  ]
+}

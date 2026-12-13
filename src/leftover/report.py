@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
@@ -149,28 +150,43 @@ def write_reports(result, out: Path, source_url: str | None = None) -> list[Path
     return paths
 
 
-def leftover_markdown(result) -> str:
-    """A pull-request comment: what the change does and what it still has to touch."""
+def _plain(text: str) -> str:
+    """Model-written prose for a PR comment: no @mentions, no Markdown links or images."""
+    text = " ".join(str(text).split())
+    return text.replace("@", "@\u200b").replace("](", "]\u200b(").replace("<", "&lt;")
+
+
+def _fence(text: str) -> list[str]:
+    """Wrap text in a code fence longer than any backtick run inside it."""
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return [f"  {fence}", *(f"  {row}" for row in text.split("\n")), f"  {fence}"]
+
+
+def leftover_markdown(result, source_url: str | None = None) -> str:
+    """A pull-request comment: what the change does and what it still has to touch.
+
+    The quoted code is the file's own text at the verified lines. With ``source_url``
+    (e.g. ``https://github.com/org/repo/blob/<sha>``) every location links to those lines.
+    """
     verified = [loc for loc in result.locations if loc["status"] == "verified"]
     tokens = (result.usage or {}).get("prompt_tokens")
-    lines = [
-        "### Leftover: places this change still has to touch",
-        "",
-        f"Intent: {result.intent}",
-        "",
-        f"Read the whole repository with the change in one SubQ Savant request ({tokens:,} tokens, {result.seconds:.0f}s)."
-        if isinstance(tokens, int) else "No request was sent.",
-        "",
-    ]
+    if result.request_id is None and not tokens:
+        summary = "No request was sent."
+    elif isinstance(tokens, int):
+        summary = f"Read the whole repository with the change in one SubQ Savant request ({tokens:,} tokens, {result.seconds:.0f}s)."
+    else:
+        summary = "Read the whole repository with the change in one SubQ Savant request."
+    lines = ["<!-- leftover -->", "### Leftover: places this change still has to touch", "", f"Intent: {_plain(result.intent)}", "", summary, ""]
     if not verified:
         lines.append("No verified leftovers.")
     for loc in verified:
+        where = f"{loc['path']}:{loc['line_start']}"
+        label = f"[`{where}`]({source_url.rstrip('/')}/{loc['path']}#L{loc['line_start']}-L{loc['line_end']})" if source_url else f"`{where}`"
         lines += [
-            f"- **`{loc['path']}:{loc['line_start']}`** ({loc['kind']}) {loc['reason']}",
-            "  ```",
-            *(f"  {row}" for row in loc["quote"].strip().split("\n")),
-            "  ```",
-            f"  Suggested: {loc['suggested_change']}",
+            f"- **{label}** ({loc['kind']}) {_plain(loc['reason'])}",
+            *_fence(loc.get("text", loc["quote"]).rstrip()),
+            f"  Suggested: {_plain(loc['suggested_change'])}",
         ]
     dropped = len(result.locations) - len(verified)
     if dropped:
@@ -202,7 +218,7 @@ def leftover_html(result) -> str:
     cards = "".join(
         f"""<section class="f"><h2>{esc(loc['path'])}:{loc['line_start']}</h2>
 <span class="tag verified">{esc(loc['kind'])}</span>
-<div class="side"><div class="h">Current text</div><pre>{esc(loc['quote'].strip())}</pre></div>
+<div class="side"><div class="h">Current text</div><pre>{esc(loc.get('text', loc['quote']).rstrip())}</pre></div>
 <p class="why">{esc(loc['reason'])}</p><p class="fix">Suggested: {esc(loc['suggested_change'])}</p></section>"""
         for loc in verified
     )
@@ -214,9 +230,10 @@ def leftover_html(result) -> str:
 {cards}</main></body></html>"""
 
 
-def write_leftover_reports(result, out: Path) -> list[Path]:
-    paths = [out / "leftover.md", out / "leftover.html", out / "leftover.sarif"]
-    paths[0].write_text(leftover_markdown(result), encoding="utf-8")
+def write_leftover_reports(result, out: Path, source_url: str | None = None) -> list[Path]:
+    paths = [out / "leftover.md", out / "leftover.html", out / "leftover.sarif", out / "leftover.json"]
+    paths[0].write_text(leftover_markdown(result, source_url), encoding="utf-8")
     paths[1].write_text(leftover_html(result), encoding="utf-8")
     paths[2].write_text(json.dumps(leftover_sarif(result), indent=2), encoding="utf-8")
+    paths[3].write_text(json.dumps(result.to_json(), indent=2), encoding="utf-8")
     return paths

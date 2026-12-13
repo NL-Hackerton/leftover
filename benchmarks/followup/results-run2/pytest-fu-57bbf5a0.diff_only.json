@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "diff_only",
+  "intent": "complete",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 16368,
+    "completion_tokens": 5991,
+    "seconds": 47.64
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "If 'var' is set True also return the names of the variable and\n        keyword arguments when present.",
+      "kind": "docs",
+      "reason": "Code.getargs now also returns keyword-only arguments when var=True, but its docstring still mentions only variable and keyword arguments. It should mention keyword-only arguments too.",
+      "suggested_change": "Mention keyword-only arguments in addition to *args and **kwargs.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 117,
+      "line_end": 118
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "If 'var' is set True, also include the variable and keyword arguments\n        when present.",
+      "kind": "docs",
+      "reason": "Frame.getargs delegates to Code.getargs, so its documented var=True behavior is also now extended to keyword-only arguments. The docstring should reflect that.",
+      "suggested_change": "Mention keyword-only arguments in addition to *args and **kwargs.",
+      "confidence": 0.78,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 180,
+      "line_end": 181
+    }
+  ]
+}

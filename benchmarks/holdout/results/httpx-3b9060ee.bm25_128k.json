@@ -1,0 +1,31 @@
+{
+  "case": "httpx-3b9060ee",
+  "strategy": "bm25_128k",
+  "intent": "Fix environment proxies (#2741)",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 100130,
+    "completion_tokens": 9227,
+    "seconds": 106.49
+  },
+  "locations": [
+    {
+      "path": "tests/test_utils.py",
+      "quote": "        ({\"no_proxy\": \".github.com\"}, {\"all://*.github.com\": None}),",
+      "kind": "tests",
+      "reason": "The new `if \"://\" in hostname` branch is not covered by the `get_environment_proxies` parametrization; add a NO_PROXY fully-qualified URL case here to lock in the fix.",
+      "suggested_change": "Add a case such as `({\"no_proxy\": \"http://127.0.0.1\"}, {\"http://127.0.0.1\": None}),` to the parametrization.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 199,
+      "line_end": 199
+    }
+  ]
+}

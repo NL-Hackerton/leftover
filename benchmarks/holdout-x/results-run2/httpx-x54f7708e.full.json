@@ -1,0 +1,87 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "full",
+  "intent": "The change adds client-level event hooks, but several public API surfaces and the new property's test coverage were not updated.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 5,
+    "verified": 5,
+    "matching": 1,
+    "prompt_tokens": 148760,
+    "completion_tokens": 9258,
+    "seconds": 125.42
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.\n",
+      "kind": "docs",
+      "reason": "The new `event_hooks` argument is missing from the `Client` docstring parameter list, so the generated API reference will not document it.",
+      "suggested_change": "Add a `**event_hooks**` parameter entry after `max_redirects`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.\n",
+      "kind": "docs",
+      "reason": "The new `event_hooks` argument is missing from the `AsyncClient` docstring parameter list, so the generated API reference will not document it.",
+      "suggested_change": "Add a `**event_hooks**` parameter entry after `max_redirects`.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529
+    },
+    {
+      "path": "docs/api.md",
+      "quote": "    :members: headers cookies params auth request get head options post put patch delete stream build_request send close",
+      "kind": "docs",
+      "reason": "`event_hooks` is a new public client property and should be included in the `Client` API reference member list.",
+      "suggested_change": "Add `event_hooks` to the listed members.",
+      "confidence": 0.85,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 42,
+      "line_end": 42
+    },
+    {
+      "path": "docs/api.md",
+      "quote": "    :members: headers cookies params auth request get head options post put patch delete stream build_request send aclose",
+      "kind": "docs",
+      "reason": "`event_hooks` is a new public client property and should be included in the `AsyncClient` API reference member list.",
+      "suggested_change": "Add `event_hooks` to the listed members.",
+      "confidence": 0.85,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 48
+    },
+    {
+      "path": "tests/client/test_properties.py",
+      "quote": "    assert client.timeout.pool == expected_timeout",
+      "kind": "tests",
+      "reason": "The new `event_hooks` property getter/setter has no test coverage; add a property test alongside the existing client property tests to keep the 100% coverage requirement.",
+      "suggested_change": "Add tests for reading and assigning `client.event_hooks`.",
+      "confidence": 0.8,
+      "id": "L005",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 51
+    }
+  ]
+}

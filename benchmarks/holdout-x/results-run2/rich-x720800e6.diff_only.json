@@ -1,0 +1,27 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "diff_only",
+  "intent": "The change is a release bump to 13.5.2, updating CHANGELOG.md and pyproject.toml. The runtime package version must be bumped alongside the packaging metadata.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 21964,
+    "completion_tokens": 5339,
+    "seconds": 112.16
+  },
+  "locations": [
+    {
+      "path": "rich/__init__.py",
+      "quote": "__version__ = \"13.5.1\"",
+      "kind": "other",
+      "reason": "The project exposes its version at runtime via rich.__version__. Bumping pyproject.toml to 13.5.2 without updating this string leaves the installed package reporting 13.5.1.",
+      "suggested_change": "__version__ = \"13.5.2\"",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

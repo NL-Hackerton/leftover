@@ -1,0 +1,31 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "full",
+  "intent": "Add a public, file-like pager API (`click.get_pager_file`) by refactoring the internal pager into context managers, updating docs and exports.",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 290600,
+    "completion_tokens": 23360,
+    "seconds": 289.76
+  },
+  "locations": [
+    {
+      "confidence": 0.45,
+      "kind": "tests",
+      "path": "tests/test_utils.py",
+      "quote": "def test_echo_via_pager(monkeypatch, capfd, pager_cmd, test, tmp_path):",
+      "reason": "The pager test suite here only exercises `echo_via_pager`. A new public `get_pager_file` (and the reworked `_pager_contextmanager`/`MaybeStripAnsi`) has no direct test covering the yielded writable file, flushing, color stripping, or the null/pipe/tempfile fallbacks. A companion pager test belongs next to this one.",
+      "suggested_change": "Add a `get_pager_file` test alongside `test_echo_via_pager`.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 411,
+      "line_end": 411
+    }
+  ]
+}

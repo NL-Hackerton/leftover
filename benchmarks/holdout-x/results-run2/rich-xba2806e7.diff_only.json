@@ -1,0 +1,16 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "diff_only",
+  "intent": "The diff makes Text.wrap skip rstrip_end, justification and truncation when no_wrap is true, so soft_wrap no longer strips trailing whitespace. I checked the other no_wrap/soft_wrap touchpoints in the shown file (Text.__rich_console__, pick_bool, expand_tabs, split, divide) and found no additional location that must change for this intent.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 11803,
+    "completion_tokens": 9303,
+    "seconds": 74.2
+  },
+  "locations": []
+}

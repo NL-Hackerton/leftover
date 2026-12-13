@@ -1,0 +1,31 @@
+{
+  "case": "starlette-a59397db",
+  "strategy": "bm25_128k",
+  "intent": "...",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 92220,
+    "completion_tokens": 1219,
+    "seconds": 23.34
+  },
+  "locations": [
+    {
+      "path": "starlette/config.py",
+      "quote": "    def __init__(\n        self,\n        env_file: str | Path | None = None,\n        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n    ) -> None:",
+      "kind": "other",
+      "reason": "The diff makes __init__ call self._read_file(env_file, encoding), but `encoding` is never added as a parameter of Config.__init__. The constructor signature must declare `encoding: str = \"utf-8\"` (and presumably store/pass it), otherwise Config(...) raises NameError and the new test's `Config(path, encoding=\"utf-8\")` fails with TypeError.",
+      "suggested_change": "Add `encoding: str = \"utf-8\"` to the signature.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 50,
+      "line_end": 55
+    }
+  ]
+}

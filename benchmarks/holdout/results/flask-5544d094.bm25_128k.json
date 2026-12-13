@@ -1,0 +1,45 @@
+{
+  "case": "flask-5544d094",
+  "strategy": "bm25_128k",
+  "intent": "The diff removes the only use of `_app_ctx_stack` in this test, so its import is now unused and will fail lint.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 93949,
+    "completion_tokens": 20641,
+    "seconds": 228.43
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "from flask import _app_ctx_stack",
+      "kind": "tests",
+      "reason": "The changed test no longer references `_app_ctx_stack`; this import is now unused and must be removed (flake8 F401).",
+      "suggested_change": "Remove the unused `from flask import _app_ctx_stack` import.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 16,
+      "line_end": 16
+    },
+    {
+      "path": "CHANGES.rst",
+      "quote": "Version 2.2.0\n-------------\n\nUnreleased",
+      "kind": "docs",
+      "reason": "This restores user-visible CLI behavior and changes the warning text; Flask records such changes in the unreleased 2.2.0 changelog.",
+      "suggested_change": "Add a 2.2.0 entry noting that app.run() is ignored when invoked from the flask CLI.",
+      "confidence": 0.4,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 6
+    }
+  ]
+}

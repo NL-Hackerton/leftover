@@ -1,0 +1,16 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "diff_only",
+  "intent": "The shown hunks of the change are fully consistent with the repository state: the new Line.contains_unsplittable_type_ignore helper is defined and used in split_line, is_type_comment's new suffix parameter is backwards-compatible with all call sites, and the test data files (comments6.py, comments7.py, expression.py) match the diff's additions. I found no remaining location that the diff forgot.",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 44272,
+    "completion_tokens": 52016,
+    "seconds": 754.99
+  },
+  "locations": []
+}

@@ -1,0 +1,31 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "full",
+  "intent": "The transport API hands implementations the method as bytes and the URL as a raw (scheme, host, port, path) tuple. `Request` now accepts both forms directly, but the test transport still manually decodes and reassembles them into a string. It should use the new API, which also covers the newly added code paths required for the 100% coverage gate.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 146973,
+    "completion_tokens": 17346,
+    "seconds": 176.79
+  },
+  "locations": [
+    {
+      "confidence": 0.6,
+      "kind": "tests",
+      "path": "tests/utils.py",
+      "quote": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\",\n            headers=request_headers,\n            content=content,\n        )",
+      "reason": "MockTransport is exactly a transport implementation converting the transport API arguments into an httpx.Request. Since Request now accepts a bytes method and a RawURL tuple, this should become `method=method, url=url` (and the manual unpacking above it removed), which also exercises the new branches.",
+      "suggested_change": "        request = httpx.Request(\n            method=method,\n            url=url,\n            headers=request_headers,\n            content=content,\n        )",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 56,
+      "line_end": 61
+    }
+  ]
+}

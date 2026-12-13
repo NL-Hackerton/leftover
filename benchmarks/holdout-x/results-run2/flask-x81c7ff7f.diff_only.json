@@ -1,0 +1,41 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "diff_only",
+  "intent": "Find locations that still expect absolute redirect Location headers.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23102,
+    "completion_tokens": 6509,
+    "seconds": 116.43
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/auth/login\"",
+      "kind": "tests",
+      "reason": "This is the auth-test sibling of the tutorial blog tests and docs snippets updated by the diff. It still asserts the old absolute redirect URL for the register redirect, so it will fail once Location headers remain relative.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "unverified"
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "The login redirect assertion still expects an absolute URL. The docs version of this same test was changed to expect \"/\", so the runnable example test must be updated consistently.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45
+    }
+  ]
+}

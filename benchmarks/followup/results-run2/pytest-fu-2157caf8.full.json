@@ -1,0 +1,31 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "full",
+  "intent": "no locations",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 1035190,
+    "completion_tokens": 9419,
+    "seconds": 117.29
+  },
+  "locations": [
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "doc/en/explanation/goodpractices.rst",
+      "quote": "With ``--import-mode=importlib`` things are less convoluted because\n    pytest doesn't need to change ``sys.path`` or ``sys.modules``, making things\n    much less surprising.",
+      "reason": "The change's whole point is that importlib mode now inserts imported test modules into sys.modules (to support dataclasses/pickle), so this note claiming sys.modules is not changed is now incorrect and contradicts the other note in this same file which the diff updates to only mention sys.path.",
+      "suggested_change": "Drop the ``sys.modules`` mention, e.g. \"because pytest doesn't need to change ``sys.path``\".",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 212,
+      "line_end": 214
+    }
+  ]
+}

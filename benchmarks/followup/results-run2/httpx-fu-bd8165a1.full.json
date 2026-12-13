@@ -1,0 +1,59 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "full",
+  "intent": "Fix #1146 Set default allow_redirects to true",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 138889,
+    "completion_tokens": 2675,
+    "seconds": 27.86
+  },
+  "locations": [
+    {
+      "confidence": 0.95,
+      "kind": "docs",
+      "path": "httpx/_api.py",
+      "quote": "The\n    `HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "reason": "The HEAD helper's docstring still documents the old allow_redirects=False default, which this change reverses.",
+      "suggested_change": "Remove the note that HEAD differs, or state that allow_redirects defaults to True like the other methods.",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 238,
+      "line_end": 240
+    },
+    {
+      "confidence": 0.9,
+      "kind": "docs",
+      "path": "docs/quickstart.md",
+      "quote": "By default, HTTPX will follow redirects for anything except `HEAD` requests.",
+      "reason": "The documented HEAD exception no longer holds now that HEAD defaults to following redirects.",
+      "suggested_change": "Update the sentence to say HTTPX follows redirects by default for all methods, including HEAD.",
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393
+    },
+    {
+      "confidence": 0.85,
+      "kind": "docs",
+      "path": "docs/quickstart.md",
+      "quote": "If you\u2019re making a `HEAD` request, you can use this to enable redirection:",
+      "reason": "This section exists only because HEAD previously did not follow redirects by default; with the new default the guidance and its example are stale.",
+      "suggested_change": "Remove this HEAD-specific section or update it to describe disabling redirects with allow_redirects=False.",
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 421
+    }
+  ]
+}

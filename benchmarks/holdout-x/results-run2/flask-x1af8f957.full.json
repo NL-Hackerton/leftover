@@ -1,0 +1,31 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "full",
+  "intent": "Fix the zero-argument super() call inside the list comprehension in SeparatedPathType.convert, which raises RuntimeError in Python 3 because the comprehension is a separate scope.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 277703,
+    "completion_tokens": 1251,
+    "seconds": 22.73
+  },
+  "locations": [
+    {
+      "confidence": 0.98,
+      "kind": "call_site",
+      "path": "src/flask/cli.py",
+      "quote": "        return [super().convert(item, param, ctx) for item in items]",
+      "reason": "This is the actual bug the diff's test and changelog entry describe: zero-argument super() cannot be used inside a comprehension. Bind the method first (e.g. `super_convert = super().convert`) and call that in the comprehension. The diff adds only the test and changelog entry, not this fix.",
+      "suggested_change": "        super_convert = super().convert\n        return [super_convert(item, param, ctx) for item in items]",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 861,
+      "line_end": 861
+    }
+  ]
+}

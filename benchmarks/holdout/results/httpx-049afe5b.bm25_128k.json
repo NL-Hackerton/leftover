@@ -1,0 +1,31 @@
+{
+  "case": "httpx-049afe5b",
+  "strategy": "bm25_128k",
+  "intent": "review",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 97691,
+    "completion_tokens": 39368,
+    "seconds": 616.97
+  },
+  "locations": [
+    {
+      "path": "tests/conftest.py",
+      "quote": "def serve_in_thread(server: Server):",
+      "kind": "tests",
+      "reason": "The diff turns on mypy's `disallow_incomplete_defs`, and this helper in the same file as the updated `server()` fixture still has an annotated parameter but no return annotation, so it remains an incomplete definition. It should be annotated as returning `typing.Iterator[TestServer]`, matching the neighbouring fixture the diff did update.",
+      "suggested_change": "def serve_in_thread(server: Server) -> typing.Iterator[TestServer]:",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 293,
+      "line_end": 293
+    }
+  ]
+}

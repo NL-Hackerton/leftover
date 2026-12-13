@@ -1,0 +1,73 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "bm25_128k",
+  "intent": "complete",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 4,
+    "verified": 4,
+    "matching": 0,
+    "prompt_tokens": 99433,
+    "completion_tokens": 25959,
+    "seconds": 527.96
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **base_url** - *(optional)* A URL to use as the base when building\n    request URLs.\n    * **transport** - *(optional)* A transport class to use for sending requests\n    over the network.\n    * **app** - *(optional)* An WSGI application to send requests to,",
+      "kind": "docs",
+      "reason": "The `Client.__init__` parameter list now includes `event_hooks`, but the `Client` class docstring does not document it. The docstring is the source for the API reference, so it must list the new option.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks...` entry before the `base_url` entry.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 530,
+      "line_end": 534
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **base_url** - *(optional)* A URL to use as the base when building\n    request URLs.\n    * **transport** - *(optional)* A transport class to use for sending requests\n    over the network.\n    * **app** - *(optional)* An ASGI application to send requests to,",
+      "kind": "docs",
+      "reason": "The `AsyncClient.__init__` parameter list now includes `event_hooks`, but the `AsyncClient` class docstring does not document it.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks...` entry before the `base_url` entry.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1163,
+      "line_end": 1167
+    },
+    {
+      "path": "docs/api.md",
+      "quote": ":members: headers cookies params auth request get head options post put patch delete stream build_request send close",
+      "kind": "docs",
+      "reason": "`event_hooks` is now a public property on the client (documented in `docs/advanced.md`), alongside the other properties listed here such as `headers`, `cookies`, `params` and `auth`. It must be added to the members list so it appears in the API reference.",
+      "suggested_change": "Add `event_hooks` to the `:members:` list, e.g. `... params auth event_hooks request ...`.",
+      "confidence": 0.7,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 42,
+      "line_end": 42
+    },
+    {
+      "path": "docs/api.md",
+      "quote": ":members: headers cookies params auth request get head options post put patch delete stream build_request send aclose",
+      "kind": "docs",
+      "reason": "Same as above for `AsyncClient`: the new public `event_hooks` property must be included in the API reference members list.",
+      "suggested_change": "Add `event_hooks` to the `:members:` list.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 48
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case": "click-fu-63274a79",
+  "strategy": "diff_only",
+  "intent": "review the get_pager_file change for leftover inconsistencies",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 3,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 48232,
+    "completion_tokens": 62685,
+    "seconds": 1282.5
+  },
+  "locations": [
+    {
+      "path": "src/click/termui.py",
+      "quote": "    .. versionadded:: 8.2\n\n    :param color: controls if the pager supports ANSI colors or not.  The",
+      "kind": "docs",
+      "reason": "CHANGES.rst announces get_pager_file under the 8.4.0 (Unreleased) section, while this directive says 8.2, which is already released. The public API's versionadded marker must match the release the feature actually ships in (8.4).",
+      "suggested_change": ".. versionadded:: 8.4",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 308,
+      "line_end": 310
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "    .. versionadded:: 8.2\n    :param color: controls if the pager supports ANSI colors or not.  The",
+      "kind": "docs",
+      "reason": "Same stale version marker on the internal implementation. It must say 8.4 to stay consistent with the changelog and with the public termui.get_pager_file wrapper.",
+      "suggested_change": ".. versionadded:: 8.4",
+      "confidence": 0.5,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 421,
+      "line_end": 422
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        self.color = color\n\n    def write(self, text: str) -> int:",
+      "kind": "tests",
+      "reason": "MaybeStripAnsi is a TextIOWrapper that wraps streams it does not own: sys.stdout.buffer in the _nullpager path and another wrapper's buffer in _pipepager. io.TextIOWrapper closes its buffer when finalized, so after using get_pager_file the real sys.stdout.buffer would be closed. It needs the same detach-on-finalize handling as _NonClosingTextIOWrapper in _compat.py (or an equivalent non-closing close).",
+      "suggested_change": "    def __del__(self) -> None:\n        try:\n            self.detach()\n        except Exception:\n            pass",
+      "confidence": 0.5,
+      "id": "L003",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 378,
+      "line_end": 380
+    }
+  ]
+}

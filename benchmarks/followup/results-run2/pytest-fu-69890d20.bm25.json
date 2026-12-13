@@ -1,0 +1,45 @@
+{
+  "case": "pytest-fu-69890d20",
+  "strategy": "bm25",
+  "intent": "nope",
+  "score": {
+    "held_out": 35,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 25392,
+    "completion_tokens": 53632,
+    "seconds": 640.49
+  },
+  "locations": [
+    {
+      "path": "testing/test_assertion.py",
+      "quote": "    truncation_limit_lines: str = \"0\",\n    truncation_limit_chars: str = \"0\",",
+      "kind": "types",
+      "reason": "mock_config mirrors Config.getini; the ini options are now declared int | str, so the mock parameters must accept int too.",
+      "suggested_change": "truncation_limit_lines: int | str = \"0\",\n    truncation_limit_chars: int | str = \"0\",",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 40,
+      "line_end": 41
+    },
+    {
+      "path": "testing/test_assertion.py",
+      "quote": "        def getini(self, name: str) -> str:",
+      "kind": "types",
+      "reason": "The mocked getini can now return an int for truncation_limit_*, so its return annotation must widen as well.",
+      "suggested_change": "        def getini(self, name: str) -> str | int:",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 74,
+      "line_end": 74
+    }
+  ]
+}

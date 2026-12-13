@@ -1,0 +1,27 @@
+{
+  "case": "flask-5ce121dd",
+  "strategy": "bm25_128k",
+  "intent": "Replace use of private pytest monkeypatch APIs with public methods",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 95178,
+    "completion_tokens": 1354,
+    "seconds": 11.99
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "    for item in (\"FOO\", \"BAR\", \"SPAM\", \"HAM\"):\n        monkeypatch._setitem.append((os.environ, item, notset))",
+      "kind": "tests",
+      "reason": "test_dotenv_path still uses the private monkeypatch._setitem list and the now-removed `notset` import; like the other changed tests it must use monkeypatch.delenv(item, False).",
+      "suggested_change": "for item in (\"FOO\", \"BAR\", \"EGGS\"):\n        monkeypatch.delenv(item, False)",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "unverified"
+    }
+  ]
+}

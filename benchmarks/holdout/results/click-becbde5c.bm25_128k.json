@@ -1,0 +1,31 @@
+{
+  "case": "click-becbde5c",
+  "strategy": "bm25_128k",
+  "intent": "The pager context manager flushes the stream but never releases the MaybeStripAnsi wrapper it created, so the wrapper's TextIOWrapper finalizer closes the underlying buffer (sys.stdout.buffer, pager stdin, or the temporary file) after echo_via_pager returns.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 102064,
+    "completion_tokens": 46679,
+    "seconds": 872.5
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "        try:\n            yield stream\n        finally:\n            stream.flush()",
+      "kind": "sibling_implementation",
+      "reason": "MaybeStripAnsi is a TextIOWrapper over a buffer owned by the pager/std stream. When the context exits, the wrapper is dropped and its finalizer closes that buffer, which closes sys.stdout (the CliRunner case) or the temp-file pager's file, producing the closed-file error. After flushing, the wrapper must be detached (or its close made non-owning) so the pager does not close a stream it does not own.",
+      "suggested_change": "Capture the wrapper and detach it after the flush, or give MaybeStripAnsi a close() that only flushes: `finally: stream.flush(); if isinstance(stream, MaybeStripAnsi): stream.detach()`.",
+      "confidence": 0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 448,
+      "line_end": 451
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "full",
+  "intent": "Add a labeled Exit Codes section and cross-link it from the exception-handling docs.",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 242383,
+    "completion_tokens": 5475,
+    "seconds": 76.66
+  },
+  "locations": [
+    {
+      "confidence": 0.92,
+      "kind": "docs",
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?\n-------------------------",
+      "reason": "The diff adds `{ref}`exception-handling-exit-codes`` but no `.. _exception-handling-exit-codes:` target exists anywhere in the repository, so the cross-reference is unresolved (and the docs are built with `-W`). The exit-code behavior described here is the natural home for that label and a short section covering help-page exit codes (0 for `--help`, 2 for `no_args_is_help`).",
+      "suggested_change": "Add an `.. _exception-handling-exit-codes:` target before the error-handling/exit-code section (and document the help-page exit codes).",
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 11
+    }
+  ]
+}

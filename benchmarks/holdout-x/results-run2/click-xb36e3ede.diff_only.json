@@ -1,0 +1,45 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "diff_only",
+  "intent": "complete the multiple=True flag support",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 39495,
+    "completion_tokens": 26352,
+    "seconds": 192.46
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "        if flag_value is None:\n            flag_value = not self.default",
+      "kind": "types",
+      "reason": "With multiple=True the default is a tuple. For a non-empty default, `not self.default` is False, so the flag's const value (and even the inferred type) becomes incorrect; passing the flag appends the wrong value.",
+      "suggested_change": "Derive flag_value differently for multiple flags, e.g. use True instead of `not self.default` when multiple is set.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2581,
+      "line_end": 2582
+    },
+    {
+      "path": "src/click/core.py",
+      "quote": "        if self.is_flag and not self.is_bool_flag:\n            for param in ctx.command.params:",
+      "kind": "types",
+      "reason": "For multiple non-boolean flag options, this branch returns a scalar flag_value when a default is set, but type_cast_value expects an iterable for multiple=True and raises BadParameter. The tuple default should be returned for multiple options.",
+      "suggested_change": "Skip this flag-group default logic when multiple is True (or return the tuple default).",
+      "confidence": 0.45,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2861,
+      "line_end": 2862
+    }
+  ]
+}
