@@ -100,7 +100,7 @@ def cmd_pr(args: argparse.Namespace) -> int:
         "verified_locations": len(verified),
         "reports": [str(p) for p in paths],
     }, indent=2))
-    return 1 if args.fail_on_leftover and verified else 0
+    return 1 if args.fail_on_found and verified else 0
 
 
 def _rev(repo: Path, rev: str) -> str:
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pr.add_argument("--head", help="head revision (default: the working tree)")
     p_pr.add_argument("--out", default="leftover-report", help="output directory")
     p_pr.add_argument("--effort", default="high", choices=["low", "high", "max"], help="Savant reasoning effort")
-    p_pr.add_argument("--fail-on-leftover", action="store_true", help="exit 1 when a verified leftover is found (for CI)")
+    p_pr.add_argument("--fail-on-found", action="store_true", help="exit 1 when a verified leftover is found (for CI)")
     p_pr.add_argument("--source-url", help="link locations in the comment, e.g. https://github.com/org/repo/blob/<sha>")
     p_pr.add_argument("--min-confidence", type=float, default=0.0,
                       help="hide locations the model rated below this confidence (0-1); 0.85 trades some recall for precision")
