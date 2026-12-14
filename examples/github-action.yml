@@ -34,9 +34,11 @@ jobs:
           SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
           BASE_REF: ${{ github.base_ref }}
           SOURCE_URL: https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha }}
+        # --min-confidence 0.85 keeps the comment quiet: in the benchmarks it raised precision
+        # from 40% to 64% and kept 44 of the 54 cases where an edit was found (README, Table 5).
         run: |
           uvx --from "git+https://github.com/NL-Hackerton/leftover@v0.1.0" leftover pr . \
-            --base "origin/$BASE_REF" --source-url "$SOURCE_URL" --out leftover-report
+            --base "origin/$BASE_REF" --source-url "$SOURCE_URL" --min-confidence 0.85 --out leftover-report
       - name: Comment on the pull request
         env:
           GH_TOKEN: ${{ github.token }}
