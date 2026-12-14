@@ -1,0 +1,62 @@
+{
+  "case": "flask-28d5a4d7",
+  "strategy": "grep",
+  "intent": "The diff adds an encoding option to resource opening in Flask and Blueprint, but Flask's implementation and open_instance_resource were only partially updated.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 86134,
+    "completion_tokens": 9142,
+    "seconds": 87.25
+  },
+  "locations": [
+    {
+      "path": "src/flask/app.py",
+      "quote": "        return open(os.path.join(self.root_path, resource), mode)",
+      "kind": "call_site",
+      "reason": "Flask.open_resource now accepts encoding but never passes it to open(); text modes must use it, while binary modes must not.",
+      "suggested_change": "Open the path in text mode with encoding=encoding, and keep binary mode as open(path, mode).",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 349,
+      "line_end": 349,
+      "text": "        return open(os.path.join(self.root_path, resource), mode)"
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "    def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:",
+      "kind": "other",
+      "reason": "CHANGES.rst says open_instance_resource also takes an encoding parameter, but its signature and implementation were not updated.",
+      "suggested_change": "Add encoding: str | None = \"utf-8\", document it, and use it when opening in text mode.",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 351,
+      "line_end": 351,
+      "text": "    def open_instance_resource(self, resource: str, mode: str = \"rb\") -> t.IO[t.AnyStr]:"
+    },
+    {
+      "path": "src/flask/app.py",
+      "quote": "        :param mode: Open the file in this mode. Only reading is",
+      "kind": "docs",
+      "reason": "The new encoding parameter and its versionchanged note are missing from Flask.open_resource's docstring, unlike Blueprint.open_resource.",
+      "suggested_change": "Add :param encoding: and a .. versionchanged:: 3.1 entry after the mode parameter documentation.",
+      "confidence": 0.8,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 339,
+      "line_end": 339,
+      "text": "        :param mode: Open the file in this mode. Only reading is"
+    }
+  ]
+}

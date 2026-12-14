@@ -1,0 +1,32 @@
+{
+  "case": "starlette-075efd0c",
+  "strategy": "grep",
+  "intent": "The change replaces the 13-character random alphanumeric multipart boundary with a `token_hex(13)` boundary in `FileResponse._handle_multiple_ranges`, which requires the corresponding import update in `starlette/responses.py`.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 77000,
+    "completion_tokens": 3822,
+    "seconds": 33.07
+  },
+  "locations": [
+    {
+      "path": "starlette/responses.py",
+      "quote": "from random import choices as random_choices",
+      "kind": "other",
+      "reason": "`random_choices` is no longer used after the change, and `token_hex` is now used but not imported. This import must be replaced with `from secrets import token_hex` (keeping isort order, i.e. before `from urllib.parse import quote`); otherwise the module raises `NameError` at runtime and ruff reports an unused import.",
+      "suggested_change": "from secrets import token_hex",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14,
+      "text": "from random import choices as random_choices"
+    }
+  ]
+}

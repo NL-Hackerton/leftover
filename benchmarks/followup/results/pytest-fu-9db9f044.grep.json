@@ -1,0 +1,47 @@
+{
+  "case": "pytest-fu-9db9f044",
+  "strategy": "grep",
+  "intent": "review",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 95763,
+    "completion_tokens": 15142,
+    "seconds": 171.63
+  },
+  "locations": [
+    {
+      "path": "doc/en/example/reportingdemo.rst",
+      "quote": "code = _pytest._code.compile(src, name, \"exec\")",
+      "kind": "docs",
+      "reason": "The diff removes the _pytest._code.compile helper, but this documented failure example still calls it. It must use plain compile() (and the generated output must be refreshed).",
+      "suggested_change": "Replace the removed helper call with the standard compile() builtin (and regenerate the example output if needed).",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 463,
+      "line_end": 463,
+      "text": "            code = _pytest._code.compile(src, name, \"exec\")"
+    },
+    {
+      "path": "doc/en/example/assertion/failure_demo.py",
+      "quote": "code = _pytest._code.compile(src, name, \"exec\")",
+      "kind": "example",
+      "reason": "This executable example is the source of the reporting demo and still uses the removed _pytest._code.compile helper.",
+      "suggested_change": "Use the standard compile() builtin, preserving linecache behavior if the demo still needs source lines in the traceback.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 200,
+      "line_end": 200,
+      "text": "    code = _pytest._code.compile(src, name, \"exec\")"
+    }
+  ]
+}

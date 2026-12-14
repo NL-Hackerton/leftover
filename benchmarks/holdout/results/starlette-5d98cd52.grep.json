@@ -1,0 +1,32 @@
+{
+  "case": "starlette-5d98cd52",
+  "strategy": "grep",
+  "intent": "The change adds Python 3.14 to the CI test matrix, so the package metadata should also declare official 3.14 support in the classifiers list.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 86502,
+    "completion_tokens": 764,
+    "seconds": 19.27
+  },
+  "locations": [
+    {
+      "path": "pyproject.toml",
+      "quote": "    \"Programming Language :: Python :: 3.13\",",
+      "kind": "config",
+      "reason": "The test matrix now includes Python 3.14, but the Trove classifiers stop at 3.13. Add \"Programming Language :: Python :: 3.14\" here so the declared supported versions match what CI actually tests.",
+      "suggested_change": "    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 25,
+      "line_end": 25,
+      "text": "    \"Programming Language :: Python :: 3.13\","
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case": "click-6f85d26d",
+  "strategy": "grep",
+  "intent": "find leftover locations",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 62800,
+    "completion_tokens": 11776,
+    "seconds": 155.9
+  },
+  "locations": [
+    {
+      "path": "tests/test_types.py",
+      "quote": "import subprocess\nimport sys",
+      "kind": "tests",
+      "reason": "These imports were clearly added for a regression test that runs the interpreter with `python -bb` to prove the BytesWarning is gone, but no such test is present (the imports are unused). Add the regression test that exercises `Path(allow_dash=True).convert(b\"-\", ...)` under `-bb`.",
+      "suggested_change": "Add a test (e.g. spawning `subprocess.run([sys.executable, \"-bb\", \"-c\", ...])`) that converts a bytes dash through `click.Path(allow_dash=True)` and asserts no BytesWarning/exception.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 4,
+      "line_end": 5,
+      "text": "import subprocess\nimport sys"
+    },
+    {
+      "path": "CHANGES.md",
+      "quote": "coverage. {pr}`2902`",
+      "kind": "docs",
+      "reason": "Every user-visible fix in this project has a changelog entry, but the BytesWarning fix is not mentioned. Add a bullet in the unreleased section describing the fix.",
+      "suggested_change": "Add a changelog bullet such as: \"- Do not trigger a `BytesWarning` when checking for `-` in `Path.convert()` under `python -bb`.\" with the appropriate issue/PR references.",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 140,
+      "line_end": 140,
+      "text": "  coverage. {pr}`2902`"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case": "click-4f9086bf",
+  "strategy": "grep",
+  "intent": "Patch `pdb.Pdb.__init__` during `CliRunner` isolation so debuggers use the real terminal, then restore it.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 88396,
+    "completion_tokens": 7649,
+    "seconds": 70.8
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        old_forced_width = formatting.FORCED_WIDTH\n        formatting.FORCED_WIDTH = 80",
+      "kind": "other",
+      "reason": "The `finally` block restores `pdb.Pdb.__init__` from `old_pdb_init`, but the isolation setup never saves `old_pdb_init = pdb.Pdb.__init__` nor assigns the patched `__init__` to `pdb.Pdb.__init__`. As written `old_pdb_init` is undefined and the debugger patch is never applied.",
+      "suggested_change": "Save `old_pdb_init = pdb.Pdb.__init__` with the other `old_*` values and install the patched `pdb.Pdb.__init__` during isolation.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 317,
+      "line_end": 318,
+      "text": "        old_forced_width = formatting.FORCED_WIDTH\n        formatting.FORCED_WIDTH = 80"
+    },
+    {
+      "path": "tests/test_testing.py",
+      "quote": "import os\nimport sys\nfrom io import BytesIO",
+      "kind": "tests",
+      "reason": "The new `test_pdb_*` tests reference `pdb.Pdb()` and `pdb.Pdb.__init__`, but the module never imports `pdb`, so they fail with `NameError`.",
+      "suggested_change": "Add `import pdb` to the imports.",
+      "confidence": 1.0,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 3,
+      "text": "import os\nimport sys\nfrom io import BytesIO"
+    }
+  ]
+}

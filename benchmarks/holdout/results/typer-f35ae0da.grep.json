@@ -1,0 +1,32 @@
+{
+  "case": "typer-f35ae0da",
+  "strategy": "grep",
+  "intent": "The diff introduces `_has_ansi_character()` using `ANSI_PREFIX`, but that constant is not defined anywhere in the shown repository. It must be added (or imported) for the new ANSI branch to work.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 93159,
+    "completion_tokens": 21298,
+    "seconds": 569.42
+  },
+  "locations": [
+    {
+      "path": "typer/rich_utils.py",
+      "quote": "negative_highlighter = NegativeOptionHighlighter()",
+      "kind": "other",
+      "reason": "`ANSI_PREFIX` is referenced by the newly added `_has_ansi_character()`, but no definition of it is present. Define it before the helper (e.g. `ANSI_PREFIX = \"\\x1b[\"`), or import it from wherever it should live.",
+      "suggested_change": "ANSI_PREFIX = \"\\x1b[\"",
+      "confidence": 0.2,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 124,
+      "line_end": 124,
+      "text": "negative_highlighter = NegativeOptionHighlighter()"
+    }
+  ]
+}

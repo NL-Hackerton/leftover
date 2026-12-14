@@ -1,0 +1,32 @@
+{
+  "case": "typer-de1b20d1",
+  "strategy": "grep",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 31686,
+    "completion_tokens": 2636,
+    "seconds": 37.76
+  },
+  "locations": [
+    {
+      "path": "typer/main.py",
+      "quote": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n    flag_name = name.replace(\"_\", \"-\")\n    if metavar is not None:\n        meta_flag = metavar.replace(\"_\", \"-\")\n        if meta_flag.lower() == flag_name.lower():\n            return meta_flag\n    return flag_name",
+      "kind": "call_site",
+      "reason": "`get_default_option_flag_name` is still defined as taking a `metavar` argument, but the diff changed its only call site to pass just `param.name`. The now-unused `metavar` parameter and its branching logic must be removed/updated, otherwise the function signature no longer matches how it is called.",
+      "suggested_change": "Change the definition to `def get_default_option_flag_name(name: str) -> str:` and reduce the body to `return name.replace(\"_\", \"-\")`.",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1364,
+      "line_end": 1370,
+      "text": "def get_default_option_flag_name(name: str, metavar: str | None) -> str:\n    flag_name = name.replace(\"_\", \"-\")\n    if metavar is not None:\n        meta_flag = metavar.replace(\"_\", \"-\")\n        if meta_flag.lower() == flag_name.lower():\n            return meta_flag\n    return flag_name"
+    }
+  ]
+}

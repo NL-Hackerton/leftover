@@ -1,0 +1,32 @@
+{
+  "case": "starlette-764dab0d",
+  "strategy": "grep",
+  "intent": "Locate everything the change forgot to update",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 87855,
+    "completion_tokens": 3460,
+    "seconds": 60.35
+  },
+  "locations": [
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "kind": "tests",
+      "reason": "The diff changes URL.__init__ to guard the Host header with `_HOST_RE.fullmatch(host_header)`, but `_HOST_RE` is never defined or imported anywhere in the module (the diff only adds `import re`). Any URL(scope=...) construction will raise NameError. A module-level host-validation regex (hostname/IPv4/[IPv6] plus optional port) must be added, e.g. near the other module-level definitions before the URL class.",
+      "suggested_change": "Add a module-level compiled regex, e.g. `_HOST_RE = re.compile(r\"^(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+)(:\\d+)?$\")`, supporting IPv6 brackets, registered names, and an optional port, and rejecting characters such as '/', '?', '#', '@', '\\\\', and spaces.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 10,
+      "text": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope"
+    }
+  ]
+}

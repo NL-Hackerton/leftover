@@ -1,0 +1,47 @@
+{
+  "case": "rich-b44fd1b3",
+  "strategy": "grep",
+  "intent": "docstring terminology cleanup: standardize on 'metadata'",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 86465,
+    "completion_tokens": 18600,
+    "seconds": 363.7
+  },
+  "locations": [
+    {
+      "path": "rich/text.py",
+      "quote": "meta (Dict[str, Any], optional). Meta data to apply to text, or None for no meta data. Default to None",
+      "kind": "docs",
+      "reason": "Text.blank_copy and Text.apply_meta were changed from 'meta data' to 'metadata', but Text.assemble still uses the old spelling in its docstring.",
+      "suggested_change": "meta (Dict[str, Any], optional). Metadata to apply to text, or None for no metadata. Default to None",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 377,
+      "line_end": 377,
+      "text": "            meta (Dict[str, Any], optional). Meta data to apply to text, or None for no meta data. Default to None"
+    },
+    {
+      "path": "rich/style.py",
+      "quote": "Create a new style with meta data.\n\n        Returns:\n            meta (Optional[Dict[str, Any]]): A dictionary of meta data. Defaults to None.",
+      "kind": "docs",
+      "reason": "The same terminology cleanup applies to Style.from_meta, which still documents 'meta data' after the change standardized on 'metadata' in Text.",
+      "suggested_change": "Create a new style with metadata.\n\n        Args:\n            meta (Optional[Dict[str, Any]]): A dictionary of metadata. Defaults to None.",
+      "confidence": 0.55,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 229,
+      "line_end": 232,
+      "text": "        \"\"\"Create a new style with meta data.\n\n        Returns:\n            meta (Optional[Dict[str, Any]]): A dictionary of meta data. Defaults to None."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "case": "starlette-x7349c60a",
+  "strategy": "grep",
+  "intent": "Replace local exception-group flattening with a shared `starlette._utils.collapse_excgroups` helper and remove the hard dependency on the `exceptiongroup` backport.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 84614,
+    "completion_tokens": 4127,
+    "seconds": 36.12
+  },
+  "locations": [
+    {
+      "path": "starlette/_utils.py",
+      "quote": "    return asyncio.iscoroutinefunction(obj) or (\n        callable(obj) and asyncio.iscoroutinefunction(obj.__call__)\n    )",
+      "kind": "call_site",
+      "reason": "Both `starlette/middleware/base.py` and `tests/middleware/test_wsgi.py` now import `collapse_excgroups` from this module, but the helper is not defined here. Add `collapse_excgroups` (including the guarded `BaseExceptionGroup` import for Python < 3.11) to `starlette/_utils.py`, after `is_async_callable`.",
+      "suggested_change": "Define a `@contextlib.contextmanager` named `collapse_excgroups` that unwraps single-exception `BaseExceptionGroup`s and re-raises the inner exception, importing `contextlib` and falling back gracefully when `exceptiongroup` is unavailable.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 29,
+      "line_end": 31,
+      "text": "    return asyncio.iscoroutinefunction(obj) or (\n        callable(obj) and asyncio.iscoroutinefunction(obj.__call__)\n    )"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case": "httpx-fu-89a8100b",
+  "strategy": "grep",
+  "intent": "The change replaces the internal dispatch layer with httpcore transports, deleting httpx/_dispatch/*. The remaining references to those deleted modules must be updated.",
+  "score": {
+    "held_out": 70,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 127781,
+    "completion_tokens": 28462,
+    "seconds": 398.3
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    from ._dispatch.base import AsyncDispatcher  # noqa: F401",
+      "kind": "types",
+      "reason": "This TYPE_CHECKING import references httpx._dispatch.base, which the change deletes. It is unused and will fail type checking once the module is gone.",
+      "suggested_change": "Remove the import (or reference the httpcore transport type if a type is actually needed).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 58,
+      "line_end": 58,
+      "text": "    from ._dispatch.base import AsyncDispatcher  # noqa: F401"
+    },
+    {
+      "path": "docs/environment_variables.md",
+      "quote": "TRACE [2019-11-06 19:18:56] httpx._dispatch.connection_pool - acquire_connection origin=Origin(scheme='https' host='google.com' port=443)",
+      "kind": "docs",
+      "reason": "The trace output documented here comes from httpx._dispatch.connection_pool, a module deleted by this change. The logging example is now inaccurate.",
+      "suggested_change": "Update the trace example to show httpcore-based logging output.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 43,
+      "line_end": 43,
+      "text": "TRACE [2019-11-06 19:18:56] httpx._dispatch.connection_pool - acquire_connection origin=Origin(scheme='https' host='google.com' port=443)"
+    }
+  ]
+}

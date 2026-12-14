@@ -1,0 +1,47 @@
+{
+  "case": "uvicorn-fu-918722ae",
+  "strategy": "grep",
+  "intent": "uvicorn/protocols/utils.py now treats AF_UNIX as a supported socket family, so get_remote_addr/get_local_addr can produce a client/server address when the server is bound to a Unix domain socket (the --proxy-headers client IP/host fix). The tests that enumerate socket families for these two functions were not updated, so the new AF_UNIX behaviour is uncovered and unverified.",
+  "score": {
+    "held_out": 4,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 16609,
+    "completion_tokens": 22300,
+    "seconds": 580.53
+  },
+  "locations": [
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, sockname=[\"123.45.6.7\", 123])}\n    )\n    assert get_local_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "test_get_local_addr_with_socket only covers AF_IPX, AF_INET6 and AF_INET. Since AF_UNIX is now one of SUPPORTED_SOCKET_FAMILIES, this family matrix needs an AF_UNIX case (e.g. MockSocket(family=socket.AF_UNIX, sockname=...)) to lock in the new behaviour for get_local_addr.",
+      "suggested_change": "Add an AF_UNIX transport case after the AF_INET case, asserting the address returned for the Unix socket.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39,
+      "text": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, sockname=[\"123.45.6.7\", 123])}\n    )\n    assert get_local_addr(transport) == (\"123.45.6.7\", 123)"
+    },
+    {
+      "path": "tests/protocols/test_utils.py",
+      "quote": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, peername=[\"123.45.6.7\", 123])}\n    )\n    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)",
+      "kind": "tests",
+      "reason": "test_get_remote_addr_with_socket mirrors the local-address test and also lacks an AF_UNIX case, even though AF_UNIX is now in SUPPORTED_SOCKET_FAMILIES; the peer-address path used by --proxy-headers on a Unix socket is exactly what the change is about.",
+      "suggested_change": "Add an AF_UNIX transport case after the AF_INET case, asserting the address returned for the Unix socket.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 51,
+      "line_end": 54,
+      "text": "    transport = MockTransport(\n        {\"socket\": MockSocket(family=socket.AF_INET, peername=[\"123.45.6.7\", 123])}\n    )\n    assert get_remote_addr(transport) == (\"123.45.6.7\", 123)"
+    }
+  ]
+}

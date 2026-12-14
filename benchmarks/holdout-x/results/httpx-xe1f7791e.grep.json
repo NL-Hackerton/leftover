@@ -1,0 +1,47 @@
+{
+  "case": "httpx-xe1f7791e",
+  "strategy": "grep",
+  "intent": "complete the transport-API request construction support",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 84451,
+    "completion_tokens": 20123,
+    "seconds": 378.67
+  },
+  "locations": [
+    {
+      "path": "tests/utils.py",
+      "quote": "        raw_scheme, raw_host, port, raw_path = url\n        scheme = raw_scheme.decode(\"ascii\")\n        host = raw_host.decode(\"ascii\")\n        port_str = \"\" if port is None else f\":{port}\"\n        path = raw_path.decode(\"ascii\")",
+      "kind": "tests",
+      "reason": "MockTransport still decodes the transport-level raw URL itself instead of passing the RawURL through to httpx.Request, which now supports it; these lines become unused once the request is built from the transport arguments.",
+      "suggested_change": "Remove the manual raw-URL decoding and pass `url` and `method` directly to `httpx.Request`.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 39,
+      "line_end": 43,
+      "text": "        raw_scheme, raw_host, port, raw_path = url\n        scheme = raw_scheme.decode(\"ascii\")\n        host = raw_host.decode(\"ascii\")\n        port_str = \"\" if port is None else f\":{port}\"\n        path = raw_path.decode(\"ascii\")"
+    },
+    {
+      "path": "tests/utils.py",
+      "quote": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\",",
+      "kind": "tests",
+      "reason": "Request now accepts a bytes method and a RawURL tuple directly, so the mock transport should construct it from the transport API values rather than a re-encoded string URL.",
+      "suggested_change": "Use `method=method` and `url=url` in the `httpx.Request(...)` call.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 56,
+      "line_end": 58,
+      "text": "        request = httpx.Request(\n            method=method.decode(\"ascii\"),\n            url=f\"{scheme}://{host}{port_str}{path}\","
+    }
+  ]
+}

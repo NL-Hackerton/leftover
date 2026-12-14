@@ -1,0 +1,47 @@
+{
+  "case": "pytest-fu-3a479db1",
+  "strategy": "grep",
+  "intent": "Rename the pathlib hook parameters used by pytest_ignore_collect, pytest_collect_file, pytest_pycollect_makemodule, pytest_report_header and pytest_report_collectionfinish, and update all callers, implementations and documentation to the new names.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 96565,
+    "completion_tokens": 13356,
+    "seconds": 279.94
+  },
+  "locations": [
+    {
+      "path": "doc/en/example/nonpython/conftest.py",
+      "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)",
+      "kind": "example",
+      "reason": "This documented example still implements pytest_collect_file with the removed `fspath` parameter name; the hook now exposes `file_path`, so the example would fail hook validation and no longer works.",
+      "suggested_change": "Rename the parameter to file_path (and update its uses) so the example matches the hook specification.",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 7,
+      "text": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)"
+    },
+    {
+      "path": "src/_pytest/hookspec.py",
+      "quote": "The ``path`` parameter has been deprecated in favor of ``fspath``.",
+      "kind": "docs",
+      "reason": "This pytest_pycollect_makemodule versionchanged note still refers to the old `fspath` name, but the new pathlib parameter was renamed to `module_path` in this change.",
+      "suggested_change": "Replace `fspath` with `module_path` in the note.",
+      "confidence": 0.93,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 357,
+      "line_end": 357,
+      "text": "        The ``path`` parameter has been deprecated in favor of ``fspath``."
+    }
+  ]
+}

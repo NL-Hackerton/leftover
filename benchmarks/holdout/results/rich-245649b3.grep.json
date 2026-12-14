@@ -1,0 +1,32 @@
+{
+  "case": "rich-245649b3",
+  "strategy": "grep",
+  "intent": "Add a trailing period to the FAQ heading for the ANSI escape alignment entry.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 70841,
+    "completion_tokens": 445,
+    "seconds": 6.97
+  },
+  "locations": [
+    {
+      "path": "questions/ansi_escapes.question.md",
+      "quote": "title: \"Natively inserted ANSI escape sequence characters break alignment of Panel\"",
+      "kind": "docs",
+      "reason": "FAQ.md is generated from the questions/*.question.md files. The heading this change punctuated comes from this title, so the source title must get the same trailing period or the generated FAQ will revert the change.",
+      "suggested_change": "title: \"Natively inserted ANSI escape sequence characters break alignment of Panel.\"",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 2,
+      "line_end": 2,
+      "text": "title: \"Natively inserted ANSI escape sequence characters break alignment of Panel\""
+    }
+  ]
+}

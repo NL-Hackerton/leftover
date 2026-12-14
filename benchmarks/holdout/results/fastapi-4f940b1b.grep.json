@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-4f940b1b",
+  "strategy": "grep",
+  "intent": "document URL paths in templates",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88421,
+    "completion_tokens": 19533,
+    "seconds": 182.61
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "quote": "For example, with an ID of `42`, this would render:\n\n```html\n<a href=\"/items/42\">\n```",
+      "kind": "docs",
+      "reason": "The change adds `docs_src/templates/templates/item_path.html` and `docs_src/templates/tutorial002_py310.py` to show `url_for(...).path`, but the docs never reference them. A section explaining that `url_for()` returns a URL object and `.path` gives the path (including root_path/mount prefixes) belongs right after the existing `url_for` example, with includes for the new template and tutorial. Without this, the new example is undocumented and `remove_unused_docs_src` would delete the tutorial module.",
+      "suggested_change": "Add a section here documenting `url_for(...).path`, including `{* ../../docs_src/templates/tutorial002_py310.py *}` and `{!../../docs_src/templates/templates/item_path.html!}`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 106,
+      "line_end": 110,
+      "text": "For example, with an ID of `42`, this would render:\n\n```html\n<a href=\"/items/42\">\n```"
+    }
+  ]
+}

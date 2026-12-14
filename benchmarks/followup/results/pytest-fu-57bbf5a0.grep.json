@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-57bbf5a0",
+  "strategy": "grep",
+  "intent": "The change fixes Code.getargs() so it counts *args/**kwargs as at most one entry and includes keyword-only arguments, with tests added.",
+  "score": {
+    "held_out": 4,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 86786,
+    "completion_tokens": 9202,
+    "seconds": 162.34
+  },
+  "locations": []
+}

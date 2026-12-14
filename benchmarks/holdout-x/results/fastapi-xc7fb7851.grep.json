@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-xc7fb7851",
+  "strategy": "grep",
+  "intent": "Find every location that must also change for the SSE field validation change to be complete.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 81373,
+    "completion_tokens": 6096,
+    "seconds": 53.03
+  },
+  "locations": [
+    {
+      "path": "fastapi/sse.py",
+      "quote": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v",
+      "kind": "call_site",
+      "reason": "The new tests expect ServerSentEvent to reject '\\n', '\\r', and '\\r\\n' in both `event` and `id` with \"SSE '<field>' must be a single line\". The only SSE field validator currently shown here handles null characters in `id`; it (and its application to `event`/`id`) must be extended to enforce single-line values.",
+      "suggested_change": "Generalize this helper (or add a parallel single-line validator) and apply it to both `event` and `id`, raising ValueError(f\"SSE '{field}' must be a single line\") when the value contains \\n or \\r.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 36,
+      "line_end": 39,
+      "text": "def _check_id_no_null(v: str | None) -> str | None:\n    if v is not None and \"\\0\" in v:\n        raise ValueError(\"SSE 'id' must not contain null characters\")\n    return v"
+    }
+  ]
+}

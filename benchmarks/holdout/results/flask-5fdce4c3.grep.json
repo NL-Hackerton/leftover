@@ -1,0 +1,62 @@
+{
+  "case": "flask-5fdce4c3",
+  "strategy": "grep",
+  "intent": "unused",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 85519,
+    "completion_tokens": 10683,
+    "seconds": 104.61
+  },
+  "locations": [
+    {
+      "path": "src/flask/sansio/blueprints.py",
+      "quote": "        self.url_values_defaults = url_defaults\n        self.cli_group = cli_group\n        self._blueprints: list[tuple[Blueprint, dict[str, t.Any]]] = []",
+      "kind": "other",
+      "reason": "Blueprint.__init__ no longer receives a cli attribute from Scaffold.__init__, but Blueprint.register and blueprint CLI commands still access self.cli. Initialize self.cli = AppGroup() here.",
+      "suggested_change": "Add `self.cli = AppGroup()` in Blueprint.__init__.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 209,
+      "line_end": 211,
+      "text": "        self.url_values_defaults = url_defaults\n        self.cli_group = cli_group\n        self._blueprints: list[tuple[Blueprint, dict[str, t.Any]]] = []"
+    },
+    {
+      "path": "src/flask/sansio/blueprints.py",
+      "quote": "from .. import typing as ft",
+      "kind": "other",
+      "reason": "AppGroup is needed for the new Blueprint CLI group initialization but is not imported in this module.",
+      "suggested_change": "Add `from ..cli import AppGroup` after the typing import.",
+      "confidence": 0.9,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 8,
+      "line_end": 8,
+      "text": "from .. import typing as ft"
+    },
+    {
+      "path": "src/flask/sansio/scaffold.py",
+      "quote": "from ..cli import AppGroup",
+      "kind": "other",
+      "reason": "The new annotation `cli: Group` references `Group`, but the diff removed `import click`; only `AppGroup` is imported here. Update the import to provide `Group` (or change the annotation to `AppGroup`).",
+      "suggested_change": "Replace with `from click import Group` or annotate `cli: AppGroup`.",
+      "confidence": 0.8,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 18,
+      "line_end": 18,
+      "text": "from ..cli import AppGroup"
+    }
+  ]
+}

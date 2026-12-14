@@ -1,0 +1,47 @@
+{
+  "case": "httpx-0d3fcc74",
+  "strategy": "grep",
+  "intent": "Ensure the WSGI result iterable is closed by WSGIByteStream, and validate WSGI compliance in tests.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 30480,
+    "completion_tokens": 18705,
+    "seconds": 407.59
+  },
+  "locations": [
+    {
+      "path": "tests/test_wsgi.py",
+      "quote": "import sys\nfrom functools import partial",
+      "kind": "tests",
+      "reason": "The change now calls `wsgiref.validate.validator(application)` in `application_factory`, but `wsgiref.validate` is never imported in this module. Add `import wsgiref.validate` to the standard-library import block (between `import sys` and `from functools import partial`), otherwise the test module raises `NameError` as soon as `application_factory` is used.",
+      "suggested_change": "import sys\nimport wsgiref.validate\nfrom functools import partial",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1,
+      "line_end": 2,
+      "text": "import sys\nfrom functools import partial"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "quote": "* Drop `mode` argument from `httpx.Proxy(..., mode=...)`. (Pull #1795)",
+      "kind": "docs",
+      "reason": "This is a user-visible fix (the WSGI iterable returned by an app is now closed when the response stream closes), but no changelog entry exists for it. Add an entry to the unreleased 0.19.0 section, before the `## 0.18.2` heading.",
+      "suggested_change": "* Close the WSGI iterable when the response stream is closed. (Pull #1830)",
+      "confidence": 0.55,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 19,
+      "line_end": 19,
+      "text": "* Drop `mode` argument from `httpx.Proxy(..., mode=...)`. (Pull #1795)"
+    }
+  ]
+}

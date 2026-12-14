@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-0890e2a3",
+  "strategy": "grep",
+  "intent": "Treat unselected browser file inputs as missing",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 85806,
+    "completion_tokens": 23977,
+    "seconds": 235.68
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/tutorial/request-files.md",
+      "quote": "You can make a file optional by using standard type annotations and setting a default value of `None`:",
+      "kind": "docs",
+      "reason": "The change makes an unselected browser file input behave as if no file was sent (required fields error, defaults/default factories apply, lists ignore it). That is user-visible behavior that should be documented in the Request Files tutorial alongside optional uploads, not only in the release notes.",
+      "suggested_change": "Add a note explaining that browsers submit an empty filename and empty content when no file is selected, and FastAPI treats that as a missing file: required file fields return a validation error, fields with defaults use them, and unselected entries are ignored in file lists, while named zero-byte files are still accepted.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 138,
+      "line_end": 138,
+      "text": "You can make a file optional by using standard type annotations and setting a default value of `None`:"
+    }
+  ]
+}

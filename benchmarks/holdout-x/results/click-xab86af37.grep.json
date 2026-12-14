@@ -1,0 +1,32 @@
+{
+  "case": "click-xab86af37",
+  "strategy": "grep",
+  "intent": "The change adds a cross-reference to `exception-handling-exit-codes`, but that target label does not exist anywhere in the docs, so the reference is broken.",
+  "score": {
+    "held_out": 3,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 83055,
+    "completion_tokens": 2494,
+    "seconds": 24.23
+  },
+  "locations": [
+    {
+      "path": "docs/exceptions.rst",
+      "quote": "Where are Errors Handled?\n-------------------------",
+      "kind": "docs",
+      "reason": "The new `{ref}` in command-line-reference.md points at `exception-handling-exit-codes`; this section is where Click's exit-code behavior is described, so it needs the matching `.. _exception-handling-exit-codes:` target label.",
+      "suggested_change": "Add `.. _exception-handling-exit-codes:` immediately before the `Where are Errors Handled?` heading.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 10,
+      "line_end": 11,
+      "text": "Where are Errors Handled?\n-------------------------"
+    }
+  ]
+}

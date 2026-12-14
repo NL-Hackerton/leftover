@@ -1,0 +1,77 @@
+{
+  "case": "httpx-x54f7708e",
+  "strategy": "grep",
+  "intent": "The change adds `event_hooks` to the client API, but several places that describe or exercise the client API are left out.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 4,
+    "verified": 3,
+    "matching": 0,
+    "prompt_tokens": 93337,
+    "completion_tokens": 19560,
+    "seconds": 359.66
+  },
+  "locations": [
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "`Client.__init__` now accepts `event_hooks`, but the `Client` parameter docstring (which is what the API reference renders) was not updated. An `event_hooks` entry belongs between `max_redirects` and `base_url`, matching the argument order.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks to be called.` entry after the `max_redirects` entry.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 528,
+      "line_end": 529,
+      "text": "    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed."
+    },
+    {
+      "path": "httpx/_client.py",
+      "quote": "    * **timeout** - *(optional)* The timeout configuration to use when sending\n    requests.\n    * **limits** - *(optional)* The limits configuration to use.\n    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed.",
+      "kind": "docs",
+      "reason": "The same omission exists in the `AsyncClient` docstring: the new `event_hooks` parameter (and the fact that async hooks must be async callables) is undocumented. This quote includes the `max_redirects`/`base_url` anchor because it precedes the `An ASGI application` wording that distinguishes the AsyncClient docstring from the Client one.",
+      "suggested_change": "Add a `* **event_hooks** - *(optional)* A dictionary of event hooks to be called.` entry after the `max_redirects` entry.",
+      "confidence": 0.7,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 525,
+      "line_end": 529,
+      "text": "    * **timeout** - *(optional)* The timeout configuration to use when sending\n    requests.\n    * **limits** - *(optional)* The limits configuration to use.\n    * **max_redirects** - *(optional)* The maximum number of redirect responses\n    that should be followed."
+    },
+    {
+      "path": "docs/api.md",
+      "quote": "    :members: headers cookies params auth request get head options post put patch delete stream build_request send aclose",
+      "kind": "docs",
+      "reason": "The new public `event_hooks` property is a client configuration property of the same kind as `headers`, `cookies`, `params` and `auth`, which are all explicitly listed for the `AsyncClient` reference (the `Client` section uses the same list). Without adding it, the developer interface never documents the property.",
+      "suggested_change": "Add `event_hooks` to the `:members:` list for `AsyncClient` (and the equivalent list for `Client`).",
+      "confidence": 0.6,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 48,
+      "text": "    :members: headers cookies params auth request get head options post put patch delete stream build_request send aclose"
+    },
+    {
+      "path": "tests/client/test_event_hooks.py",
+      "quote": "async def test_async_event_hooks_with_redirect():\n    \"\"\"\n    A redirect request should not trigger a second 'request' event hook.\n    \"\"\"",
+      "kind": "tests",
+      "reason": "The `event_hooks` property getter and setter added to `BaseClient` are never exercised: the client code accesses `self._event_hooks` directly, and the new test module only passes hooks through the constructor. The project enforces 100% test coverage, so this leaves untested lines and would fail CI.",
+      "suggested_change": "Add a test that reads `client.event_hooks` and assigns to it (e.g. `client.event_hooks = {\"request\": [hook]}`), verifying normalization of missing keys.",
+      "confidence": 0.7,
+      "id": "L004",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 153,
+      "line_end": 156,
+      "text": "async def test_async_event_hooks_with_redirect():\n    \"\"\"\n    A redirect request should not trigger a second 'request' event hook.\n    \"\"\""
+    }
+  ]
+}

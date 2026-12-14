@@ -1,0 +1,32 @@
+{
+  "case": "click-2d1ceffe",
+  "strategy": "grep",
+  "intent": "Defaults are now always processed by the parameter's type and callback, so the multiple/nargs=2 default expectations in this parametrization no longer match the converted values.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 85201,
+    "completion_tokens": 23403,
+    "seconds": 193.55
+  },
+  "locations": [
+    {
+      "path": "tests/test_options.py",
+      "quote": "        ([], True, 2, [[1, 2]], ((1, 2),)),",
+      "kind": "tests",
+      "reason": "After the change the default goes through the STRING type for multiple nargs=2, yielding ((\"1\", \"2\"),), not ((1, 2),).",
+      "suggested_change": "Update the expected value to ((\"1\", \"2\"),).",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 208,
+      "line_end": 208,
+      "text": "        ([], True, 2, [[1, 2]], ((1, 2),)),"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case": "pytest-fu-72cac9b1",
+  "strategy": "grep",
+  "intent": "Find locations that must change for the legacy hook-configuration deprecation to be complete.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 89420,
+    "completion_tokens": 42157,
+    "seconds": 524.49
+  },
+  "locations": [
+    {
+      "path": "testing/plugins_integration/pytest.ini",
+      "quote": "    error::pytest.PytestWarning",
+      "kind": "config",
+      "reason": "This integration-test config turns every PytestWarning into an error. The new HOOK_LEGACY_MARKING warning is a PytestDeprecationWarning (a PytestWarning subclass), so any integration plugin still using legacy hook marks/attributes will now fail the run. The main test suite filters this warning in pyproject.toml, but this config was not updated; add an ignore for the new warning (or fix/upgrade the offending plugins).",
+      "suggested_change": "    ignore:.*uses old-style configuration options.*:pytest.PytestDeprecationWarning",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 5,
+      "line_end": 5,
+      "text": "    error::pytest.PytestWarning"
+    },
+    {
+      "path": "doc/en/deprecations.rst",
+      "quote": ".. _legacy-path-hooks-deprecated:",
+      "kind": "docs",
+      "reason": "This cross-reference label names the py.path.local hook-arguments deprecation, but the new hook-marker section was inserted immediately after the label. The label therefore now resolves to the hook-marker section, and existing references to it land on the wrong documentation. The new section needs its own label, and legacy-path-hooks-deprecated should stay attached to the py.path.local hook-arguments section.",
+      "suggested_change": "Add a separate label (for example .. _hook-markers-deprecated:) before the hook-marker section and move legacy-path-hooks-deprecated back to the py.path.local hook-arguments section; update the changelog reference accordingly.",
+      "confidence": 0.55,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 79,
+      "line_end": 79,
+      "text": ".. _legacy-path-hooks-deprecated:"
+    }
+  ]
+}

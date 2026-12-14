@@ -1,0 +1,47 @@
+{
+  "case": "starlette-a59397db",
+  "strategy": "grep",
+  "intent": "add encoding parameter",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 87224,
+    "completion_tokens": 5464,
+    "seconds": 160.54
+  },
+  "locations": [
+    {
+      "path": "starlette/config.py",
+      "quote": "        env_file: str | Path | None = None,\n        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n    ) -> None:",
+      "kind": "other",
+      "reason": "The body of `Config.__init__` now calls `self._read_file(env_file, encoding)`, but `encoding` is never declared as a parameter, so constructing `Config(path, encoding=...)` (as the new docs and test do) fails with TypeError/NameError. Add `encoding: str = \"utf-8\"` to the signature.",
+      "suggested_change": "Add `encoding: str = \"utf-8\"` as a parameter of `Config.__init__`.",
+      "confidence": 1.0,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 52,
+      "line_end": 55,
+      "text": "        env_file: str | Path | None = None,\n        environ: Mapping[str, str] = environ,\n        env_prefix: str = \"\",\n    ) -> None:"
+    },
+    {
+      "path": "tests/test_config.py",
+      "quote": "def test_config_with_encoding(tmpdir: Path) -> None:\n    path = tmpdir / \".env\"\n    path.write_text(\"MESSAGE=Hello \u4e16\u754c\\n\", encoding=\"utf-8\")\n    config = Config(path, encoding=\"utf-8\")\n    assert config.get(\"MESSAGE\") == \"Hello \u4e16\u754c\"",
+      "kind": "tests",
+      "reason": "This test already exercises the new `encoding` keyword, but no other test covers the default UTF-8 path or a non-UTF-8 encoding read; once the signature is fixed, the suite should also cover the default value.",
+      "suggested_change": "Add a test asserting the default UTF-8 decoding and one reading a latin-1 encoded file.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 145,
+      "line_end": 149,
+      "text": "def test_config_with_encoding(tmpdir: Path) -> None:\n    path = tmpdir / \".env\"\n    path.write_text(\"MESSAGE=Hello \u4e16\u754c\\n\", encoding=\"utf-8\")\n    config = Config(path, encoding=\"utf-8\")\n    assert config.get(\"MESSAGE\") == \"Hello \u4e16\u754c\""
+    }
+  ]
+}

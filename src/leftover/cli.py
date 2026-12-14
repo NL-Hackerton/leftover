@@ -78,7 +78,8 @@ def cmd_pr(args: argparse.Namespace) -> int:
     if args.head and _rev(pack.root, args.head) != _rev(pack.root, "HEAD"):
         # Replay mode: the change is base..head, the repository is today's checkout. Useful for
         # asking what an already merged PR still left behind; locations refer to the checkout.
-        print(f"[leftover] note: the checkout is not at --head; reviewing {args.base}...{args.head} against the current checkout", file=sys.stderr)
+        print(f"[leftover] note: the checkout is not at --head; reviewing {args.base}...{args.head} against the current checkout "
+              "(line numbers refer to the checkout, so the already-changed filter is approximate)", file=sys.stderr)
     diff = git_diff(pack.root, args.base, args.head)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

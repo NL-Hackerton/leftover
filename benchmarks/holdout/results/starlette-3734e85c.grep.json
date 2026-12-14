@@ -1,0 +1,32 @@
+{
+  "case": "starlette-3734e85c",
+  "strategy": "grep",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 85435,
+    "completion_tokens": 3112,
+    "seconds": 22.86
+  },
+  "locations": [
+    {
+      "path": "starlette/staticfiles.py",
+      "quote": "        method = scope[\"method\"]\n        request_headers = Headers(scope=scope)\n\n        response = FileResponse(\n            full_path, status_code=status_code, stat_result=stat_result, method=method",
+      "kind": "call_site",
+      "reason": "`StaticFiles.file_response` still passes the deprecated `method` argument to `FileResponse` (and computes the now-unused `method` variable). With the `'method' parameter is not used` warning filter removed from pyproject.toml, every GET/HEAD static file request would raise the DeprecationWarning as an error. Drop `method=method` and the `method = scope[\"method\"]` line.",
+      "suggested_change": "Remove `method=method` from the FileResponse call and delete the unused `method = scope[\"method\"]` assignment.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 187,
+      "line_end": 191,
+      "text": "        method = scope[\"method\"]\n        request_headers = Headers(scope=scope)\n\n        response = FileResponse(\n            full_path, status_code=status_code, stat_result=stat_result, method=method"
+    }
+  ]
+}

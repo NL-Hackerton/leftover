@@ -1,0 +1,32 @@
+{
+  "case": "typer-d731a358",
+  "strategy": "grep",
+  "intent": "The diff removed the `sync-dependencies` config and the branch using it in `pdm_build.py`, but the code that reads that config key was left behind; it will now raise a KeyError when building.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 94192,
+    "completion_tokens": 879,
+    "seconds": 13.95
+  },
+  "locations": [
+    {
+      "path": "pdm_build.py",
+      "quote": "    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n        \"_internal-slim-build\"\n    ][\"sync-dependencies\"]",
+      "kind": "other",
+      "reason": "The diff removed `sync-dependencies` from `pyproject.toml` and stopped using `sync_dependencies` in the dependency loop, but this lookup of the now-removed config key remains and would raise a `KeyError` at build time (and the variable is now unused).",
+      "suggested_change": "Delete the `sync_dependencies` lookup (and its comment) since the key no longer exists in the config.",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 16,
+      "text": "    sync_dependencies: list[str] = context.config.data[\"tool\"][\"tiangolo\"][\n        \"_internal-slim-build\"\n    ][\"sync-dependencies\"]"
+    }
+  ]
+}

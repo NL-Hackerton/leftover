@@ -1,0 +1,32 @@
+{
+  "case": "click-becbde5c",
+  "strategy": "grep",
+  "intent": "The change adds regression tests and a changelog entry for #3449 but contains no source fix.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 88696,
+    "completion_tokens": 13903,
+    "seconds": 127.79
+  },
+  "locations": [
+    {
+      "path": "src/click/_termui_impl.py",
+      "quote": "class MaybeStripAnsi(io.TextIOWrapper):\n    def __init__(self, stream: t.IO[bytes], *, color: bool, **kwargs: t.Any):\n        super().__init__(stream, **kwargs)\n        self.color = color",
+      "kind": "sibling_implementation",
+      "reason": "The closed-file error comes from this wrapper. get_pager_file wraps the underlying buffer (e.g. sys.stdout.buffer, a BytesIOCopy under CliRunner, or a real file buffer) in MaybeStripAnsi; when the wrapper is garbage-collected at the end of the pager context, io.TextIOWrapper's finalizer closes that buffer even though the pager does not own it. The new test_with_echo_via_pager and the tightened test_get_pager_file_nullpager_keeps_stringio_stream assert the pager must not close the stream, but the wrapper still closes it. MaybeStripAnsi needs to flush and detach instead of closing (as _compat._NonClosingTextIOWrapper already does), or get_pager_file must detach it after yielding. Without this source change the change is only tests and a changelog entry, and the new test fails with a closed-file error.",
+      "suggested_change": "Override close/__del__ in MaybeStripAnsi (or detach the wrapper in get_pager_file's finally block) so the wrapped stream is flushed but never closed.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 388,
+      "line_end": 391,
+      "text": "class MaybeStripAnsi(io.TextIOWrapper):\n    def __init__(self, stream: t.IO[bytes], *, color: bool, **kwargs: t.Any):\n        super().__init__(stream, **kwargs)\n        self.color = color"
+    }
+  ]
+}

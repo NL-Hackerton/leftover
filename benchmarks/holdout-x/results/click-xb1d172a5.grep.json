@@ -1,0 +1,32 @@
+{
+  "case": "click-xb1d172a5",
+  "strategy": "grep",
+  "intent": "The change replaces the old Click logo assets with new SVG files and repoints README.md and docs/conf.py at them.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 95163,
+    "completion_tokens": 2195,
+    "seconds": 36.33
+  },
+  "locations": [
+    {
+      "path": "docs/index.rst",
+      "quote": ".. image:: _static/click-logo.png",
+      "kind": "docs",
+      "reason": "The documentation index still embeds the old `click-logo.png`; since the change introduces new logo SVGs and repoints README.md and docs/conf.py, this page must be updated to reference one of the new assets (e.g. `_static/click-vertical.svg`) so the docs no longer show the removed branding.",
+      "suggested_change": "Replace the image target with the new logo asset, for example `.. image:: _static/click-vertical.svg`.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 6,
+      "line_end": 6,
+      "text": ".. image:: _static/click-logo.png"
+    }
+  ]
+}

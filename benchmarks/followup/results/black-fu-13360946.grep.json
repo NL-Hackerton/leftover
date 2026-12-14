@@ -1,0 +1,32 @@
+{
+  "case": "black-fu-13360946",
+  "strategy": "grep",
+  "intent": "The diff changes user-visible formatting behavior (a long line ending in `# type: ignore` is no longer split), but the unreleased Change Log in README.md has no entry for it, unlike every other recent behavior change listed there.",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 87223,
+    "completion_tokens": 27408,
+    "seconds": 382.8
+  },
+  "locations": [
+    {
+      "path": "README.md",
+      "quote": "* *Black* is now able to format Python code that uses positional-only\n  arguments (`/` as described in PEP-570) (#946)",
+      "kind": "docs",
+      "reason": "A new Change Log entry for #1040 belongs after the last unreleased entry.",
+      "suggested_change": "Add an unreleased Change Log entry, e.g. '* *Black* no longer breaks long lines when a `# type: ignore` comment is present (#1040)'.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1051,
+      "line_end": 1052,
+      "text": "* *Black* is now able to format Python code that uses positional-only\n  arguments (`/` as described in PEP-570) (#946)"
+    }
+  ]
+}

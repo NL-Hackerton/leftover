@@ -1,0 +1,32 @@
+{
+  "case": "typer-91724860",
+  "strategy": "grep",
+  "intent": "The test change asserts that hidden commands (decorated, variadic, and hidden subgroups) are not shown in help output even when Rich markup is disabled. In the non-Rich help path, command names come from `TyperGroup.list_commands`, which currently returns every command, hidden or not. It must filter hidden commands so the non-Rich help output matches the Rich path.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 91891,
+    "completion_tokens": 19121,
+    "seconds": 231.24
+  },
+  "locations": [
+    {
+      "path": "typer/core.py",
+      "quote": "        return [n for n, c in self.commands.items()]",
+      "kind": "call_site",
+      "reason": "This is the non-Rich command listing used by the help formatter; hidden commands must be excluded here (e.g. `if not c.hidden`) for the new hidden-command tests to pass when Rich markup is disabled.",
+      "suggested_change": "        return [n for n, c in self.commands.items() if not c.hidden]",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1215,
+      "line_end": 1215,
+      "text": "        return [n for n, c in self.commands.items()]"
+    }
+  ]
+}

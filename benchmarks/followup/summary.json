@@ -89,6 +89,28 @@
         "file the diff does not touch": "3/23",
         "file the diff touches": "4/130"
       }
+    },
+    "grep": {
+      "found": 6,
+      "held_out": 153,
+      "recall": 0.039,
+      "macro_recall": 0.172,
+      "cases_with_a_hit": 6,
+      "verified_predictions": 29,
+      "matching_predictions": 7,
+      "precision_lower_bound": 0.241,
+      "mean_prompt_tokens": 85799,
+      "max_prompt_tokens": 127781,
+      "by_kind": {
+        "code": "2/40",
+        "config": "1/2",
+        "docs": "2/31",
+        "tests": "1/80"
+      },
+      "by_reach": {
+        "file the diff does not touch": "3/23",
+        "file the diff touches": "3/130"
+      }
     }
   },
   "per_case": [
@@ -101,6 +123,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 825851
     },
     {
@@ -112,6 +135,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 331348
     },
     {
@@ -123,6 +147,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 290600
     },
     {
@@ -134,6 +159,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 322920
     },
     {
@@ -145,6 +171,7 @@
       "diff_only": 2,
       "bm25": 2,
       "bm25_128k": 2,
+      "grep": 1,
       "full_prompt_tokens": 205167
     },
     {
@@ -156,6 +183,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 259115
     },
     {
@@ -167,6 +195,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 229712
     },
     {
@@ -178,6 +207,7 @@
       "diff_only": 1,
       "bm25": 1,
       "bm25_128k": 2,
+      "grep": 1,
       "full_prompt_tokens": 160537
     },
     {
@@ -189,6 +219,7 @@
       "diff_only": 1,
       "bm25": 1,
       "bm25_128k": 1,
+      "grep": 1,
       "full_prompt_tokens": 138889
     },
     {
@@ -200,6 +231,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 1035190
     },
     {
@@ -211,6 +243,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 1,
       "full_prompt_tokens": 974878
     },
     {
@@ -222,6 +255,7 @@
       "diff_only": 1,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 1172478
     },
     {
@@ -233,6 +267,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 1262247
     },
     {
@@ -244,6 +279,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 1059410
     },
     {
@@ -255,6 +291,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 1,
+      "grep": 0,
       "full_prompt_tokens": 985382
     },
     {
@@ -266,6 +303,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 974997
     },
     {
@@ -277,6 +315,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 0,
       "full_prompt_tokens": 968221
     },
     {
@@ -288,6 +327,7 @@
       "diff_only": 0,
       "bm25": 0,
       "bm25_128k": 0,
+      "grep": 1,
       "full_prompt_tokens": 887619
     },
     {
@@ -299,6 +339,7 @@
       "diff_only": 0,
       "bm25": 1,
       "bm25_128k": 1,
+      "grep": 1,
       "full_prompt_tokens": 73135
     }
   ],
@@ -312,7 +353,8 @@
         "full": 1,
         "diff_only": 0,
         "bm25": 0,
-        "bm25_128k": 0
+        "bm25_128k": 0,
+        "grep": 0
       },
       "held_out": 3,
       "hits": [
@@ -322,50 +364,6 @@
           "kind": "tests",
           "reason": "The new `Line.contains_unsplittable_type_ignore()` check in `split_line()` prevents splitting a physical source line that ends with a `# type: ignore` comment attached to its last leaf. This assignment is exactly such a line: it is one physical line in the input, is longer than the line limit, and the `# type: ignore` comment is attached to the closing `]` (the last leaf, with no trailing comma). With the change, Black now leaves it on one line, so the expected output in this test data must be updated to the unsplit line; otherwise `test_comments2` fails.",
           "quote": "        parameters.children = [\n            parameters.what_if_this_was_actually_long.children[0],\n            body,\n            parameters.children[-1],\n        ]  # type: ignore"
-        }
-      ]
-    },
-    {
-      "id": "pytest-fu-3a479db1",
-      "repo": "pytest",
-      "commit": "3a479db1",
-      "title": "Rename pathlib hook parameters  (#9363)",
-      "found": {
-        "full": 1,
-        "diff_only": 0,
-        "bm25": 0,
-        "bm25_128k": 0
-      },
-      "held_out": 1,
-      "hits": [
-        {
-          "path": "doc/en/example/nonpython/conftest.py",
-          "line_start": 5,
-          "kind": "call_site",
-          "reason": "This conftest hook implementation still uses the removed `fspath` hook parameter; after the rename it must use `file_path`.",
-          "quote": "def pytest_collect_file(parent, fspath):\n    if fspath.suffix == \".yaml\" and fspath.name.startswith(\"test\"):\n        return YamlFile.from_parent(parent, path=fspath)"
-        }
-      ]
-    },
-    {
-      "id": "pytest-fu-9db9f044",
-      "repo": "pytest",
-      "commit": "9db9f044",
-      "title": "Merge pull request #7438 from bluetech/source-cleanups",
-      "found": {
-        "full": 1,
-        "diff_only": 0,
-        "bm25": 0,
-        "bm25_128k": 0
-      },
-      "held_out": 2,
-      "hits": [
-        {
-          "path": "doc/en/example/assertion/failure_demo.py",
-          "line_start": 200,
-          "kind": "call_site",
-          "reason": "Uses the removed `_pytest._code.compile` alias; replace it with plain `compile(src, name, \"exec\")` and drop the now-unused `_pytest._code` import.",
-          "quote": "    code = _pytest._code.compile(src, name, \"exec\")"
         }
       ]
     }

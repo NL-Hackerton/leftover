@@ -1,0 +1,62 @@
+{
+  "case": "starlette-x0f08970e",
+  "strategy": "grep",
+  "intent": "include functools.partial endpoints in generated OpenAPI schema",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 3,
+    "prompt_tokens": 85317,
+    "completion_tokens": 7036,
+    "seconds": 45.41
+  },
+  "locations": [
+    {
+      "path": "starlette/schemas.py",
+      "quote": "elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):",
+      "kind": "sibling_implementation",
+      "reason": "The new test passes functools.partial endpoints. inspect.isfunction/ismethod are False for a partial, so it falls into the class branch and no endpoint is recorded. The endpoint must be unwrapped (e.g. while isinstance(endpoint, functools.partial): endpoint = endpoint.func) before this check.",
+      "suggested_change": "Unwrap functools.partial before the isfunction/ismethod check.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 73,
+      "line_end": 73,
+      "text": "            elif inspect.isfunction(route.endpoint) or inspect.ismethod(route.endpoint):"
+    },
+    {
+      "path": "starlette/schemas.py",
+      "quote": "endpoints_info.append(EndpointInfo(path, method.lower(), route.endpoint))",
+      "kind": "sibling_implementation",
+      "reason": "Even with the branch fixed, storing the partial object would make parse_docstring read functools.partial's own __doc__ instead of the wrapped endpoint's docstring, so the unwrapped endpoint must be stored here.",
+      "suggested_change": "Append the unwrapped endpoint instead of the partial.",
+      "confidence": 0.78,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 78,
+      "line_end": 78,
+      "text": "                    endpoints_info.append(EndpointInfo(path, method.lower(), route.endpoint))"
+    },
+    {
+      "path": "starlette/schemas.py",
+      "quote": "if not hasattr(route.endpoint, method):\n                        continue\n                    func = getattr(route.endpoint, method)",
+      "kind": "sibling_implementation",
+      "reason": "A partial of an HTTPEndpoint class exposes none of the get/post/query handlers (hasattr is False for every method), so unwrapping is required before hasattr/getattr for the class-based branch too.",
+      "suggested_change": "Use the unwrapped endpoint for hasattr/getattr.",
+      "confidence": 0.85,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 82,
+      "line_end": 84,
+      "text": "                    if not hasattr(route.endpoint, method):\n                        continue\n                    func = getattr(route.endpoint, method)"
+    }
+  ]
+}

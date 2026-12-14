@@ -1,0 +1,16 @@
+{
+  "case": "httpx-4fbf2751",
+  "strategy": "grep",
+  "intent": "find_outdated_duplicate_branches",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 89028,
+    "completion_tokens": 19778,
+    "seconds": 230.85
+  },
+  "locations": []
+}

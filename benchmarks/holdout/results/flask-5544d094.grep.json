@@ -1,0 +1,32 @@
+{
+  "case": "flask-5544d094",
+  "strategy": "grep",
+  "intent": "The diff removes the only use of `_app_ctx_stack` in tests/test_cli.py, so the import must be dropped to avoid an unused import.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 84371,
+    "completion_tokens": 21406,
+    "seconds": 372.47
+  },
+  "locations": [
+    {
+      "path": "tests/test_cli.py",
+      "quote": "from flask import _app_ctx_stack",
+      "kind": "tests",
+      "reason": "The hunk in test_app_cli_has_app_context deleted the `stack_size = len(_app_ctx_stack._local.stack)` line, leaving `_app_ctx_stack` imported but unused in the file; remove the import (or it will fail linting).",
+      "suggested_change": "Delete the line `from flask import _app_ctx_stack`.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 16,
+      "line_end": 16,
+      "text": "from flask import _app_ctx_stack"
+    }
+  ]
+}

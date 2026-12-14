@@ -36,8 +36,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file leftover-report/leftover.md --edit-last --create-if-none
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: leftover-report
-          path: leftover-report/

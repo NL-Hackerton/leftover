@@ -1,0 +1,47 @@
+{
+  "case": "httpx-xa761e17a",
+  "strategy": "grep",
+  "intent": "complete the is_* status-code helper change",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 89877,
+    "completion_tokens": 18587,
+    "seconds": 324.27
+  },
+  "locations": [
+    {
+      "path": "httpx/_models.py",
+      "quote": "    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers",
+      "kind": "other",
+      "reason": "codes.is_redirect() now means any 3xx status, but Response.is_redirect still requires a Location header. The client has been switched to response.has_redirect_location, which does not exist, so is_redirect must be reduced to the plain 3xx check and a separate has_redirect_location property added. The sibling is_informational/is_success properties (the new test calls response.is_informational) are also missing from this block.",
+      "suggested_change": "    @property\n    def is_informational(self) -> bool:\n        return codes.is_informational(self.status_code)\n\n    @property\n    def is_success(self) -> bool:\n        return codes.is_success(self.status_code)\n\n    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code)\n\n    @property\n    def has_redirect_location(self) -> bool:\n        return self.is_redirect and \"location\" in self.headers",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1406,
+      "line_end": 1408,
+      "text": "    @property\n    def is_redirect(self) -> bool:\n        return codes.is_redirect(self.status_code) and \"location\" in self.headers"
+    },
+    {
+      "path": "httpx/_models.py",
+      "quote": "        message = (\n            \"{0.status_code} {error_type}: {0.reason_phrase} for url: {0.url}\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )",
+      "kind": "other",
+      "reason": "raise_for_status() still only raises for 4xx/5xx and uses the old '403 Client Error: Forbidden ...' message format. The new tests in tests/models/test_responses.py expect it to raise for informational (101) and redirect (303, including the redirect location) responses as well, with messages such as \"Informational response '101 Switching Protocols' for url ...\", \"Redirect response '303 See Other' ...\", \"Client error '403 Forbidden' ...\", and \"Server error '500 Internal Server Error' ...\". The branches below the template must also dispatch on is_informational/is_redirect/is_client_error/is_server_error.",
+      "suggested_change": "        error_type = None\n        if self.is_informational:\n            error_type = \"Informational response\"\n        elif self.is_redirect:\n            error_type = \"Redirect response\"\n        elif self.is_client_error:\n            error_type = \"Client error\"\n        elif self.is_server_error:\n            error_type = \"Server error\"\n\n        message = (\n            f\"{error_type} '{self.status_code} {self.reason_phrase}' for url '{self.url}'\\n\"\n            f\"For more information check: https://httpstatuses.com/{self.status_code}\"\n        )\n        raise HTTPStatusError(message, request=request, response=self)",
+      "confidence": 0.85,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1414,
+      "line_end": 1417,
+      "text": "        message = (\n            \"{0.status_code} {error_type}: {0.reason_phrase} for url: {0.url}\\n\"\n            \"For more information check: https://httpstatuses.com/{0.status_code}\"\n        )"
+    }
+  ]
+}

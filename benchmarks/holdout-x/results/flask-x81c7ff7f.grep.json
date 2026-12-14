@@ -1,0 +1,47 @@
+{
+  "case": "flask-x81c7ff7f",
+  "strategy": "grep",
+  "intent": "The change makes Flask's response use relative Location headers. Tests that assert absolute redirect URLs must be updated to expect relative ones.",
+  "score": {
+    "held_out": 2,
+    "found": 2,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 85045,
+    "completion_tokens": 3441,
+    "seconds": 73.02
+  },
+  "locations": [
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "    assert \"http://localhost/auth/login\" == response.headers[\"Location\"]",
+      "kind": "tests",
+      "reason": "The redirect Location header is now relative, so this assertion should expect \"/auth/login\" like the equivalent test in docs/tutorial/tests.rst.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/auth/login\"",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 14,
+      "line_end": 14,
+      "text": "    assert \"http://localhost/auth/login\" == response.headers[\"Location\"]"
+    },
+    {
+      "path": "examples/tutorial/tests/test_auth.py",
+      "quote": "    assert response.headers[\"Location\"] == \"http://localhost/\"",
+      "kind": "tests",
+      "reason": "Same absolute-redirect assertion for the login redirect; it must expect the relative Location \"/\" after this change.",
+      "suggested_change": "assert response.headers[\"Location\"] == \"/\"",
+      "confidence": 0.95,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 45,
+      "line_end": 45,
+      "text": "    assert response.headers[\"Location\"] == \"http://localhost/\""
+    }
+  ]
+}

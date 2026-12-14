@@ -1,0 +1,47 @@
+{
+  "case": "rich-xba2806e7",
+  "strategy": "grep",
+  "intent": "no_wrap",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 72766,
+    "completion_tokens": 18053,
+    "seconds": 266.27
+  },
+  "locations": [
+    {
+      "path": "rich/text.py",
+      "quote": "        no_wrap = pick_bool(no_wrap, self.no_wrap, False) or overflow == \"ignore\"",
+      "kind": "config",
+      "reason": "The new early-continue in Text.wrap skips rstrip_end, justify, and truncate for every no_wrap text, not just soft-wrapped text. no_wrap=True with overflow='ellipsis' (used by Table columns) will no longer ellipsize or justify. The skip needs to be gated on the soft-wrap case (overflow == 'ignore'), or the post-processing must remain for other overflow methods.",
+      "suggested_change": "Split soft_wrap from no_wrap: only skip post-processing when overflow == \"ignore\"; otherwise keep the existing rstrip/justify/truncate path.",
+      "confidence": 0.75,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1227,
+      "line_end": 1227,
+      "text": "        no_wrap = pick_bool(no_wrap, self.no_wrap, False) or overflow == \"ignore\""
+    },
+    {
+      "path": "tests/test_text.py",
+      "quote": "    assert lines[2] == Text(\"baz \")",
+      "kind": "tests",
+      "reason": "No regression test covers the soft_wrap/no_wrap whitespace behavior. A test should be added alongside the existing wrap tests asserting that soft-wrapped text keeps its trailing whitespace, and that ordinary no_wrap text still applies overflow/justification.",
+      "suggested_change": "Add a test such as: Text('foo bar  ').wrap(Console(), 20, no_wrap=True, overflow='ignore') preserves the trailing spaces; and no_wrap with overflow='ellipsis' still truncates with an ellipsis.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 473,
+      "line_end": 473,
+      "text": "    assert lines[2] == Text(\"baz \")"
+    }
+  ]
+}

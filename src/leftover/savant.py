@@ -30,7 +30,9 @@ def client() -> openai.OpenAI:
     key = os.environ.get("SUBQ_API_KEY")
     if not key:
         raise SystemExit("SUBQ_API_KEY is not set. Create a key at https://console.subq.ai")
-    return openai.OpenAI(api_key=key, base_url=BASE_URL, timeout=3600, max_retries=0)
+    # Generous read timeout: large requests can reason for many minutes before the first
+    # token, but a stalled connection should still fail and be retried.
+    return openai.OpenAI(api_key=key, base_url=BASE_URL, timeout=openai.Timeout(1800, connect=30), max_retries=0)
 
 
 def complete(

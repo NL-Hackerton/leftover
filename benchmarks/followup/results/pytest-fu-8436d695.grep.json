@@ -1,0 +1,32 @@
+{
+  "case": "pytest-fu-8436d695",
+  "strategy": "grep",
+  "intent": "Introduce PytestRemovedIn7Warning/PytestRemovedIn8Warning, use them for deprecations, and turn the current major's warning into an error by default.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 91141,
+    "completion_tokens": 27169,
+    "seconds": 614.96
+  },
+  "locations": [
+    {
+      "path": "doc/en/reference/reference.rst",
+      "quote": ".. autoclass:: pytest.PytestDeprecationWarning\n   :show-inheritance:",
+      "kind": "docs",
+      "reason": "The new public warning classes PytestRemovedIn7Warning and PytestRemovedIn8Warning are exported from pytest/__init__.py (and added to __all__) but are missing from the warnings reference; they need autoclass entries next to PytestDeprecationWarning so the public API stays documented.",
+      "suggested_change": "Add autoclass entries for pytest.PytestRemovedIn7Warning and pytest.PytestRemovedIn8Warning after PytestDeprecationWarning.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1130,
+      "line_end": 1131,
+      "text": ".. autoclass:: pytest.PytestDeprecationWarning\n   :show-inheritance:"
+    }
+  ]
+}

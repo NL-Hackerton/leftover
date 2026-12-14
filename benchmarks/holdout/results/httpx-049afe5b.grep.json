@@ -1,0 +1,32 @@
+{
+  "case": "httpx-049afe5b",
+  "strategy": "grep",
+  "intent": "Enable disallow_incomplete_defs",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88449,
+    "completion_tokens": 18075,
+    "seconds": 477.14
+  },
+  "locations": [
+    {
+      "path": "tests/conftest.py",
+      "quote": "def serve_in_thread(server: Server):",
+      "kind": "tests",
+      "reason": "With disallow_incomplete_defs now enabled, this function is partially annotated: it has `server: Server` but no return annotation, so mypy will flag it. It needs a return annotation such as `-> typing.Iterator[TestServer]`, matching the adjacent `server()` fixture that this diff updated.",
+      "suggested_change": "def serve_in_thread(server: Server) -> typing.Iterator[TestServer]:",
+      "confidence": 0.92,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 293,
+      "line_end": 293,
+      "text": "def serve_in_thread(server: Server):"
+    }
+  ]
+}

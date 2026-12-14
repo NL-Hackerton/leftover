@@ -1,0 +1,32 @@
+{
+  "case": "click-xb36e3ede",
+  "strategy": "grep",
+  "intent": "Allow multiple=True with flag options",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 86938,
+    "completion_tokens": 1662,
+    "seconds": 15.37
+  },
+  "locations": [
+    {
+      "path": "tests/test_options.py",
+      "quote": "        (\n            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\",\n        ),",
+      "kind": "tests",
+      "reason": "This parametrized case asserts the TypeError that the diff removes from Option.__init__. With the check gone, click.Option([\"-a\"], multiple=True, is_flag=True) no longer raises, so this case must be removed or changed to assert the new allowed behavior.",
+      "suggested_change": "Remove this parametrized case (or replace it with a test asserting that multiple=True with is_flag=True is accepted).",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 914,
+      "line_end": 917,
+      "text": "        (\n            {\"multiple\": True, \"is_flag\": True},\n            \"'multiple' is not valid with 'is_flag', use 'count'.\",\n        ),"
+    }
+  ]
+}

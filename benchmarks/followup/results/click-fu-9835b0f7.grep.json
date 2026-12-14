@@ -1,0 +1,47 @@
+{
+  "case": "click-fu-9835b0f7",
+  "strategy": "grep",
+  "intent": "Replace the pager's binary/TextIOWrapper stream plumbing with a text _PagerWriter, and make the temp-file pager open a text file with the chosen encoding and errors='replace'.",
+  "score": {
+    "held_out": 8,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 92050,
+    "completion_tokens": 36544,
+    "seconds": 662.59
+  },
+  "locations": [
+    {
+      "path": "tests/test_termui.py",
+      "quote": "def test_get_pager_file_with_real_pager_binary_stream(\n    monkeypatch, capfd, writer, color, expected\n):\n    \"\"\"A real pager should exercise the BinaryIO branch.\"\"\"",
+      "kind": "tests",
+      "reason": "The pipe pager now hands out a text stream (subprocess.Popen(..., text=True) cast to TextIO) wrapped in _PagerWriter; there is no BinaryIO branch left, so this test name and docstring still describe the old implementation.",
+      "suggested_change": "Rename the test to refer to the text stream and update the docstring to describe the _PagerWriter path.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 726,
+      "line_end": 729,
+      "text": "def test_get_pager_file_with_real_pager_binary_stream(\n    monkeypatch, capfd, writer, color, expected\n):\n    \"\"\"A real pager should exercise the BinaryIO branch.\"\"\""
+    },
+    {
+      "path": "tests/test_termui.py",
+      "quote": "    # Drop the wrapper reference and force finalization: the old bug closed the\n    # borrowed buffer when the TextIOWrapper built by get_pager_file was\n    # garbage-collected.",
+      "kind": "tests",
+      "reason": "get_pager_file now yields a _PagerWriter, not a TextIOWrapper; the comment explaining the borrowed-stream regression names a wrapper that no longer exists.",
+      "suggested_change": "Replace 'TextIOWrapper' with '_PagerWriter' in the comment.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 863,
+      "line_end": 865,
+      "text": "    # Drop the wrapper reference and force finalization: the old bug closed the\n    # borrowed buffer when the TextIOWrapper built by get_pager_file was\n    # garbage-collected."
+    }
+  ]
+}

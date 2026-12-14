@@ -1,0 +1,32 @@
+{
+  "case": "typer-x06fce7dc",
+  "strategy": "grep",
+  "intent": "The parser now resolves a variadic argument's default even when no env var is configured, but that path has no regression coverage: the only list-argument fixture with a default also sets `envvar=\"NAMES\"`, so it already worked before the parser change.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 63541,
+    "completion_tokens": 22348,
+    "seconds": 420.64
+  },
+  "locations": [
+    {
+      "path": "tests/test_types.py",
+      "quote": "def hello_all(names: list[str] = typer.Argument([\"World\"], envvar=\"NAMES\")) -> None:",
+      "kind": "tests",
+      "reason": "`hello_all` is the only list argument with a default, and it sets an env var, so it does not exercise the no-envvar default path fixed by this change. Add a companion list argument (with a non-empty default and no envvar) and a test asserting the default value is used when no CLI value is given.",
+      "suggested_change": "Add a `hello_default` command with `names: list[str] = typer.Argument([\"World\"])` and a test invoking it with no arguments, asserting `Hello World!` is printed.",
+      "confidence": 0.6,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 34,
+      "line_end": 34,
+      "text": "def hello_all(names: list[str] = typer.Argument([\"World\"], envvar=\"NAMES\")) -> None:"
+    }
+  ]
+}

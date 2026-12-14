@@ -21,20 +21,20 @@ $ leftover pr . --base a335ade1^ --head a335ade1          # the diff of PR #9363
 >   ```
 > - **`src/_pytest/hookspec.py:357`** (docs) Stale hook documentation: after this change the new parameter is module_path, not fspath.
 
-The whole-repository request found it in both benchmark runs. The same model given the diff plus the touched files, or the diff plus BM25-retrieved chunks (about 25K or 95K tokens), missed it every time ([results](benchmarks/followup/results/), [second run](benchmarks/followup/results-run2/)).
+The whole-repository request found it in both benchmark runs. The same model given the diff plus the touched files, or the diff plus BM25-retrieved chunks (about 25K or 95K tokens), missed it every time; a grep for the changed identifiers found it too, because the old name `fspath` is in that file ([results](benchmarks/followup/results/), [second run](benchmarks/followup/results-run2/)).
 
 **Measured on real git history** (same model, prompt, schema and verifier; only the context differs):
 
-| | Whole repo, one request | Diff + touched files | Diff + BM25, ~25K tokens | Diff + BM25, ~95K tokens |
-|---|---|---|---|---|
-| 19 real PRs that later needed a follow-up fix: PRs where it found an edit from that fix (run 1 / run 2) | **8 / 8** | 4 / 5 | 4 / 5 | 5 / – |
-| 68 half-finished real commits: mean share of the missing edits found | **58%** | 35% | 45% | 54% |
-| 21 of them where the missing edit is in a file the diff never touches (run 1 / run 2) | **66% / 61%** | 10% / 14% | 44% / 42% | 56% / – |
-| Mean prompt tokens per request | 570K-640K | 17K-56K | 23K-29K | 91K-101K |
+| | Whole repo, one request | Diff + touched files | Diff + BM25, ~25K tokens | Diff + BM25, ~95K tokens | Diff + grep of changed names, ~80K tokens |
+|---|---|---|---|---|---|
+| 19 real PRs that later needed a follow-up fix: PRs where it found an edit from that fix (run 1 / run 2) | **8 / 8** | 4 / 5 | 4 / 5 | 5 / – | 6 / – |
+| 68 half-finished real commits: mean share of the missing edits found | **58%** | 35% | 45% | 54% | 48% |
+| 21 of them where the missing edit is in a file the diff never touches (run 1 / run 2) | **66% / 61%** | 10% / 14% | 44% / 42% | 56% / – | 54% / – |
+| Mean prompt tokens per request | 570K-640K | 17K-56K | 23K-29K | 91K-101K | 75K-86K |
 
 <p>Table 1. Headline results. Per-case data, a second run, and the cases where retrieval wins are under Benchmarks.</p>
 
-Whole-repository context was best on every set. A larger retrieval budget narrows the gap on synthetic held-out hunks, but on the real follow-up PRs four times the retrieval budget still found the forgotten edit in 5 PRs versus 8.
+Whole-repository context was best on every set. Bigger retrieval budgets and an identifier grep narrow the gap on the synthetic held-out hunks; on the real follow-up PRs they found the forgotten edit in 5-6 PRs versus 8.
 
 ## Why this needs a long context
 
@@ -72,6 +72,8 @@ uvx --from git+https://github.com/NL-Hackerton/leftover@v0.1.0 leftover pr path/
 
 GitHub Actions: [`examples/github-action.yml`](examples/github-action.yml) runs on PRs labelled `leftover` (not on forks, which have no secrets), pins the release, keeps one PR comment up to date with links to the lines, and uploads SARIF.
 
+**In CI, on this repository.** [PR #1](https://github.com/NL-Hackerton/leftover/pull/1) renames `--fail-on-leftover` to `--fail-on-found` in the argument parser only. With the `leftover` label, the [workflow](.github/workflows/leftover.yml) read the repository and the diff in one request (33,820 tokens, 17 s of model time) and commented: README line 67 and two calls in `tests/test_cli.py` still use the old flag ([the comment](docs/example-pr-comment.md)).
+
 `--head` also replays history: if the checkout is not at `--head`, Leftover reviews `base...head` against the current checkout and says so. That is how the pytest example above asks what PR #9363 still left behind three days later.
 
 **Time and size.** Measured over the 87 whole-repository benchmark requests (time of the successful request, reasoning `high`):
@@ -95,10 +97,11 @@ Two benchmarks built from real git history. In both, Leftover sees the diff and 
 - **Diff + touched files**: the diff plus the complete current text of every file it touches (what a diff-aware reviewer sees).
 - **Diff + BM25, ~25K tokens**: the diff plus the 24 repository chunks (about 4,000 characters each) that BM25 ranks highest for the diff and PR title, sized for a 32K-token model.
 - **Diff + BM25, ~95K tokens**: the same with 100 chunks, sized for a 128K-token model.
+- **Diff + grep of changed names, ~80K tokens**: what an agent with grep would read. Every identifier on an added or removed diff line (old names first, rarest first) is searched for as a whole word, and the 25 lines around each hit are included until about 340,000 characters.
 
 A prediction counts only if it is `verified` (its quote exists in the named file and is not inside lines the diff already changed) and overlaps a ground-truth hunk within ±3 lines. "Precision" is a lower bound: a verified suggestion outside the ground truth may still be a real leftover. Whole-repository runs made 99 such suggestions; we reviewed 24 sampled at random: 12 are edits the change really needs, 2 optional, 1 unclear, 9 wrong, all 9 from one typing-config change ([review](benchmarks/extras-review.md)).
 
-The whole-repository, diff-only and 25K-retrieval conditions were run twice on the follow-up set and the cross-file set (Savant samples at temperature 1); the 95K-retrieval condition once.
+The whole-repository, diff-only and 25K-retrieval conditions were run twice on the follow-up set and the cross-file set (Savant samples at temperature 1); the 95K-retrieval and grep conditions once.
 
 ### Benchmark 1: real follow-up commits
 
@@ -112,10 +115,11 @@ Commits whose message says they finish an earlier PR ("Fix hook param name in no
 | Diff + touched files | 4/19 / 5/19 | 12% / 13% | 22% | 55,805 |
 | Diff + BM25, ~25K tokens | 4/19 / 5/19 | 12% / 14% | 21% | 29,258 |
 | Diff + BM25, ~95K tokens | 5/19 / – | 17% / – | 29% | 100,616 |
+| Diff + grep of changed names | 6/19 / – | 17% / – | 24% | 85,799 |
 
 <p>Table 5. Real follow-up commits</p>
 
-Location-level recall is low for every condition (10 of 153 locations at best) because two follow-ups are large sweeps (70 and 35 hunks, e.g. "Replace remaining occurrences of dispatch with transport"); per-PR numbers are the fairer view. Where the forgotten edit is in a file the original diff never touched, run 1 found 6 of 23 with the whole repository, 0 with diff-only, 1 and 3 with the two retrieval budgets.
+Location-level recall is low for every condition (10 of 153 locations at best) because two follow-ups are large sweeps (70 and 35 hunks, e.g. "Replace remaining occurrences of dispatch with transport"); per-PR numbers are the fairer view. Where the forgotten edit is in a file the original diff never touched, run 1 found 6 of 23 with the whole repository, 0 with diff-only, 1 and 3 with the two BM25 budgets and 3 with grep.
 
 ### Benchmark 2: held-out hunks of real commits
 
@@ -127,16 +131,17 @@ Random recent multi-file commits (2-10 files, 3-20 hunks) from httpx, click, fla
 | Diff + touched files | 35% | 27/68 | 47% | 10% / 14% | 64% | 16,903 |
 | Diff + BM25, ~25K tokens | 45% | 38/68 | 46% | 44% / 42% | 55% | 23,524 |
 | Diff + BM25, ~95K tokens | 54% | 43/68 | 53% | 56% / – | 44% | 91,702 |
+| Diff + grep of changed names | 48% | 40/68 | 46% | 54% / – | 60% | 74,722 |
 
 <p>Table 6. Held-out hunks (mean recall per change unless stated)</p>
 
-When the missing edit sits in a file the diff already shows, the smaller contexts are as good (diff-only finds 24 of 40 such locations, whole repository 21) and more precise; whole-repository runs suggest more extra locations. With a 95K-token retrieval budget, BM25 comes close on the random set; the gap that remains is in edits outside the diff's files (whole repository 29 of 54, 95K retrieval 25, 25K retrieval 20, diff-only 6).
+When the missing edit sits in a file the diff already shows, the smaller contexts are as good (diff-only finds 24 of 40 such locations, whole repository 21) and more precise; whole-repository runs suggest more extra locations. With a 95K-token budget, BM25 comes close on the random set; the gap that remains is in edits outside the diff's files (whole repository 29 of 54, BM25 ~95K 25, grep 23, BM25 ~25K 20, diff-only 6).
 
-| Prompt tokens of the whole-repository request | Cases | Whole repository | Diff + touched files | BM25 ~25K | BM25 ~95K |
-|---|---|---|---|---|---|
-| under 300K | 47 | **33** | 22 | 31 | 31 |
-| 300K-1M | 17 | **10** | 4 | 3 | 5 |
-| 1M-3M | 23 | 11 | 5 | 8 | **12** |
+| Prompt tokens of the whole-repository request | Cases | Whole repository | Diff + touched files | BM25 ~25K | BM25 ~95K | grep |
+|---|---|---|---|---|---|---|
+| under 300K | 47 | **33** | 22 | 31 | 31 | 30 |
+| 300K-1M | 17 | **10** | 4 | 3 | 5 | 7 |
+| 1M-3M | 23 | 11 | 5 | 8 | **12** | 9 |
 
 <p>Table 7. Cases with a hit by repository size, both benchmarks, run 1</p>
 
@@ -144,20 +149,20 @@ The advantage is largest for repositories of 300K-1M tokens. Above 1M tokens (py
 
 ### What retrieval misses
 
-Cases where the whole-repository request found an edit the maintainers made and every reduced context missed it (run 1; full list in `full_only` of [`benchmarks/followup/summary.json`](benchmarks/followup/summary.json) and [`benchmarks/holdout-summary.json`](benchmarks/holdout-summary.json)):
+Cases where the whole-repository request found an edit the maintainers made and all four reduced contexts missed it (run 1; listed as `full_only` in [`benchmarks/followup/summary.json`](benchmarks/followup/summary.json) and [`benchmarks/holdout-summary.json`](benchmarks/holdout-summary.json)):
 
 | Change | What Leftover pointed at | Was that file in the reduced contexts? |
 |---|---|---|
-| pytest #9363 "Rename pathlib hook parameters" | `doc/en/example/nonpython/conftest.py:5` still implements `pytest_collect_file(parent, fspath)`; fixed 3 days later in #9373 | In none of them |
-| pytest #7438 "source-cleanups" (removes `_pytest._code.compile`) | `doc/en/example/assertion/failure_demo.py:200` still calls the removed alias; fixed later in "Use builtin compile in doc example" | In none of them |
-| black #1040 "Don't break long lines when `type: ignore` is present" | Test fixture `tests/data/comments2.py:238` whose expected output changes; fixed in #1059 "Fix missed cases in the `# type: ignore` logic" | Retrieved by both BM25 budgets, not flagged |
-| typer "Ensure that an envvar set for a `typer.Option` list is split on whitespace" | `typer/core.py:669`: `TyperOption.value_from_envvar` returns the raw string, so list options are not split | In none of them |
+| black #1040 "Don't break long lines when `type: ignore` is present" | Test fixture `tests/data/comments2.py:238` whose expected output changes; fixed in #1059 "Fix missed cases in the `# type: ignore` logic" | Retrieved by both BM25 budgets and by grep, not flagged |
 | httpx #1246 "Event hooks" (cross-file case) | `tests/client/test_properties.py:51`: the new `event_hooks` property is never exercised | In none of them |
+| typer "Ensure that an envvar set for a `typer.Option` list is split on whitespace" (cross-file case) | `tests/test_others.py:337`: no test drives the new list-envvar path | Only in BM25 ~95K, not flagged |
 | click "Implement Unix line endings for shell completion output" | `tests/test_shell_completion.py:371` asserts on `result.output`, which normalises CRLF, so it cannot catch the regression | In all of them (a touched file), not flagged |
 
 <p>Table 8. Edits found only with the whole repository in context</p>
 
-Retrieval wins too: in 9 of the 68 held-out changes and 1 of the 19 follow-ups a reduced context found an edit the whole-repository request missed (for example flask "Preserve HttpOnly flag when deleting session cookie" and starlette "Ignore malformed `Host` header"). All cases are listed in `per_case` of the summary files.
+Two more follow-up cases were missed by diff-only and both BM25 budgets but found by grep as well as by the whole repository: pytest #9363 (the example plugin above) and pytest #7438, whose removed `_pytest._code.compile` alias was still called in `doc/en/example/assertion/failure_demo.py`. Grep finds leftovers that still contain the old name. It cannot reach places that share no name with the diff, such as the untested `event_hooks` property, and having the right file in context is not enough on its own, as the black fixture and the CRLF test show.
+
+Retrieval wins too: in 11 of the 68 held-out changes and 1 of the 19 follow-ups a reduced context found an edit the whole-repository request missed (for example flask "Preserve HttpOnly flag when deleting session cookie" and starlette "Ignore malformed `Host` header"). All cases are listed in `per_case` of the summary files.
 
 ### Reproduce
 
@@ -166,8 +171,8 @@ git clone https://github.com/encode/httpx corpora/httpx   # see benchmarks/corpo
 python -m leftover.holdout build corpora/httpx --cases 7 --scan 600 --work cases/       # seed 11
 python -m leftover.holdout build corpora/httpx --cases 3 --scan 800 --seed 23 --cross-file --work cases-x/
 python -m leftover.followups build corpora/pytest 3a479db1 a335ade1 --work followup/
-python -m leftover.holdout run cases/ --out results/ --strategies full,diff_only,bm25,bm25_128k
-python -m leftover.holdout summarize cases/:results/ --strategies full,diff_only,bm25,bm25_128k --markdown table.md
+python -m leftover.holdout run cases/ --out results/ --strategies full,diff_only,bm25,bm25_128k,grep
+python -m leftover.holdout summarize cases/:results/ --strategies full,diff_only,bm25,bm25_128k,grep --markdown table.md
 ```
 
 All cases, model answers, scores and the `usage` of every request are in [`benchmarks/`](benchmarks/).

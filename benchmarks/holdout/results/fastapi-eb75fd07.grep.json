@@ -1,0 +1,16 @@
+{
+  "case": "fastapi-eb75fd07",
+  "strategy": "grep",
+  "intent": "I check all touched code paths and docs for the frontend fallback: the only behavior changes are in `_is_frontend_navigation_request` and its tests. The documented statement that missing JS/CSS/image assets still return 404 remains true for those asset requests, because they do not send an HTML `Accept` header; a client explicitly accepting HTML is treated as navigation. No other file in the provided repository state needs a corresponding change.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 69329,
+    "completion_tokens": 29695,
+    "seconds": 521.2
+  },
+  "locations": []
+}

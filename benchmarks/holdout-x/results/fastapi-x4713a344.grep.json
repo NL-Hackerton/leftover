@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-x4713a344",
+  "strategy": "grep",
+  "intent": "Remove Render from the sponsor listings and everything generated from or referencing that sponsorship.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 87815,
+    "completion_tokens": 1234,
+    "seconds": 13.7
+  },
+  "locations": [
+    {
+      "path": "docs/en/docs/deployment/cloud.md",
+      "quote": "* [Render](https://docs.render.com/deploy-fastapi?utm_source=deploydoc&utm_medium=referral&utm_campaign=fastapi)",
+      "kind": "docs",
+      "reason": "The Cloud Providers - Sponsors section lists Render as a FastAPI sponsor with the same deploy-docs link that was removed from sponsors.yml/README.md; once the sponsorship ends this entry must be removed too (leaving Railway).",
+      "suggested_change": "Delete the Render bullet, keeping the Railway entry.",
+      "confidence": 0.85,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 23,
+      "line_end": 23,
+      "text": "* [Render](https://docs.render.com/deploy-fastapi?utm_source=deploydoc&utm_medium=referral&utm_campaign=fastapi)"
+    }
+  ]
+}

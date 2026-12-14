@@ -1,0 +1,32 @@
+{
+  "case": "rich-x720800e6",
+  "strategy": "grep",
+  "intent": "fix tab size issue",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 60935,
+    "completion_tokens": 10818,
+    "seconds": 94.83
+  },
+  "locations": [
+    {
+      "path": "tests/test_text.py",
+      "quote": "    assert text.get_style_at_offset(console, 2).meta == expected",
+      "kind": "tests",
+      "reason": "The change advertises a fix for the Text.expand_tabs assertion error but adds no regression test for tab expansion (especially the tab_size=None case). Add a Text test covering expand_tabs alongside the existing Text method tests.",
+      "suggested_change": "Add a test such as test_expand_tabs that constructs Text with a tab, leaves tab_size as None, and verifies expand_tabs uses the console/default tab size without asserting.",
+      "confidence": 0.55,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 885,
+      "line_end": 885,
+      "text": "    assert text.get_style_at_offset(console, 2).meta == expected"
+    }
+  ]
+}

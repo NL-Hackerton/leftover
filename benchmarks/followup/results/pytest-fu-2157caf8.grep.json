@@ -1,0 +1,47 @@
+{
+  "case": "pytest-fu-2157caf8",
+  "strategy": "grep",
+  "intent": "Ensure importlib-based imports register modules in sys.modules so dataclasses/pickle work.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 98928,
+    "completion_tokens": 25372,
+    "seconds": 478.24
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_py/path.py",
+      "quote": "            mod = importlib.util.module_from_spec(spec)\n            spec.loader.exec_module(mod)\n            return mod",
+      "kind": "sibling_implementation",
+      "reason": "This is the legacy importlib sibling of _pytest.pathlib.import_path. It still executes the module spec without putting the module into sys.modules (or creating missing parent modules), so the dataclass/pickle failure remains for py.path.local.pyimport(ensuresyspath='importlib'). It should mirror the new importlib behavior.",
+      "suggested_change": "Register mod in sys.modules under modname before exec_module, and create/import missing parent modules as import_path now does.",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1100,
+      "line_end": 1102,
+      "text": "            mod = importlib.util.module_from_spec(spec)\n            spec.loader.exec_module(mod)\n            return mod"
+    },
+    {
+      "path": "testing/_py/test_local.py",
+      "quote": "    def test_pyimport_doesnt_use_sys_modules(self, tmpdir):\n        p = tmpdir.ensure(\"file738jsk.py\")\n        mod = p.pyimport(**self.OPTS)\n        assert mod.__name__ == \"file738jsk\"\n        assert \"file738jsk\" not in sys.modules",
+      "kind": "tests",
+      "reason": "This test explicitly asserts the old behavior that the importlib pyimport path does not populate sys.modules. If the sibling implementation is brought in line with the change, this assertion must be inverted/renamed and the test should clean up the inserted module.",
+      "suggested_change": "Change the test to assert that the imported module is in sys.modules, rename it accordingly, and remove the module in cleanup.",
+      "confidence": 0.55,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 1152,
+      "line_end": 1156,
+      "text": "    def test_pyimport_doesnt_use_sys_modules(self, tmpdir):\n        p = tmpdir.ensure(\"file738jsk.py\")\n        mod = p.pyimport(**self.OPTS)\n        assert mod.__name__ == \"file738jsk\"\n        assert \"file738jsk\" not in sys.modules"
+    }
+  ]
+}

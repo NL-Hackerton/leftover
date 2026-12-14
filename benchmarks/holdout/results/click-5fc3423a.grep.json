@@ -1,0 +1,32 @@
+{
+  "case": "click-5fc3423a",
+  "strategy": "grep",
+  "intent": "The diff only adds a changelog entry and parametrized tests asserting that Context.invoke passes None instead of Sentinel.UNSET for unset defaults. The source change implementing that behavior is absent: Context.invoke still type-casts and forwards the raw default (UNSET) into kwargs.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 88985,
+    "completion_tokens": 1688,
+    "seconds": 14.81
+  },
+  "locations": [
+    {
+      "path": "src/click/core.py",
+      "quote": "                    kwargs[param.name] = param.type_cast_value(  # type: ignore\n                        ctx, param.get_default(ctx)\n                    )",
+      "kind": "sibling_implementation",
+      "reason": "Context.invoke fills in missing parameters from their defaults. The new tests (e.g. {\"type\": click.STRING}, None and {\"default\": None}, None) expect an unset default to arrive at the callback as None, but this code forwards UNSET unchanged (type_cast_value returns UNSET for a single-value parameter). The default must be normalized to None before being cast/stored, otherwise the newly added test_other_command_invoke_with_defaults cases fail.",
+      "suggested_change": "Fetch the default, replace UNSET with None, then cast and assign: e.g. `default = param.get_default(ctx); kwargs[param.name] = param.type_cast_value(ctx, None if default is UNSET else default)`.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 802,
+      "line_end": 804,
+      "text": "                    kwargs[param.name] = param.type_cast_value(  # type: ignore\n                        ctx, param.get_default(ctx)\n                    )"
+    }
+  ]
+}

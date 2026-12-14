@@ -1,0 +1,32 @@
+{
+  "case": "typer-a74010f8",
+  "strategy": "grep",
+  "intent": "usually",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 97914,
+    "completion_tokens": 6863,
+    "seconds": 66.56
+  },
+  "locations": [
+    {
+      "path": "typer/_click/core.py",
+      "quote": "ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")",
+      "kind": "sibling_implementation",
+      "reason": "The diff adds an import of `_escape_control_characters` to this module but never uses it. This error message still interpolates raw user-supplied arguments, so terminal control characters pass straight through. The new test `test_error_values[extra-argument]` asserts they are escaped, so this message must escape the joined args as well.",
+      "suggested_change": "ctx.fail(\n                \"Got unexpected extra argument(s) \"\n                f\"({_escape_control_characters(' '.join(map(str, args)))})\"\n            )",
+      "confidence": 0.97,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 722,
+      "line_end": 722,
+      "text": "            ctx.fail(f\"Got unexpected extra argument(s) ({' '.join(map(str, args))})\")"
+    }
+  ]
+}

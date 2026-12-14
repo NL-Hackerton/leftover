@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-x32d711f6",
+  "strategy": "grep",
+  "intent": "Change sponsor image URLs in docs/en/data/sponsors.yml from absolute site URLs to root-relative paths, to simplify previewing.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 24472,
+    "completion_tokens": 2845,
+    "seconds": 41.49
+  },
+  "locations": [
+    {
+      "path": "scripts/docs.py",
+      "quote": "<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>",
+      "kind": "other",
+      "reason": "This template renders docs/en/data/sponsors.yml into README.md (generate_readme). README is displayed on GitHub and PyPI, where root-relative images like /img/sponsors/... cannot resolve, so this template must prefix the site URL (e.g. https://fastapi.tiangolo.com) when emitting sponsor images, otherwise regenerating the README with the new relative data breaks all sponsor images.",
+      "suggested_change": "Render sponsor images with an absolute URL, e.g. <img src=\"https://fastapi.tiangolo.com{{ sponsor.img }}\"> (or add a site_url prefix variable) instead of using sponsor.img directly.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 314,
+      "line_end": 314,
+      "text": "<a href=\"{{ sponsor.url }}\" target=\"_blank\" title=\"{{ sponsor.title }}\"><img src=\"{{ sponsor.img }}\"></a>"
+    }
+  ]
+}

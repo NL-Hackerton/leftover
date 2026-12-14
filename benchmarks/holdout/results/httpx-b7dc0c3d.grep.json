@@ -1,0 +1,32 @@
+{
+  "case": "httpx-b7dc0c3d",
+  "strategy": "grep",
+  "intent": "The change fixes IteratorByteStream/AsyncIteratorByteStream so that streams which subclass SyncByteStream/AsyncByteStream and also expose read/aread are iterated instead of being treated as file-like objects. The repository has no regression test for this behavior, so the content-encoding tests must be extended with sync and async stream-subclass cases.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 56728,
+    "completion_tokens": 7736,
+    "seconds": 74.84
+  },
+  "locations": [
+    {
+      "path": "tests/test_content.py",
+      "quote": "@pytest.mark.asyncio\nasync def test_json_content():",
+      "kind": "tests",
+      "reason": "Add regression tests for a SyncByteStream subclass with a read() method and an AsyncByteStream subclass with an aread() method; both paths are changed in httpx/_content.py but currently untested.",
+      "suggested_change": "Insert tests near the existing iterator-content tests, e.g. before test_json_content, covering encode_request(content=<SyncByteStream subclass with read()>) and the async aread() equivalent, asserting the stream is consumed via iteration.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 148,
+      "line_end": 149,
+      "text": "@pytest.mark.asyncio\nasync def test_json_content():"
+    }
+  ]
+}

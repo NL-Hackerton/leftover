@@ -1,0 +1,32 @@
+{
+  "case": "pydantic-1b108ded",
+  "strategy": "grep",
+  "intent": "The diff stops `ModelFieldsValidator::validate` from adding the model's `fields_set` length on top of the per-field count already added by the dict path, and teaches the JSON path to add its own validated-field count. It also adds an `Any` import to the union test module.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 33128,
+    "completion_tokens": 28764,
+    "seconds": 400.04
+  },
+  "locations": [
+    {
+      "path": "tests/types/unions/test_union.py",
+      "quote": "from uuid import UUID\n\nimport pytest\nfrom typing_extensions import TypedDict",
+      "kind": "tests",
+      "reason": "The diff adds `Any` to this module's typing imports, but the smart-union regression test that exercises model `fields_set` counting (the reason `Any` was imported) is missing. A test covering model fields validated from JSON and dict inputs inside a smart union must be added here; without it the new counting behaviour is untested and the added import is unused.",
+      "suggested_change": "Add a smart-union test using `Any` that asserts a model's validated-field count is not inflated by extra fields or double-counted for JSON/dict inputs.",
+      "confidence": 0.4,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 4,
+      "line_end": 7,
+      "text": "from uuid import UUID\n\nimport pytest\nfrom typing_extensions import TypedDict"
+    }
+  ]
+}

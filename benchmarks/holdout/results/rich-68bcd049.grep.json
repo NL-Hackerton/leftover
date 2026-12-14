@@ -1,0 +1,32 @@
+{
+  "case": "rich-68bcd049",
+  "strategy": "grep",
+  "intent": "report locations needing change",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 60649,
+    "completion_tokens": 4740,
+    "seconds": 38.92
+  },
+  "locations": [
+    {
+      "path": "tests/test_inspect.py",
+      "quote": "@skip_py312\n@skip_py311\n@skip_pypy3\ndef test_inspect_builtin_function_except_python311():",
+      "kind": "tests",
+      "reason": "This test is already skipped on Python 3.11 and 3.12 because the builtin print signature/attributes render differently there; Python 3.13 has the same problem, so it must also be decorated with the newly defined skip_py313, like the sibling integer-with-methods tests updated in this diff.",
+      "suggested_change": "Add @skip_py313 to the decorator stack.",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 148,
+      "line_end": 151,
+      "text": "@skip_py312\n@skip_py311\n@skip_pypy3\ndef test_inspect_builtin_function_except_python311():"
+    }
+  ]
+}

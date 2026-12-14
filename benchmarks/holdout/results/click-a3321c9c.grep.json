@@ -1,0 +1,32 @@
+{
+  "case": "click-a3321c9c",
+  "strategy": "grep",
+  "intent": "Incomplete change: completion output switched to bytes, but the accompanying regression test is missing; the diff leaves unused `io` and `shell_complete` imports.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 85395,
+    "completion_tokens": 19131,
+    "seconds": 279.77
+  },
+  "locations": [
+    {
+      "path": "tests/test_shell_completion.py",
+      "quote": "@pytest.mark.parametrize(\"shell\", [\"bash\", \"zsh\", \"fish\"])\n@pytest.mark.usefixtures(\"_patch_for_completion\")\ndef test_full_source(runner, shell):",
+      "kind": "tests",
+      "reason": "The change adds `io` and `shell_complete` imports to this module, but no test uses them. A regression test for the new byte-write path is missing: it should run completion output through a stdout that would otherwise translate LF to CRLF (e.g. io.TextIOWrapper with newline='\\r\\n') and assert the captured bytes contain no '\\r\\n'. Add it alongside the other full completion tests.",
+      "suggested_change": "Add a test using shell_complete (or ShellComplete) with an io.TextIOWrapper(newline='\\r\\n') stdout and assert b'\\r\\n' not in the captured bytes for both `source` and `complete` instructions.",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 347,
+      "line_end": 349,
+      "text": "@pytest.mark.parametrize(\"shell\", [\"bash\", \"zsh\", \"fish\"])\n@pytest.mark.usefixtures(\"_patch_for_completion\")\ndef test_full_source(runner, shell):"
+    }
+  ]
+}

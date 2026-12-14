@@ -1,0 +1,47 @@
+{
+  "case": "starlette-fd662b17",
+  "strategy": "grep",
+  "intent": "check test file: homepage JSON response must include identity",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 77678,
+    "completion_tokens": 6691,
+    "seconds": 127.19
+  },
+  "locations": [
+    {
+      "path": "tests/test_authentication.py",
+      "quote": "\"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,",
+      "kind": "tests",
+      "reason": "The diff updates test_user_interface to expect an `identity` key in the homepage response, but homepage still returns only `authenticated` and `user`. Add `\"identity\": request.user.identity` to the JSONResponse so the test matches the new built-in user interface.",
+      "suggested_change": "Add '\"identity\": request.user.identity,' after the 'user' entry in homepage's JSONResponse.",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 48,
+      "line_end": 49,
+      "text": "            \"authenticated\": request.user.is_authenticated,\n            \"user\": request.user.display_name,"
+    },
+    {
+      "path": "docs/authentication.md",
+      "quote": "which provides two properties,\nas well as whatever other information your user model includes.\n\n* `.is_authenticated`\n* `.display_name`",
+      "kind": "docs",
+      "reason": "The Users documentation describes the BaseUser interface as providing two properties. Since the change implements `identity` on the built-in users, the docs should document `.identity` as a third property.",
+      "suggested_change": "Change 'two properties' to 'three properties' and add a `.identity` bullet after `.display_name`.",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 60,
+      "line_end": 64,
+      "text": "This interface should subclass `BaseUser`, which provides two properties,\nas well as whatever other information your user model includes.\n\n* `.is_authenticated`\n* `.display_name`"
+    }
+  ]
+}

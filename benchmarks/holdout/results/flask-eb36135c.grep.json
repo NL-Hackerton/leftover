@@ -1,0 +1,47 @@
+{
+  "case": "flask-eb36135c",
+  "strategy": "grep",
+  "intent": "",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 1,
+    "prompt_tokens": 84756,
+    "completion_tokens": 12553,
+    "seconds": 250.67
+  },
+  "locations": [
+    {
+      "path": "src/flask/scaffold.py",
+      "quote": "    def endpoint(self, endpoint: str) -> t.Callable:",
+      "kind": "docs",
+      "reason": "The diff adds @setupmethod to Scaffold.route, but endpoint is the same kind of setup method: it mutates view_functions and must be rejected/warned after setup is finished. It is missing the same decorator.",
+      "suggested_change": "Add @setupmethod above the endpoint method.",
+      "confidence": 0.82,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 514,
+      "line_end": 514,
+      "text": "    def endpoint(self, endpoint: str) -> t.Callable:"
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:",
+      "kind": "docs",
+      "reason": "The change makes Blueprint setup methods participate in the after-registration check. Blueprint.register_blueprint is a setup method that mutates the blueprint's nested blueprint list, but it is not decorated, so calling it after registration would still silently do nothing.",
+      "suggested_change": "Add @setupmethod above register_blueprint.",
+      "confidence": 0.86,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 254,
+      "line_end": 254,
+      "text": "    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:"
+    }
+  ]
+}

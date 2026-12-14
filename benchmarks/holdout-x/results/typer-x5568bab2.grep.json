@@ -1,0 +1,32 @@
+{
+  "case": "typer-x5568bab2",
+  "strategy": "grep",
+  "intent": "Fix whitespace splitting of envvar values for list/multi-value Typer options so they match CLI-provided values, without breaking single-value options.",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 37133,
+    "completion_tokens": 11275,
+    "seconds": 171.51
+  },
+  "locations": [
+    {
+      "path": "tests/test_types.py",
+      "quote": "    assert \"Hello Morty!\" in result.output",
+      "kind": "tests",
+      "reason": "The new TyperOption.value_from_envvar branch for multiple/nargs values has no test covering an option-backed envvar, while the suite requires 100% coverage. The existing envvar-splitting test only exercises a Typer argument, so an option-list envvar test belongs alongside it.",
+      "suggested_change": "Add a test that sets an envvar containing whitespace-separated values and invokes an app command whose parameter is a list/multiple typer.Option, asserting each value is received separately.",
+      "confidence": 0.66,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 53,
+      "line_end": 53,
+      "text": "    assert \"Hello Morty!\" in result.output"
+    }
+  ]
+}

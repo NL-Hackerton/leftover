@@ -1,0 +1,16 @@
+{
+  "case": "pytest-fu-73c2d1c6",
+  "strategy": "grep",
+  "intent": "Remove the Python 2.7/3.4 support-plan document and replace its references with external links",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 89659,
+    "completion_tokens": 7747,
+    "seconds": 69.75
+  },
+  "locations": []
+}

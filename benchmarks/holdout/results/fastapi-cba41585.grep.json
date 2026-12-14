@@ -1,0 +1,32 @@
+{
+  "case": "fastapi-cba41585",
+  "strategy": "grep",
+  "intent": "",
+  "score": {
+    "held_out": 2,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 90960,
+    "completion_tokens": 7924,
+    "seconds": 157.08
+  },
+  "locations": [
+    {
+      "path": ".github/labeler.yml",
+      "quote": "        - docs/en/overrides/main.html",
+      "kind": "config",
+      "reason": "The new generated override partial `docs/en/overrides/partials/banner-sponsors.html` is the same kind of docs-override file as `docs/en/overrides/main.html`, which is explicitly classified as `internal` here. Without adding the new partial (or the `docs/en/overrides/partials/**` glob), PRs touching only the banner partial would receive no label at all, and the internal/docs classification would be inconsistent with the refactor that moved the banner markup into that partial.",
+      "suggested_change": "Add the new partial path alongside the existing override entry, e.g. `        - docs/en/overrides/partials/banner-sponsors.html` (or change the entry to `        - docs/en/overrides/**`).",
+      "confidence": 0.72,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 34,
+      "line_end": 34,
+      "text": "        - docs/en/overrides/main.html"
+    }
+  ]
+}

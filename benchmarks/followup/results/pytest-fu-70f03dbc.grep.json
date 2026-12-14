@@ -1,0 +1,32 @@
+{
+  "case": "pytest-fu-70f03dbc",
+  "strategy": "grep",
+  "intent": "The diff documents that pytest.raises(..., match=...) searches PEP-678 __notes__, and that raises matches exception subclasses, but the public ExceptionInfo.match docstring still claims it only matches the exception's string representation. Since group_contains already documents __notes__ matching, match should be updated for consistency.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 87406,
+    "completion_tokens": 11687,
+    "seconds": 146.32
+  },
+  "locations": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "quote": "Check whether the regular expression `regexp` matches the string\n        representation of the exception using :func:`python:re.search`.",
+      "kind": "docs",
+      "reason": "ExceptionInfo.match is the underlying public API for the match= argument; the new documentation says it matches __notes__, but this docstring still says only 'string representation'. It should mention __notes__ like group_contains does.",
+      "suggested_change": "Update the docstring to say it matches the string representation of the exception and its PEP-678 __notes__ using re.search.",
+      "confidence": 0.62,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 709,
+      "line_end": 710,
+      "text": "        \"\"\"Check whether the regular expression `regexp` matches the string\n        representation of the exception using :func:`python:re.search`."
+    }
+  ]
+}

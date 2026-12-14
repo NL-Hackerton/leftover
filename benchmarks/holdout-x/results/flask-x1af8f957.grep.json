@@ -1,0 +1,32 @@
+{
+  "case": "flask-x1af8f957",
+  "strategy": "grep",
+  "intent": "The diff only adds a changelog entry and a CLI test for SeparatedPathType; the actual source fix is missing, so the new test still fails because super() is called inside a list comprehension.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 84744,
+    "completion_tokens": 1606,
+    "seconds": 15.07
+  },
+  "locations": [
+    {
+      "path": "src/flask/cli.py",
+      "quote": "        items = self.split_envvar_value(value)\n        return [super().convert(item, param, ctx) for item in items]",
+      "kind": "sibling_implementation",
+      "reason": "Zero-argument super() cannot be used inside a list comprehension: the comprehension's implicit function has the iterator as its first argument, not self, so it raises at runtime. Bind super().convert before the comprehension, e.g. `convert = super().convert` then `[convert(item, param, ctx) for item in items]`. This is the fix the added test_run_exclude_patterns test expects, and it applies equally to --extra-files which shares SeparatedPathType.",
+      "suggested_change": "        items = self.split_envvar_value(value)\n        convert = super().convert\n        return [convert(item, param, ctx) for item in items]",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 860,
+      "line_end": 861,
+      "text": "        items = self.split_envvar_value(value)\n        return [super().convert(item, param, ctx) for item in items]"
+    }
+  ]
+}

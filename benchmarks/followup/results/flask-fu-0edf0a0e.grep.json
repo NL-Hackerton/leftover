@@ -1,0 +1,32 @@
+{
+  "case": "flask-fu-0edf0a0e",
+  "strategy": "grep",
+  "intent": "jsonify now supports top-level arrays, and the docstring/changelog reference the security note as json_security",
+  "score": {
+    "held_out": 3,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 84889,
+    "completion_tokens": 14585,
+    "seconds": 170.31
+  },
+  "locations": [
+    {
+      "path": "docs/security.rst",
+      "quote": ".. _json-security:\n\nJSON Security",
+      "kind": "docs",
+      "reason": "The diff adds :ref:`json_security` references in CHANGES and flask/json.py, but this security section is still labeled `json-security`. Sphinx will not resolve the new references, so the label (or the new references) must be made consistent.",
+      "suggested_change": "Rename the label to `.. _json_security:` (or change the two new references back to `json-security`).",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 93,
+      "line_end": 95,
+      "text": ".. _json-security:\n\nJSON Security"
+    }
+  ]
+}

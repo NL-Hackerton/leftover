@@ -1,0 +1,47 @@
+{
+  "case": "starlette-6ad24bb7",
+  "strategy": "grep",
+  "intent": "Support IPv6 hosts in TrustedHostMiddleware",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 2,
+    "verified": 2,
+    "matching": 2,
+    "prompt_tokens": 87754,
+    "completion_tokens": 21306,
+    "seconds": 405.44
+  },
+  "locations": [
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "kind": "types",
+      "reason": "URL.__init__ now calls parse_host_header(), but datastructures.py never imports it. Add `from starlette._utils import parse_host_header` alongside the other starlette imports (before the concurrency import); otherwise constructing a URL from a scope raises NameError.",
+      "suggested_change": "from starlette._utils import parse_host_header\nfrom starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 9,
+      "line_end": 10,
+      "text": "from starlette.concurrency import run_in_threadpool\nfrom starlette.types import Scope"
+    },
+    {
+      "path": "starlette/datastructures.py",
+      "quote": "import re\nfrom collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "kind": "types",
+      "reason": "_HOST_RE was the only use of `re` in this module, and it has moved to starlette/_utils.py. The remaining `import re` is unused and will fail lint (F401).",
+      "suggested_change": "from collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView",
+      "confidence": 0.8,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 3,
+      "line_end": 4,
+      "text": "import re\nfrom collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, MutableMapping, Sequence, ValuesView"
+    }
+  ]
+}

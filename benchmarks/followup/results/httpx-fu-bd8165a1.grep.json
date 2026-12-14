@@ -1,0 +1,62 @@
+{
+  "case": "httpx-fu-bd8165a1",
+  "strategy": "grep",
+  "intent": "HEAD requests now follow redirects by default, so documentation that still says HEAD is an exception or that enabling redirects is needed must be updated.",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 3,
+    "verified": 3,
+    "matching": 1,
+    "prompt_tokens": 43141,
+    "completion_tokens": 5990,
+    "seconds": 39.03
+  },
+  "locations": [
+    {
+      "path": "httpx/_api.py",
+      "quote": "`HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`.",
+      "kind": "docs",
+      "reason": "The top-level head() docstring still states the old HEAD-specific default.",
+      "suggested_change": "Remove this sentence or update it to say allow_redirects defaults to True.",
+      "confidence": 0.98,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 239,
+      "line_end": 240,
+      "text": "    `HEAD` method also differs from the other cases in that `allow_redirects`\n    defaults to `False`."
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "By default, HTTPX will follow redirects for anything except `HEAD` requests.",
+      "kind": "docs",
+      "reason": "This documents the old exception for HEAD requests.",
+      "suggested_change": "Update it to say HTTPX follows redirects by default for all requests, including HEAD.",
+      "confidence": 0.98,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 393,
+      "line_end": 393,
+      "text": "By default, HTTPX will follow redirects for anything except `HEAD` requests."
+    },
+    {
+      "path": "docs/quickstart.md",
+      "quote": "If you\u2019re making a `HEAD` request, you can use this to enable redirection:\n\n```pycon\n>>> r = httpx.head('http://github.com/', allow_redirects=True)\n```",
+      "kind": "docs",
+      "reason": "The example still suggests passing allow_redirects=True to enable HEAD redirects, which is now the default.",
+      "suggested_change": "Update the example to show disabling redirects with allow_redirects=False, or remove the enable-redirection example.",
+      "confidence": 0.97,
+      "id": "L003",
+      "status": "verified",
+      "match": "fuzzy",
+      "score": 98.0,
+      "line_start": 419,
+      "line_end": 425,
+      "text": "```\n\nIf you\u2019re making a `HEAD` request, you can use this to enable redirection:\n\n```pycon\n>>> r = httpx.head('http://github.com/', allow_redirects=True)\n>>> r.url"
+    }
+  ]
+}

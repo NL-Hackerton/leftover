@@ -1,0 +1,62 @@
+{
+  "case": "flask-714ccefe",
+  "strategy": "grep",
+  "intent": "Deprecate json_encoder/json_decoder access and setting on app and blueprint by routing internal use to _json_encoder/_json_decoder and warning on public access.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 3,
+    "verified": 2,
+    "matching": 0,
+    "prompt_tokens": 86867,
+    "completion_tokens": 33500,
+    "seconds": 273.65
+  },
+  "locations": [
+    {
+      "path": "src/flask/blueprints.py",
+      "quote": "    _json_encoder: t.Union[t.Type[json.JSONEncoder], None] = None",
+      "kind": "types",
+      "reason": "blueprints.py now references json.JSONEncoder/json.JSONDecoder in annotations, but unlike app.py and scaffold.py it never imports json; add `import json` at the top of the module or the annotations raise NameError.",
+      "suggested_change": "Add `import json` to the imports at the top of src/flask/blueprints.py.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "already_changed",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 175,
+      "line_end": 175,
+      "text": "    _json_encoder: t.Union[t.Type[json.JSONEncoder], None] = None"
+    },
+    {
+      "path": "src/flask/json/__init__.py",
+      "quote": "    Assign a subclass of this to :attr:`flask.Flask.json_encoder` or\n    :attr:`flask.Blueprint.json_encoder` to override the default.",
+      "kind": "docs",
+      "reason": "This docstring still instructs users to assign to json_encoder, which this change makes emit a DeprecationWarning; it should point to the app.json provider instead.",
+      "suggested_change": "Update the docstring to tell users to customize `app.json` / `json_provider_class` rather than assigning `json_encoder`.",
+      "confidence": 0.6,
+      "id": "L002",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 30,
+      "line_end": 31,
+      "text": "    Assign a subclass of this to :attr:`flask.Flask.json_encoder` or\n    :attr:`flask.Blueprint.json_encoder` to override the default."
+    },
+    {
+      "path": "src/flask/json/__init__.py",
+      "quote": "    Assign a subclass of this to :attr:`flask.Flask.json_decoder` or\n    :attr:`flask.Blueprint.json_decoder` to override the default.",
+      "kind": "docs",
+      "reason": "Same as the encoder docstring: assigning json_decoder now warns as deprecated, so the documentation should direct users to the app.json provider.",
+      "suggested_change": "Update the docstring to point to `app.json` / `json_provider_class` instead of `json_decoder`.",
+      "confidence": 0.6,
+      "id": "L003",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 64,
+      "line_end": 65,
+      "text": "    Assign a subclass of this to :attr:`flask.Flask.json_decoder` or\n    :attr:`flask.Blueprint.json_decoder` to override the default."
+    }
+  ]
+}

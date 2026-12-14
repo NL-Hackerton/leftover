@@ -1,0 +1,32 @@
+{
+  "case": "pydantic-88e964a1",
+  "strategy": "grep",
+  "intent": "Fix GC traversal ownership in pydantic-core so `__traverse__` only reports references owned by the traversing Python object, and ensure `__traverse__`/`__clear__` are registered as Python methods.",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 92263,
+    "completion_tokens": 10370,
+    "seconds": 55.12
+  },
+  "locations": [
+    {
+      "path": "pydantic-core/src/serializers/type_serializers/definitions.rs",
+      "quote": "pub struct DefinitionRefSerializer {\n    definition: DefinitionRef<Arc<CombinedSerializer>>,\n    retry_with_lax_check: RecursionSafeCache<bool>,\n}",
+      "kind": "other",
+      "reason": "`DefinitionRef` no longer implements `PyGcTraverse`, so this serializer's GC traversal macro cannot keep traversing its `definition` field. The definition is owned and traversed by the `SchemaSerializer`; traversing the `DefinitionRef` here would report the same references twice, which is exactly what this change removes.",
+      "suggested_change": "Remove `definition` from the `impl_py_gc_traverse!` invocation for `DefinitionRefSerializer` (leaving an empty traversal), consistent with `DefinitionRefValidator` and the ownership note added for `Arc`.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 44,
+      "line_end": 47,
+      "text": "pub struct DefinitionRefSerializer {\n    definition: DefinitionRef<Arc<CombinedSerializer>>,\n    retry_with_lax_check: RecursionSafeCache<bool>,\n}"
+    }
+  ]
+}

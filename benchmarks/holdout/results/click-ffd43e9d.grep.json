@@ -1,0 +1,32 @@
+{
+  "case": "click-ffd43e9d",
+  "strategy": "grep",
+  "intent": "ensure patched should_strip_ansi is restored",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 23661,
+    "completion_tokens": 1164,
+    "seconds": 13.62
+  },
+  "locations": [
+    {
+      "path": "src/click/testing.py",
+      "quote": "        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore\n        termui.visible_prompt_func = visible_input",
+      "kind": "sibling_implementation",
+      "reason": "The new finally-block line restores `_compat.should_strip_ansi` from `old__compat_should_strip_ansi`, but that variable is never captured. Since `_compat.should_strip_ansi` is patched alongside `utils.should_strip_ansi`, its old value must be saved here (e.g. `old__compat_should_strip_ansi = _compat.should_strip_ansi`) before the patch is applied, otherwise the finally block raises NameError.",
+      "suggested_change": "Add `old__compat_should_strip_ansi = _compat.should_strip_ansi` next to the existing `old_should_strip_ansi` capture before patching.",
+      "confidence": 0.99,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 314,
+      "line_end": 315,
+      "text": "        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore\n        termui.visible_prompt_func = visible_input"
+    }
+  ]
+}

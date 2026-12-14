@@ -1,0 +1,32 @@
+{
+  "case": "starlette-xe160a17c",
+  "strategy": "grep",
+  "intent": "The diff only adds a TestClient test for duplicate request headers. The transport in starlette/testclient.py still converts httpx headers with Headers.items(), which concatenates repeated header names into one comma-separated value. To satisfy the new test (and the stated intent), that conversion must use Headers.multi_items().",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 84386,
+    "completion_tokens": 8009,
+    "seconds": 150.15
+  },
+  "locations": [
+    {
+      "path": "starlette/testclient.py",
+      "quote": "for key, value in request.headers.items()",
+      "kind": "sibling_implementation",
+      "reason": "httpx.Headers.items() groups duplicate header names into a single comma-separated string. The new test expects duplicate x-token headers to arrive as separate ASGI header entries, so this conversion must use request.headers.multi_items() instead.",
+      "suggested_change": "for key, value in request.headers.multi_items()",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 228,
+      "line_end": 228,
+      "text": "            for key, value in request.headers.items()"
+    }
+  ]
+}

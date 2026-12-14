@@ -1,0 +1,32 @@
+{
+  "case": "rich-aa092929",
+  "strategy": "grep",
+  "intent": "intent",
+  "score": {
+    "held_out": 1,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 86464,
+    "completion_tokens": 4402,
+    "seconds": 39.82
+  },
+  "locations": [
+    {
+      "path": "rich/segment.py",
+      "quote": "        pos = int((cut / cell_length) * len(text))",
+      "kind": "call_site",
+      "reason": "The change adds a test for mixed single/double cell widths (\"a1\u3042\uff11\uff11bcdaef\", cut 9) and a CHANGELOG entry claiming Segment.split_cells is fixed, but the implementation in rich/segment.py is unchanged. With this line, pos = int(9/14*11) = 7, cell_len(\"a1\u3042\uff11\uff11bc\") = 10 > 9, so the method falls into the `cell_pos > cut` branch and returns (\"a1\u3042\uff11\uff11b \", \" daef\") instead of the expected (\"a1\u3042\uff11\uff11b\", \"cdaef\"). The position estimate must be corrected (e.g. based on len(text) - 1) so the new test passes.",
+      "suggested_change": "pos = int((cut / cell_length) * (len(text) - 1))",
+      "confidence": 0.95,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 122,
+      "line_end": 122,
+      "text": "        pos = int((cut / cell_length) * len(text))"
+    }
+  ]
+}

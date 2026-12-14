@@ -1,0 +1,32 @@
+{
+  "case": "httpx-3b9060ee",
+  "strategy": "grep",
+  "intent": "Fix environment proxies (#2741): NO_PROXY values that are fully qualified URLs must be honoured",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 0,
+    "prompt_tokens": 54078,
+    "completion_tokens": 3341,
+    "seconds": 34.18
+  },
+  "locations": [
+    {
+      "path": "tests/client/test_proxies.py",
+      "quote": "        # Not proxied if NO_PROXY matches URL.\n        (\n            \"http://127.0.0.1\",\n            {\"ALL_PROXY\": \"http://localhost:123\", \"NO_PROXY\": \"127.0.0.1\"},\n            None,\n        ),",
+      "kind": "tests",
+      "reason": "The new behaviour (a NO_PROXY entry containing '://' is registered as a mount for that exact URL pattern) is not covered by any existing parametrized case: the only case using a URL-like NO_PROXY value uses a mismatching scheme and expects the request to still be proxied. Add a case where the fully qualified URL in NO_PROXY matches the request URL (e.g. NO_PROXY=\"http://127.0.0.1\" for url http://127.0.0.1, expecting None) next to the existing NO_PROXY cases, so the fix is actually verified.",
+      "suggested_change": "Add a parametrized case to test_proxies_environ such as:\n(\n    \"http://127.0.0.1\",\n    {\"ALL_PROXY\": \"http://localhost:123\", \"NO_PROXY\": \"http://127.0.0.1\"},\n    None,\n),",
+      "confidence": 0.8,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 210,
+      "line_end": 215,
+      "text": "        # Not proxied if NO_PROXY matches URL.\n        (\n            \"http://127.0.0.1\",\n            {\"ALL_PROXY\": \"http://localhost:123\", \"NO_PROXY\": \"127.0.0.1\"},\n            None,\n        ),"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "httpx-ea5ffce1",
+  "strategy": "grep",
+  "intent": "none",
+  "score": {
+    "held_out": 1,
+    "found": 0,
+    "predictions": 0,
+    "verified": 0,
+    "matching": 0,
+    "prompt_tokens": 90164,
+    "completion_tokens": 1942,
+    "seconds": 102.07
+  },
+  "locations": []
+}

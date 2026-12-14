@@ -1,0 +1,32 @@
+{
+  "case": "flask-x54c3f87a",
+  "strategy": "grep",
+  "intent": "The change only records a fix for the type hint of `cli_runner.invoke`; the actual type hint in the runner implementation still needs to be corrected.",
+  "score": {
+    "held_out": 2,
+    "found": 1,
+    "predictions": 1,
+    "verified": 1,
+    "matching": 1,
+    "prompt_tokens": 29824,
+    "completion_tokens": 2031,
+    "seconds": 26.32
+  },
+  "locations": [
+    {
+      "path": "src/flask/testing.py",
+      "quote": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:",
+      "kind": "types",
+      "reason": "This is the `FlaskCliRunner.invoke` implementation whose type hint the change is supposed to fix. It is still fully untyped (`t.Any`) and suppresses the override error, while the underlying `click.testing.CliRunner.invoke` returns a `Result`. The signature and return type must be updated (and the unqualified `type: ignore` narrowed) for the changelog entry to be true.",
+      "suggested_change": "Type `cli` as `click.Command | None`, `args` as `str | t.Sequence[str] | None`, and the return as `click.testing.Result`, dropping or narrowing the `type: ignore`.",
+      "confidence": 0.9,
+      "id": "L001",
+      "status": "verified",
+      "match": "exact",
+      "score": 100.0,
+      "line_start": 274,
+      "line_end": 276,
+      "text": "    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> t.Any:"
+    }
+  ]
+}
