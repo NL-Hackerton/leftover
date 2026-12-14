@@ -71,7 +71,7 @@ def cmd_render(args: argparse.Namespace) -> int:
 
 
 def cmd_pr(args: argparse.Namespace) -> int:
-    from .pr import LeftoverResult, git_diff, run_leftover
+    from .pr import LeftoverResult, apply_min_confidence, git_diff, run_leftover
     from .report import write_leftover_reports
 
     pack = _pack_from(args)
@@ -90,6 +90,7 @@ def cmd_pr(args: argparse.Namespace) -> int:
         return 0
     print(f"[leftover] {pack.root.name}: change of {diff.count(chr(10)):,} diff lines + {len(pack.files)} files (~{pack.estimated_tokens():,} tokens) in one request", flush=True)
     result = run_leftover(pack, diff, reasoning_effort=args.effort, log_path=out / "requests.jsonl")
+    apply_min_confidence(result.locations, args.min_confidence)
     paths = write_leftover_reports(result, out, args.source_url)
     verified = [loc for loc in result.locations if loc["status"] == "verified"]
     print(json.dumps({
@@ -123,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     p_pr.add_argument("--effort", default="high", choices=["low", "high", "max"], help="Savant reasoning effort")
     p_pr.add_argument("--fail-on-leftover", action="store_true", help="exit 1 when a verified leftover is found (for CI)")
     p_pr.add_argument("--source-url", help="link locations in the comment, e.g. https://github.com/org/repo/blob/<sha>")
+    p_pr.add_argument("--min-confidence", type=float, default=0.0,
+                      help="hide locations the model rated below this confidence (0-1); 0.85 trades some recall for precision")
     p_pr.set_defaults(func=cmd_pr)
 
     p_audit = sub.add_parser("audit", help="whole-repository audit: documentation that contradicts the code")

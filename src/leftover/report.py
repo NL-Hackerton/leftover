@@ -190,7 +190,7 @@ def leftover_markdown(result, source_url: str | None = None) -> str:
         ]
     dropped = len(result.locations) - len(verified)
     if dropped:
-        lines += ["", f"<sub>{dropped} suggestion(s) hidden: quote not found in the files or inside lines the change already edits.</sub>"]
+        lines += ["", f"<sub>{dropped} suggestion(s) hidden: quote not found in the files, inside lines the change already edits, or below --min-confidence.</sub>"]
     return "\n".join(lines) + "\n"
 
 

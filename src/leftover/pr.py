@@ -159,6 +159,28 @@ def verify_locations(locations: list[dict], pack: Pack, diff: str) -> list[dict]
     return out
 
 
+def normalised_confidence(value) -> float:
+    """The model is asked for a 0-1 confidence but sometimes answers on a 0-10 or 0-100 scale."""
+    try:
+        c = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    if c > 10:
+        c /= 100
+    elif c > 1:
+        c /= 10
+    return max(0.0, min(1.0, c))
+
+
+def apply_min_confidence(locations: list[dict], threshold: float) -> None:
+    """Hide verified locations below ``threshold`` (status ``low_confidence``)."""
+    if threshold <= 0:
+        return
+    for loc in locations:
+        if loc["status"] == "verified" and normalised_confidence(loc.get("confidence")) < threshold:
+            loc["status"] = "low_confidence"
+
+
 def git_diff(repo: Path, base: str, head: str | None = None) -> str:
     """The change since the branch left ``base``: ``base...head``, or merge-base..working tree.
 

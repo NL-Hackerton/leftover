@@ -124,3 +124,14 @@ def test_comment_shows_file_text_and_neutralises_model_markup(repo, monkeypatch)
     assert "to download a page." in comment and "pages." not in comment
     assert "@maintainer" not in comment and "](https://evil.example)" not in comment
     assert re.search(r"\]\(https://github\.com/o/r/blob/abc/docs\.md#L\d+-L3\)", comment)
+
+
+def test_min_confidence_hides_weak_locations_and_reads_any_scale(repo, monkeypatch):
+    monkeypatch.setattr(savant, "complete", fake_completion([
+        dict(loc("docs.md", "Call `fetch(url, timeout=5)` to download a page."), confidence=90),  # 0-100 scale
+        dict(loc("api.py", "    return url"), confidence=0.4),
+    ]))
+    out = repo / "report"
+    cli.main(["pr", str(repo), "--base", "HEAD", "--out", str(out), "--min-confidence", "0.85"])
+    data = json.loads((out / "leftover.json").read_text())
+    assert [x["status"] for x in data["locations"]] == ["verified", "low_confidence"]

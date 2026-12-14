@@ -34,7 +34,7 @@ The whole-repository request found it in both benchmark runs. The same model giv
 
 <p>Table 1. Headline results. Per-case data, a second run, and the cases where retrieval wins are under Benchmarks.</p>
 
-Whole-repository context was best on every set. Bigger retrieval budgets and an identifier grep narrow the gap on the synthetic held-out hunks; on the real follow-up PRs they found the forgotten edit in 5-6 PRs versus 8. Case by case over all 87 cases, the whole repository alone found an edit 28 times against diff-only's 5, 18 against BM25 ~25K's 6, 12 against grep's 4 and 11 against BM25 ~95K's 5 (Table 8).
+Whole-repository context was best on every set. Bigger retrieval budgets and an identifier grep narrow the gap on the synthetic held-out hunks; on the real follow-up PRs they found the forgotten edit in 5-6 PRs versus 8. Case by case over all 87 cases, the whole repository alone found an edit 28 times against diff-only's 5, 18 against BM25 ~25K's 6, 12 against grep's 4 and 11 against BM25 ~95K's 5 (Table 9). The first two gaps are statistically clear; the last two are not, with 87 cases. The advantage is largest for repositories of 300K-1M tokens (Table 8).
 
 ## Why this needs a long context
 
@@ -64,13 +64,13 @@ uvx --from git+https://github.com/NL-Hackerton/leftover@v0.1.0 leftover pr path/
 
 | Command | Purpose |
 |---|---|
-| `leftover pr <repo> --base <rev> [--head <rev>]` | What the change still has to touch. The change is `base...head`, or everything since the branch left `base` up to the working tree. `--source-url` links locations, `--fail-on-leftover` exits 1 for CI. |
+| `leftover pr <repo> --base <rev> [--head <rev>]` | What the change still has to touch. The change is `base...head`, or everything since the branch left `base` up to the working tree. `--source-url` links locations, `--min-confidence 0.85` keeps only suggestions the model is sure of (see Table 5), `--fail-on-leftover` exits 1 for CI. |
 | `leftover audit <repo>` | Whole-repository audit: documentation that contradicts the implementation (same packing and verification engine). |
 | `leftover pack <repo>` | Show what would be sent and the token estimate, without calling the API. |
 
 <p>Table 3. Commands</p>
 
-GitHub Actions: [`examples/github-action.yml`](examples/github-action.yml) runs on PRs labelled `leftover` (not on forks, which have no secrets), pins the release, keeps one PR comment up to date with links to the lines, and uploads SARIF. Use the comment as review input rather than a required check: in the benchmarks below, fewer than half of the extra suggestions outside the ground truth were wrong, but some were.
+GitHub Actions: [`examples/github-action.yml`](examples/github-action.yml) runs on PRs labelled `leftover` (not on forks, which have no secrets), pins the release, keeps one PR comment up to date with links to the lines, and uploads SARIF. Use the comment as review input rather than a required check: in the benchmarks below, fewer than half of the extra suggestions outside the ground truth were wrong, but some were. For a quieter comment, add `--min-confidence 0.85`.
 
 **In CI, on this repository.** A small demonstration of the plumbing, not of long context: [PR #1](https://github.com/NL-Hackerton/leftover/pull/1) renames `--fail-on-leftover` to `--fail-on-found` in the argument parser only. With the `leftover` label, the [workflow](.github/workflows/leftover.yml) read this repository (without `benchmarks/`) and the diff in one request (33,820 tokens, 17 s of model time) and commented: README line 67 and two calls in `tests/test_cli.py` still use the old flag ([the comment](docs/example-pr-comment.md)). That workflow posts the comment only; the SARIF upload step of the example workflow has not been exercised here.
 
@@ -103,6 +103,16 @@ A prediction counts only if it is `verified` (its quote exists in the named file
 
 The whole-repository, diff-only and 25K-retrieval conditions were run twice on the follow-up set and the cross-file set (Savant samples at temperature 1); the 95K-retrieval and grep conditions once.
 
+The model also rates each location (`confidence`, 0-1). Filtering on it trades recall for precision; measured over the whole-repository runs of both benchmarks (run 1, 87 cases):
+
+| `--min-confidence` | Suggestions shown | Overlapping the ground truth | Precision (lower bound) | Cases with a hit | Ground-truth locations found |
+|---|---|---|---|---|---|
+| 0 (default) | 166 | 67 | 40% | 54 | 60 |
+| 0.85 | 86 | 55 | 64% | 44 | 49 |
+| 0.9 | 76 | 54 | 71% | 43 | 48 |
+
+<p>Table 5. Confidence threshold and precision</p>
+
 ### Benchmark 1: real follow-up commits
 
 Commits whose message says they finish an earlier PR ("Fix hook param name in nonpython example" after "Rename pathlib hook parameters", "Cleanup docstring leftover for #1183", "Remove support for Python 3.7 in tox.ini" after "drop support for python 3.7", ...). Mined with `python -m leftover.followups mine` and kept after reading each pair. The repository state is the parent of the follow-up commit; the change shown is the original PR's diff; the ground truth is every hunk of the follow-up commit.
@@ -117,7 +127,7 @@ Commits whose message says they finish an earlier PR ("Fix hook param name in no
 | Diff + BM25, ~95K tokens | 5/19 / – | 17% / – | 29% | 100,616 |
 | Diff + grep of changed names | 6/19 / – | 17% / – | 24% | 85,799 |
 
-<p>Table 5. Real follow-up commits</p>
+<p>Table 6. Real follow-up commits</p>
 
 Location-level recall is low for every condition (10 of 153 locations at best) because two follow-ups are large sweeps (70 and 35 hunks, e.g. "Replace remaining occurrences of dispatch with transport"); per-PR numbers are the fairer view. Where the forgotten edit is in a file the original diff never touched, run 1 found 6 of 23 with the whole repository, 0 with diff-only, 1 and 3 with the two BM25 budgets and 3 with grep.
 
@@ -133,7 +143,7 @@ Random recent multi-file commits (2-10 files, 3-20 hunks) from httpx, click, fla
 | Diff + BM25, ~95K tokens | 54% | 43/68 | 53% | 56% / – | 44% | 91,702 |
 | Diff + grep of changed names | 48% | 40/68 | 46% | 54% / – | 60% | 74,722 |
 
-<p>Table 6. Held-out hunks (mean recall per change unless stated)</p>
+<p>Table 7. Held-out hunks (mean recall per change unless stated)</p>
 
 When the missing edit sits in a file the diff already shows, the smaller contexts are as good (diff-only finds 24 of 40 such locations, whole repository 21) and more precise; whole-repository runs suggest more extra locations. With a 95K-token budget, BM25 comes close on the random set; the gap that remains is in edits outside the diff's files (whole repository 29 of 54, BM25 ~95K 25, grep 23, BM25 ~25K 20, diff-only 6).
 
@@ -143,7 +153,7 @@ When the missing edit sits in a file the diff already shows, the smaller context
 | 300K-1M | 17 | **10** | 4 | 3 | 5 | 7 |
 | 1M-3M | 23 | 11 | 5 | 8 | **12** | 9 |
 
-<p>Table 7. Cases with a hit by repository size, both benchmarks, run 1</p>
+<p>Table 8. Cases with a hit by repository size, both benchmarks, run 1</p>
 
 The advantage is largest for repositories of 300K-1M tokens. Above 1M tokens (pytest and pydantic cases) the whole-repository request is no better than a 95K retrieval budget in this sample.
 
@@ -156,7 +166,7 @@ The advantage is largest for repositories of 300K-1M tokens. Above 1M tokens (py
 | Diff + grep of changed names | 12 | 4 | 0.08 |
 | Diff + BM25, ~95K tokens | 11 | 5 | 0.21 |
 
-<p>Table 8. Paired comparison by case</p>
+<p>Table 9. Paired comparison by case</p>
 
 The whole repository beats diff-only and 32K-style retrieval clearly. Against a grep agent or a 128K retrieval budget it wins about twice as often as it loses, but with 87 cases that difference is not statistically established.
 
@@ -171,7 +181,7 @@ Cases where the whole-repository request found an edit the maintainers made and 
 | typer "Ensure that an envvar set for a `typer.Option` list is split on whitespace" (cross-file case) | `tests/test_others.py:337`: no test drives the new list-envvar path | Only in BM25 ~95K, not flagged |
 | click "Implement Unix line endings for shell completion output" | `tests/test_shell_completion.py:371` asserts on `result.output`, which normalises CRLF, so it cannot catch the regression | In all of them (a touched file), not flagged |
 
-<p>Table 9. Edits found only with the whole repository in context</p>
+<p>Table 10. Edits found only with the whole repository in context</p>
 
 Two more follow-up cases were missed by diff-only and both BM25 budgets but found by grep as well as by the whole repository: pytest #9363 (the example plugin above) and pytest #7438, whose removed `_pytest._code.compile` alias was still called in `doc/en/example/assertion/failure_demo.py`. Grep finds leftovers that still contain the old name. It cannot reach places that share no name with the diff, such as the untested `event_hooks` property, and having the right file in context is not enough on its own, as the black fixture and the CRLF test show.
 
@@ -207,7 +217,7 @@ All cases, model answers, scores and the `usage` of every request are in [`bench
 | [pallets/click](benchmarks/audit/click/report.md) (`656c391`) | 349,282 | 850 s | 7 | Docs still describe the argument parser as optparse-based; locale docs promise a `RuntimeError` the code no longer raises |
 | [fastapi/fastapi](benchmarks/audit/fastapi/report.md) (`a11076c`, English docs) | 1,259,981 | 842 s | 2 | The versions guide says any Pydantic above 1.0.0 works, while `pyproject.toml` requires `pydantic>=2.9.0` |
 
-<p>Table 10. Whole-repository audits. Findings are model output checked for quote existence, not confirmed by the maintainers.</p>
+<p>Table 11. Whole-repository audits. Findings are model output checked for quote existence, not confirmed by the maintainers.</p>
 
 ## Related work
 
@@ -222,7 +232,7 @@ Checked on 2026-12-14. Leftover asks a narrower question than most whole-reposit
 | [driftread](https://github.com/shaglama/driftread), [crosscheck](https://github.com/diontatsuya/crosscheck), [NegSpace](https://github.com/Beetroit/NegSpace), [context-autopsy](https://github.com/bO-05/context-autopsy) | Whole-repository documentation/spec drift audits with planted faults | Same family as `leftover audit`; Leftover's main mode is change-driven and uses real history as ground truth |
 | [Greptile](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context), [PR-Agent](https://github.com/The-PR-Agent/pr-agent) | PR review bots (graph index / diff-centric) | Retrieval or diff context; no single-request whole-repository view; no published missing-edit benchmark |
 
-<p>Table 11. Related projects. No code from these projects is used.</p>
+<p>Table 12. Related projects. No code from these projects is used.</p>
 
 ## Credits and licenses
 
